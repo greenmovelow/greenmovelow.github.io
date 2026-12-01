@@ -124,6 +124,44 @@ class FeedTests(unittest.TestCase):
         self.assertNotIn("body_html", item)
         self.assertNotIn("postTags", item)
 
+    def test_current_embedded_json_resolves_new_christian_nationalism_section(self):
+        section_id = 450383
+        data = {"pub": {"sections": [{"id": section_id, "name": "Christian Nationalism"}]}}
+        home = (
+            "<script type='application/json' id='preloads-json'>"
+            + json.dumps(data)
+            + "</script><script>window._preloads = JSON.parse("
+            "document.querySelector('#preloads-json').textContent)</script>"
+        )
+        code, output, _ = self.run_build(
+            home=home,
+            posts={"supreme-court": {"slug": "supreme-court", "section_id": section_id}},
+        )
+        self.assertEqual(code, 0)
+        item = output["items"][0]
+        self.assertEqual(item["sectionId"], section_id)
+        self.assertEqual(item["category"], "Christian Nationalism")
+        self.assertEqual(item["categorySource"], "section")
+        self.assertIn("Christian Nationalism", self.homepage.read_text())
+
+    def test_embedded_json_preserves_ampersands_and_ignores_other_scripts(self):
+        data = {"pub": {"sections": [{"id": SECTION, "name": SECTION_NAME}]}}
+        home = (
+            '<script type="application/json">{"unrelated":true}</script>'
+            '<script id="preloads-json" type="application/json">'
+            + json.dumps(data)
+            + '</script><script>throw new Error("must not execute")</script>'
+        )
+        _, output, _ = self.run_build(home=home)
+        self.assertEqual(output["items"][0]["category"], SECTION_NAME)
+
+    def test_malformed_embedded_json_retains_last_verified_section(self):
+        self.seed([self.previous()])
+        home = '<script id="preloads-json" type="application/json">{broken</script>'
+        code, output, _ = self.run_build(home=home)
+        self.assertEqual(code, 0)
+        self.assertEqual(output["items"][0]["category"], SECTION_NAME)
+
     def test_failed_post_lookup_keeps_last_verified_label_but_updates_story(self):
         old = self.previous()
         old["title"] = "Old title"

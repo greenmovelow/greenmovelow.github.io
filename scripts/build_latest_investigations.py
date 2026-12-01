@@ -37,6 +37,7 @@ import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -131,13 +132,43 @@ def cached_metadata(item: dict) -> dict:
     return {"sectionId": None, "category": "", "categorySource": ""}
 
 
+class PreloadsParser(HTMLParser):
+    """Read Substack's embedded JSON without executing page scripts."""
+
+    def __init__(self):
+        super().__init__()
+        self.in_preloads = False
+        self.chunks = []
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == "script":
+            self.in_preloads = (
+                attributes.get("id") == "preloads-json"
+                and attributes.get("type") == "application/json"
+            )
+
+    def handle_data(self, data):
+        if self.in_preloads:
+            self.chunks.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_preloads = False
+
+
 def fetch_sections() -> dict[int, str]:
-    """Resolve public section IDs without executing Substack's JavaScript."""
+    """Resolve public section IDs from current or legacy embedded JSON."""
     raw = fetch_text(PUBLICATION_URL, METADATA_TIMEOUT_SECONDS)
-    match = PRELOADS_RE.search(raw)
-    if not match:
-        raise ValueError("Publication section data not found")
-    preloads = json.loads(json.loads(match.group(1)))
+    parser = PreloadsParser()
+    parser.feed(raw)
+    if parser.chunks:
+        preloads = json.loads("".join(parser.chunks))
+    else:
+        match = PRELOADS_RE.search(raw)
+        if not match:
+            raise ValueError("Publication section data not found")
+        preloads = json.loads(json.loads(match.group(1)))
     sections = preloads["pub"]["sections"]
     if not isinstance(sections, list):
         raise ValueError("Unexpected publication section data")
