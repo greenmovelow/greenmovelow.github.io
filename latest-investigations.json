@@ -1,7 +1,16 @@
 {
   "source": "https://investigations.restoring-democracy.org/feed",
-  "revision": "2026-11-24T02:19:30Z",
+  "revision": "2026-12-01T00:14:25Z",
   "items": [
+    {
+      "title": "“Accountability” on Air. Silence on Veritas.",
+      "link": "https://investigations.restoring-democracy.org/p/they-called-for-accountability-their",
+      "date": "2026-11-30",
+      "dateLabel": "Nov 30",
+      "sectionId": 450383,
+      "category": "",
+      "categorySource": ""
+    },
     {
       "title": "Army’s Nearly $10 Million Iowa Lead-Azide Contract Leaves Cleanup Questions",
       "link": "https://investigations.restoring-democracy.org/p/armys-nearly-10-million-iowa-lead",
@@ -90,15 +99,6 @@
       "dateLabel": "Sep 14",
       "sectionId": 450386,
       "category": "Surveillance & Technology",
-      "categorySource": "section"
-    },
-    {
-      "title": "Inside Iowa’s SAVE Clearinghouse: What the State’s Own Records Show",
-      "link": "https://investigations.restoring-democracy.org/p/inside-iowas-save-clearinghouse-what",
-      "date": "2026-09-05",
-      "dateLabel": "Sep 5",
-      "sectionId": 305309,
-      "category": "Civil Liberties",
       "categorySource": "section"
     }
   ]
