@@ -1,7 +1,16 @@
 {
   "source": "https://investigations.restoring-democracy.org/feed",
-  "revision": "2026-12-01T00:17:48Z",
+  "revision": "2026-12-03T22:49:08Z",
   "items": [
+    {
+      "title": "Police Found a Des Moines Teen Safe. How Much Plate-Reader History Did They Need?",
+      "link": "https://investigations.restoring-democracy.org/p/des-moines-teen-plate-reader-history",
+      "date": "2026-12-03",
+      "dateLabel": "Dec 3",
+      "sectionId": 450386,
+      "category": "Surveillance & Technology",
+      "categorySource": "section"
+    },
     {
       "title": "“Accountability” on Air. Silence on Veritas.",
       "link": "https://investigations.restoring-democracy.org/p/they-called-for-accountability-their",
@@ -88,15 +97,6 @@
       "link": "https://investigations.restoring-democracy.org/p/who-decides-about-central-iowas-plate",
       "date": "2026-09-15",
       "dateLabel": "Sep 15",
-      "sectionId": 450386,
-      "category": "Surveillance & Technology",
-      "categorySource": "section"
-    },
-    {
-      "title": "Altoona's Plate Reader Network Goes Beyond Flock",
-      "link": "https://investigations.restoring-democracy.org/p/altoonas-plate-reader-network-goes",
-      "date": "2026-09-14",
-      "dateLabel": "Sep 14",
       "sectionId": 450386,
       "category": "Surveillance & Technology",
       "categorySource": "section"
