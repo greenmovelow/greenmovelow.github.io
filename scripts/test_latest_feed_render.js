@@ -1,6 +1,6 @@
 // Regression tests for the homepage latest-feed refresh script.
 //
-// The rows in #latest-feed are pre-rendered into index.html by
+// The lead story and recent list in #latest-feed are pre-rendered into index.html by
 // scripts/build_latest_investigations.py and refreshed in the browser by
 // /assets/js/latest-feed.js, which index.html loads from a <script src> tag
 // (no inline JS: the site CSP omits 'unsafe-inline'). If the two renderers
@@ -85,11 +85,12 @@ const tests = {
   async 'pre-rendered rows match what the script renders from the same JSON'() {
     const { list: staticList } = await run({ noFetch: true });
     const staticRows = rowsHTML(staticList);
-    assert.equal(staticList.querySelectorAll('a.feed-item').length, Math.min(11, feedJson.items.length));
+    assert.equal(staticList.querySelectorAll('a.feed-link').length, Math.min(5, feedJson.items.length));
+    assert.equal(staticList.querySelectorAll('.lead-story a.feed-link').length, 1, 'exactly one lead story');
     // Force a client render by starting from the no-feed fallback.
     const { list } = await run({
       json: feedJson,
-      mutate: l => { l.innerHTML = '<p class="py-2.5 text-sm text-brand-sand">fallback</p>'; },
+      mutate: l => { l.innerHTML = '<p class="feed-empty">fallback</p>'; },
     });
     assert.equal(rowsHTML(list), staticRows);
   },
@@ -117,10 +118,14 @@ const tests = {
   async 'older HTML receiving a newer feed updates and announces it'() {
     const r = await run({ json: withNewStory(NEWER) });
     assert.ok(!r.untouched);
-    const rows = r.list.querySelectorAll('a.feed-item');
-    assert.equal(rows.length, 11);
-    assert.equal(rows[0].querySelector('.feed-title').textContent, 'A brand-new investigation');
-    assert.ok(rows[0].classList.contains('feed-lead'));
+    const rows = r.list.querySelectorAll('a.feed-link');
+    assert.equal(rows.length, 5);
+    assert.equal(r.list.querySelector('.lead-title a').textContent, 'A brand-new investigation');
+    assert.equal(r.list.querySelector('.lead-date time').textContent, 'Nov. 14, 2026');
+    assert.equal(r.list.querySelector('.lead-summary'), null, 'a lead without a summary renders no empty paragraph');
+    // The previous lead moves into the list once; it is never shown twice.
+    assert.equal(r.list.querySelectorAll(`a[href="${feedJson.items[0].link}"]`).length, 1);
+    assert.equal(r.list.querySelector('.recent-list a').getAttribute('href'), feedJson.items[0].link);
     assert.equal(r.status, 'Latest investigations updated.');
     assert.equal(r.revision, NEWER);
   },
@@ -134,7 +139,7 @@ const tests = {
 
   async 'fewer items in a newer feed still render'() {
     const r = await run({ json: { revision: NEWER, items: feedJson.items.slice(0, 3) } });
-    assert.equal(r.list.querySelectorAll('a.feed-item').length, 3);
+    assert.equal(r.list.querySelectorAll('a.feed-link').length, 3);
   },
 
   async 'a corrected headline with a newer revision is picked up'() {
@@ -143,7 +148,33 @@ const tests = {
     edited.revision = NEWER;
     const r = await run({ json: edited });
     assert.ok(!r.untouched);
-    assert.match(r.list.querySelectorAll('.feed-title')[2].textContent, /\(corrected\)$/);
+    assert.match(r.list.querySelectorAll('.recent-title')[1].textContent, /\(corrected\)$/);
+  },
+
+  async 'a corrected lead summary with a newer revision is picked up'() {
+    const edited = structuredClone(feedJson);
+    edited.items[0].summary = 'A corrected summary.';
+    edited.revision = NEWER;
+    const r = await run({ json: edited });
+    assert.ok(!r.untouched);
+    assert.equal(r.list.querySelector('.lead-summary').textContent, 'A corrected summary.');
+  },
+
+  async 'changes below the rows shown on the page do not touch the DOM'() {
+    if (feedJson.items.length < 6) return;
+    const edited = structuredClone(feedJson);
+    edited.items[5].title += ' (corrected)';
+    edited.items[1].summary = 'List summaries are not displayed.';
+    edited.revision = NEWER;
+    const r = await run({ json: edited });
+    assert.ok(r.untouched);
+    assert.equal(r.status, '');
+  },
+
+  async 'a single story renders as a lead with no empty list'() {
+    const r = await run({ json: { revision: NEWER, items: feedJson.items.slice(0, 1) } });
+    assert.equal(r.list.querySelectorAll('a.feed-link').length, 1);
+    assert.equal(r.list.querySelector('.recent'), null);
   },
 
   async 'missing or malformed JSON revisions cannot replace the rows'() {
@@ -168,9 +199,9 @@ const tests = {
   async 'no-feed fallback is replaced by a valid feed'() {
     const r = await run({
       json: withNewStory(OLDER),
-      mutate: l => { l.innerHTML = '<p class="py-2.5 text-sm text-brand-sand">fallback</p>'; },
+      mutate: l => { l.innerHTML = '<p class="feed-empty">fallback</p>'; },
     });
-    assert.equal(r.list.querySelectorAll('a.feed-item').length, 11);
+    assert.equal(r.list.querySelectorAll('a.feed-link').length, 5);
   },
 
   async 'failures keep the pre-rendered rows'() {
@@ -191,7 +222,7 @@ const tests = {
     const evil = { revision: NEWER, items: [{ title: '<img src=x onerror=alert(1)>', link: 'https://investigations.restoring-democracy.org/p/x"y', categorySource: 'section', category: '<b>c</b>' }] };
     const r = await run({ json: evil });
     assert.equal(r.list.querySelectorAll('img, b').length, 0);
-    assert.equal(r.list.querySelector('a.feed-item').getAttribute('href'), 'https://investigations.restoring-democracy.org/p/x"y');
+    assert.equal(r.list.querySelector('a.feed-link').getAttribute('href'), 'https://investigations.restoring-democracy.org/p/x"y');
   },
 };
 

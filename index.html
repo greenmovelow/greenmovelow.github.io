@@ -1,11 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <link rel="preload" as="image" type="image/webp"
-        href="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.webp"
-        imagesrcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_320.webp 320w, /assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.webp 640w"
-        imagesizes="(min-width:1024px) 200px, (min-width:768px) 172px, 143px"
-        fetchpriority="high">
   <link rel="preload" href="/assets/fonts/inter-v20-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/lora-v37-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -99,22 +94,57 @@
 
 
   <style>
-    /* Latest feed — lead (newest) row polish */
-    .feed-lead { padding-top: .3rem; padding-bottom: .7rem; }
-    .feed-lead .feed-title { font-size: .98rem; line-height: 1.3; font-weight: 700; color: #f6f1e6; }
-    .feed-lead:hover .feed-title { color: #d4af37; }
-    /* Section labels are a column on desktop and a second line on phones. */
-    .feed-row { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: .75rem; row-gap: .25rem; align-items: baseline; }
-    .feed-row .feed-title { grid-column: 2; grid-row: 1; min-width: 0; overflow-wrap: anywhere; }
-    .feed-date { grid-column: 1; grid-row: 1; }
-    .feed-category { grid-column: 2; grid-row: 2; font-size: .75rem; line-height: 1.4; color: #e4d5b9; overflow-wrap: anywhere; }
-    .feed-columns { display: none; }
+    /* Homepage-only styles. Shared rules live in /assets/css/styles.css. */
+
+    /* Masthead: the publication name sits directly under the header bar. */
+    .home-masthead h1 { text-wrap: balance; }
+
+    /* Latest investigations: lead story plus a compact list of recent headlines.
+       The markup inside #latest-feed is generated (see the markers below) and
+       mirrored by /assets/js/latest-feed.js, so it is styled here by class. */
+    #latest-feed { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 1.75rem; }
+    .lead-story { position: relative; min-width: 0; }
+    .lead-kicker { margin-bottom: .5rem; font-size: .75rem; line-height: 1.4; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #2d5c4f; }
+    .lead-title { font-size: 1.625rem; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; color: #24473e; overflow-wrap: break-word; text-wrap: pretty; }
+    .lead-title a { color: inherit; }
+    /* The whole lead is one click target; the headline is its only link. */
+    .lead-title a::after { content: ""; position: absolute; inset: 0; }
+    .lead-date { margin-top: .625rem; font-size: .8125rem; line-height: 1.4; color: #475569; }
+    .lead-summary { margin-top: .75rem; max-width: 38rem; font-size: 1rem; line-height: 1.6; color: #334155; overflow-wrap: break-word; }
+    .lead-cta { margin-top: .875rem; font-size: .875rem; line-height: 1.4; font-weight: 600; color: #2d5c4f; }
+    .lead-story:hover .lead-title a, .lead-story:hover .lead-cta { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .recent { min-width: 0; border-top: 1px solid #d9d4c7; padding-top: 1.25rem; }
+    .recent-label { font-size: .75rem; line-height: 1.4; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #475569; }
+    .recent-list li + li { border-top: 1px solid rgba(36, 71, 62, .12); }
+    .recent-list a { display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: .75rem; align-items: baseline; padding: .75rem 0; }
+    .recent-list li:last-child a { padding-bottom: 0; }
+    .recent-date { font-size: .8125rem; line-height: 1.4; color: #475569; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .recent-title { font-size: 1.0625rem; line-height: 1.35; font-weight: 700; color: #24473e; overflow-wrap: break-word; }
+    .recent-list a:hover .recent-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .feed-empty { font-size: 1rem; line-height: 1.6; color: #334155; }
     @media (min-width: 768px) {
-      .feed-lead .feed-title { font-size: 1.05rem; }
-      .feed-row, .feed-columns { grid-template-columns: 3.5rem minmax(0, 1fr) 14rem; }
-      .feed-category { grid-column: 3; grid-row: 1; }
-      .feed-columns { display: grid; column-gap: .75rem; padding: 0 0 .5rem; font-size: .7rem; color: #e4d5b9; }
+      .lead-title { font-size: 2.25rem; line-height: 1.15; }
+      .lead-summary { font-size: 1.0625rem; }
     }
+    @media (min-width: 1024px) {
+      #latest-feed { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: 3rem; }
+      .lead-title { font-size: 2.5rem; }
+      .recent { border-top: 0; padding-top: 0; border-left: 1px solid #d9d4c7; padding-left: 3rem; }
+      .recent-list a { grid-template-columns: minmax(0, 1fr); row-gap: .125rem; }
+    }
+
+    /* Green sections: near-white text; links are identified by an underline. */
+    .on-green-link { color: #F6F7F8; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(246, 247, 248, .55); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .2s; }
+    .on-green-link:hover { text-decoration-color: #F6F7F8; text-decoration-thickness: 2px; }
+    #standards .standard-card { border-color: rgba(246, 247, 248, .16); }
+    #standards .standard-card:hover { border-color: rgba(246, 247, 248, .34); }
+    #contact .tips-bar { background: rgba(26, 51, 44, .55); border-color: rgba(246, 247, 248, .18); }
+
+    /* Keyboard focus: the site-wide gold ring is too faint on warm paper. */
+    main :focus-visible, footer :focus-visible { outline: 2px solid #F6F7F8; outline-offset: 3px; }
+    #latest :focus-visible, #investigations :focus-visible, #support :focus-visible { outline-color: #24473e; }
+    .lead-title a:focus-visible { outline: none; }
+    .lead-title a:focus-visible::after { outline: 2px solid #24473e; outline-offset: 6px; border-radius: 2px; }
   </style>
 
   <script src="/assets/js/actions.js" defer></script>
@@ -216,33 +246,17 @@
   <div class="h-16 lg:h-[68px]" aria-hidden="true"></div>
 
   <!-- ══════════════════════════════════════════
-       MASTHEAD — compact; current reporting follows directly
+       MASTHEAD — text only; the logo lives in the header bar and the
+       lead story follows directly
   ══════════════════════════════════════════ -->
-  <header class="hero-section pt-8 pb-10 md:pt-12 md:pb-14 lg:pt-16 lg:pb-16 px-4 text-center">
+  <header class="home-masthead bg-brand-green-dark px-4 pt-5 pb-7 md:pt-9 md:pb-10 text-center">
+    <div class="max-w-3xl mx-auto">
 
-    <div class="relative max-w-4xl mx-auto z-10">
-
-      <picture>
-        <source type="image/webp"
-                srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_320.webp 320w, /assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.webp 640w"
-                sizes="(min-width:1024px) 200px, (min-width:768px) 172px, 143px">
-        <img src="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.png"
-             alt="Restoring Democracy's Promise logo"
-             width="1536"
-             height="857"
-             fetchpriority="high"
-             decoding="async"
-             class="mx-auto mb-5 h-16 md:h-20 lg:h-24 w-auto drop-shadow-md">
-      </picture>
-
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-brand-gold
-                 tracking-tight leading-[1.05]">
+      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-white tracking-tight leading-tight">
         Restoring Democracy's Promise
       </h1>
 
-      <div class="w-24 h-0.5 bg-brand-gold mx-auto mt-5 mb-4 opacity-70"></div>
-
-      <p class="text-base md:text-lg text-brand-sand leading-relaxed max-w-2xl mx-auto">
+      <p class="mt-3 md:mt-4 text-base md:text-lg text-brand-white leading-snug md:leading-relaxed max-w-2xl mx-auto">
         Independent investigative journalism based in Iowa, examining surveillance, immigration, education, elections, public money, and the institutions shaping democratic life.
       </p>
 
@@ -253,22 +267,23 @@
 
     <!-- ══════════════════════════════════════════
          LATEST INVESTIGATIONS
-         #latest-feed is pre-rendered at build time and refreshed by the
-         script below only when the JSON is newer. The archive link sits
+         #latest-feed is pre-rendered at build time (newest story as the
+         lead, then four recent headlines) and refreshed by the script
+         below only when the JSON is newer. The archive link sits
          outside it so it survives both success and failure.
     ══════════════════════════════════════════ -->
-    <section id="latest" class="bg-brand-offblack border-b border-brand-gold/15" aria-label="Latest publications">
-      <div class="max-w-5xl mx-auto px-4 py-8 md:py-10">
-        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-gold mb-5">Latest Investigations</h2>
+    <section id="latest" class="bg-brand-cream" aria-label="Latest publications">
+      <div class="max-w-6xl mx-auto px-4 pt-7 pb-10 md:pt-12 md:pb-14">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark mb-4 md:mb-6">Latest Investigations</h2>
         <p id="feed-status" class="sr-only" role="status"></p>
-        <div id="latest-feed" data-feed-revision="2026-12-03T22:49:08Z" class="min-w-0 divide-y divide-white/5">
+        <div id="latest-feed" data-feed-revision="2026-12-09T23:02:58Z">
           <!-- latest-feed:start — generated from latest-investigations.json by scripts/build_latest_investigations.py; do not edit by hand -->
-          <div class="feed-columns" aria-hidden="true"><span>Date</span><span>Publication</span><span>Category</span></div><a href="https://investigations.restoring-democracy.org/p/des-moines-teen-plate-reader-history" target="_blank" rel="noopener noreferrer" class="feed-item feed-row feed-lead py-2.5 rounded group"><time class="feed-date text-xs text-brand-sand/80 tabular-nums" datetime="2026-12-03">Dec 3</time><span class="feed-title text-sm text-brand-sand group-hover:text-brand-gold transition font-medium leading-snug">Police Found a Des Moines Teen Safe. How Much Plate-Reader History Did They Need?</span><span class="feed-category"><span class="sr-only">Category: </span>Surveillance &amp; Technology</span></a><a href="https://investigations.restoring-democracy.org/p/they-called-for-accountability-their" target="_blank" rel="noopener noreferrer" class="feed-item feed-row py-2.5 rounded group"><time class="feed-date text-xs text-brand-sand/80 tabular-nums" datetime="2026-11-30">Nov 30</time><span class="feed-title text-sm text-brand-sand group-hover:text-brand-gold transition font-medium leading-snug">“Accountability” on Air. Silence on Veritas.</span><span class="feed-category"><span class="sr-only">Category: </span>Christian Nationalism</span></a><a href="https://investigations.restoring-democracy.org/p/armys-nearly-10-million-iowa-lead" target="_blank" rel="noopener noreferrer" class="feed-item feed-row py-2.5 rounded group"><time class="feed-date text-xs text-brand-sand/80 tabular-nums" datetime="2026-11-23">Nov 23</time><span class="feed-title text-sm text-brand-sand group-hover:text-brand-gold transition font-medium leading-snug">Army’s Nearly $10 Million Iowa Lead-Azide Contract Leaves Cleanup Questions</span><span class="feed-category"><span class="sr-only">Category: </span>Money and Institutions</span></a><a href="https://investigations.restoring-democracy.org/p/iowa-2026-election-willems-bird-split-ticket-voting" target="_blank" rel="noopener noreferrer" class="feed-item feed-row py-2.5 rounded group"><time class="feed-date text-xs text-brand-sand/80 tabular-nums" datetime="2026-11-16">Nov 16</time><span class="feed-title text-sm text-brand-sand group-hover:text-brand-gold transition font-medium leading-snug">Beyond the Blue Wave: What Iowa’s Ballots Reveal</span><span class="feed-category"><span class="sr-only">Category: </span>National &amp; State Elections</span></a><a href="https://investigations.restoring-democracy.org/p/four-of-every-five-dollars-in-birds" target="_blank" rel="noopener noreferrer" class="feed-item feed-row py-2.5 rounded group"><time class="feed-date text-xs text-brand-sand/80 tabular-nums" datetime="2026-10-29">Oct 29</time><span class="feed-title text-sm text-brand-sand group-hover:text-brand-gold transition font-medium leading-snug">Four of Every Five Dollars in Bird’s 2026 AG Campaign Come From RAGA</span><span class="feed-category"><span class="sr-only">Category: </span>National &amp; State Elections</span></a><a href="https://investigations.restoring-democracy.org/p/justice-department-voter-data-reached" target="_blank" rel="noopener noreferrer" class="feed-item feed-row py-2.5 rounded group"><time class="feed-date text-xs text-brand-sand/80 tabular-nums" datetime="2026-10-15">Oct 15</time><span class="feed-title text-sm text-brand-sand group-hover:text-brand-gold transition font-medium leading-snug">Justice Department Voter Data Reached ICE Before a Judge Ruled the Program Unlawful</span><span class="feed-category"><span class="sr-only">Category: </span>Voting Rights &amp; Election Systems</span></a><a href="https://investigations.restoring-democracy.org/p/court-vacates-doj-voter-list-policy" target="_blank" rel="noopener noreferrer" class="feed-item feed-row py-2.5 rounded group"><time class="feed-date text-xs text-brand-sand/80 tabular-nums" datetime="2026-10-15">Oct 15</time><span class="feed-title text-sm text-brand-sand group-hover:text-brand-gold transition font-medium leading-snug">Court Vacates DOJ Voter List Policy, Leaving Iowa File’s Fate Unresolved</span><span class="feed-category"><span class="sr-only">Category: </span>Voting Rights &amp; Election Systems</span></a><a href="https://investigations.restoring-democracy.org/p/hinsons-campaign-took-24500-from" target="_blank" rel="noopener noreferrer" class="feed-item feed-row py-2.5 rounded group"><time class="feed-date text-xs text-brand-sand/80 tabular-nums" datetime="2026-10-04">Oct 4</time><span class="feed-title text-sm text-brand-sand group-hover:text-brand-gold transition font-medium leading-snug">Hinson’s campaign took $24,500 from detention companies’ PACs and their CEOs</span><span class="feed-category"><span class="sr-only">Category: </span>National &amp; State Elections</span></a><a href="https://investigations.restoring-democracy.org/p/the-supreme-court-put-save-back-in" target="_blank" rel="noopener noreferrer" class="feed-item feed-row py-2.5 rounded group"><time class="feed-date text-xs text-brand-sand/80 tabular-nums" datetime="2026-09-26">Sep 26</time><span class="feed-title text-sm text-brand-sand group-hover:text-brand-gold transition font-medium leading-snug">The Supreme Court Put SAVE Back in Play</span><span class="feed-category"><span class="sr-only">Category: </span>Voting Rights &amp; Election Systems</span></a><a href="https://investigations.restoring-democracy.org/p/des-moines-expanded-plate-reader" target="_blank" rel="noopener noreferrer" class="feed-item feed-row py-2.5 rounded group"><time class="feed-date text-xs text-brand-sand/80 tabular-nums" datetime="2026-09-20">Sep 20</time><span class="feed-title text-sm text-brand-sand group-hover:text-brand-gold transition font-medium leading-snug">Des Moines Expanded Plate Reader Use, Then Asked What to Cut</span><span class="feed-category"><span class="sr-only">Category: </span>Surveillance &amp; Technology</span></a><a href="https://investigations.restoring-democracy.org/p/who-decides-about-central-iowas-plate" target="_blank" rel="noopener noreferrer" class="feed-item feed-row py-2.5 rounded group"><time class="feed-date text-xs text-brand-sand/80 tabular-nums" datetime="2026-09-15">Sep 15</time><span class="feed-title text-sm text-brand-sand group-hover:text-brand-gold transition font-medium leading-snug">Who Decides the Future of Central Iowa’s Plate Readers?</span><span class="feed-category"><span class="sr-only">Category: </span>Surveillance &amp; Technology</span></a>
+          <article class="lead-story"><p class="lead-kicker"><span class="sr-only">Category: </span>Surveillance &amp; Technology</p><h3 class="lead-title font-serif"><a href="https://investigations.restoring-democracy.org/p/des-moines-teen-plate-reader-history" target="_blank" rel="noopener noreferrer" class="feed-link">Police Found a Des Moines Teen Safe. How Much Plate-Reader History Did They Need?</a></h3><p class="lead-date"><time datetime="2026-12-03">Dec. 3, 2026</time></p><p class="lead-summary">Police say plate readers and cellphone analysis helped identify a vehicle within hours. The teen was found safe that night. How far back investigators searched remains unclear.</p><p class="lead-cta" aria-hidden="true">Read the investigation &rarr;</p></article><div class="recent"><h3 class="recent-label">More recent reporting</h3><ul class="recent-list"><li><a href="https://investigations.restoring-democracy.org/p/they-called-for-accountability-their" target="_blank" rel="noopener noreferrer" class="feed-link"><time class="recent-date" datetime="2026-11-30">Nov. 30</time><span class="recent-title font-serif">“Accountability” on Air. Silence on Veritas.</span></a></li><li><a href="https://investigations.restoring-democracy.org/p/armys-nearly-10-million-iowa-lead" target="_blank" rel="noopener noreferrer" class="feed-link"><time class="recent-date" datetime="2026-11-23">Nov. 23</time><span class="recent-title font-serif">Army’s Nearly $10 Million Iowa Lead-Azide Contract Leaves Cleanup Questions</span></a></li><li><a href="https://investigations.restoring-democracy.org/p/iowa-2026-election-willems-bird-split-ticket-voting" target="_blank" rel="noopener noreferrer" class="feed-link"><time class="recent-date" datetime="2026-11-16">Nov. 16</time><span class="recent-title font-serif">Beyond the Blue Wave: What Iowa’s Ballots Reveal</span></a></li><li><a href="https://investigations.restoring-democracy.org/p/four-of-every-five-dollars-in-birds" target="_blank" rel="noopener noreferrer" class="feed-link"><time class="recent-date" datetime="2026-10-29">Oct. 29</time><span class="recent-title font-serif">Four of Every Five Dollars in Bird’s 2026 AG Campaign Come From RAGA</span></a></li></ul></div>
           <!-- latest-feed:end -->
         </div>
-        <p class="mt-6">
+        <p class="mt-8">
           <a href="https://investigations.restoring-democracy.org/archive"
-             class="inline-flex items-center gap-1 text-brand-gold font-semibold text-sm md:text-base hover:text-brand-orange transition">
+             class="inline-flex items-center gap-1 rounded-full border-2 border-brand-green-dark px-5 py-2.5 text-brand-green-dark font-semibold text-sm md:text-base hover:bg-brand-green-dark hover:text-brand-white transition">
             Browse all investigations &rarr;
           </a>
         </p>
@@ -276,11 +291,11 @@
     </section>
 
     <!-- ══════════════════════════════════════════
-         FEATURED INVESTIGATIONS
+         SIGNATURE INVESTIGATIONS (curated; edited by hand)
     ══════════════════════════════════════════ -->
-    <section id="investigations" class="py-12 md:py-16 bg-brand-cream">
+    <section id="investigations" class="py-12 md:py-16 bg-brand-cream border-t border-paper">
       <div class="max-w-6xl mx-auto px-4">
-        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark mb-6">Featured Investigations</h2>
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark mb-6">Signature Investigations</h2>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
 
@@ -349,21 +364,21 @@
     ══════════════════════════════════════════ -->
     <section id="about" class="py-12 md:py-16 bg-brand-green-dark">
       <div class="max-w-3xl mx-auto px-4">
-        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-gold mb-5">About RDP</h2>
-        <p class="text-brand-sand text-base leading-relaxed">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-white mb-5">About RDP</h2>
+        <p class="text-brand-white text-base leading-relaxed">
           Restoring Democracy&rsquo;s Promise is an independent investigative newsroom based in Iowa, founded in 2023. We follow systems of power, not party lines.
         </p>
-        <p class="mt-4 text-brand-sand text-base leading-relaxed">
+        <p class="mt-4 text-brand-white text-base leading-relaxed">
           Timothy C. Tucker is RDP&rsquo;s founder and executive editor and a member of
-          <a href="https://www.ire.org/" target="_blank" rel="noopener noreferrer" class="text-brand-gold underline underline-offset-2 hover:text-brand-orange">Investigative Reporters &amp; Editors (IRE)</a>.
+          <a href="https://www.ire.org/" target="_blank" rel="noopener noreferrer" class="on-green-link">Investigative Reporters &amp; Editors (IRE)</a>.
         </p>
-        <p id="analytics" class="mt-4 text-brand-sand text-base leading-relaxed">
+        <p id="analytics" class="mt-4 text-brand-white text-base leading-relaxed">
           RDP Analytics, our research and methods division, builds data models, network maps and statistical analyses for our reporting and supports journalists, researchers and public-interest organizations.
         </p>
         <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-          <a href="/about/" class="text-brand-gold text-sm font-semibold hover:text-brand-orange transition">About RDP &rarr;</a>
-          <a href="/team/" class="text-brand-gold text-sm font-semibold hover:text-brand-orange transition">Team &rarr;</a>
-          <a href="/analytics/" class="text-brand-gold text-sm font-semibold hover:text-brand-orange transition">RDP Analytics &rarr;</a>
+          <a href="/about/" class="on-green-link text-sm">About RDP &rarr;</a>
+          <a href="/team/" class="on-green-link text-sm">Team &rarr;</a>
+          <a href="/analytics/" class="on-green-link text-sm">RDP Analytics &rarr;</a>
         </div>
       </div>
     </section>
@@ -373,43 +388,43 @@
     ══════════════════════════════════════════ -->
     <section id="standards" class="py-12 md:py-16 bg-brand-green">
       <div class="max-w-6xl mx-auto px-4">
-        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-gold mb-6">Standards</h2>
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-white mb-6">Standards</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
           <div class="standard-card rounded-xl p-5">
             <h3 class="font-serif text-base font-bold text-brand-white mb-2">How we report</h3>
-            <p class="text-brand-sand text-sm leading-relaxed">
+            <p class="text-brand-white text-sm leading-relaxed">
               We start with primary records: statutes, contracts, court filings, procurement documents and audits. We say what the records show and what they do not.
             </p>
-            <a href="/about/" class="mt-3 inline-block text-brand-gold text-sm font-semibold hover:text-brand-orange transition">Editorial standards &rarr;</a>
+            <a href="/about/" class="mt-3 inline-block on-green-link text-sm">Editorial standards &rarr;</a>
           </div>
 
           <div class="standard-card rounded-xl p-5">
             <h3 class="font-serif text-base font-bold text-brand-white mb-2">Corrections</h3>
-            <p class="text-brand-sand text-sm leading-relaxed">
+            <p class="text-brand-white text-sm leading-relaxed">
               When we get a fact wrong, we correct it in a dated note on the article. We do not stealth-edit.
             </p>
-            <a href="/corrections/" class="mt-3 inline-block text-brand-gold text-sm font-semibold hover:text-brand-orange transition">Corrections policy and log &rarr;</a>
+            <a href="/corrections/" class="mt-3 inline-block on-green-link text-sm">Corrections policy and log &rarr;</a>
           </div>
 
           <div class="standard-card rounded-xl p-5">
             <h3 class="font-serif text-base font-bold text-brand-white mb-2">Independence</h3>
-            <p class="text-brand-sand text-sm leading-relaxed">
+            <p class="text-brand-white text-sm leading-relaxed">
               Independent of political parties, candidates, and government agencies. No advertising, corporate sponsorships or government funding, and no contributions that carry editorial conditions.
             </p>
             <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-              <a href="/privacy-policy/" class="text-brand-gold text-sm font-semibold hover:text-brand-orange transition">Privacy policy &rarr;</a>
-              <a href="/security-policy/" class="text-brand-gold text-sm font-semibold hover:text-brand-orange transition">Security policy &rarr;</a>
+              <a href="/privacy-policy/" class="on-green-link text-sm">Privacy policy &rarr;</a>
+              <a href="/security-policy/" class="on-green-link text-sm">Security policy &rarr;</a>
             </div>
           </div>
 
           <div class="standard-card rounded-xl p-5">
             <h3 class="font-serif text-base font-bold text-brand-white mb-2">AI use</h3>
-            <p class="text-brand-sand text-sm leading-relaxed">
+            <p class="text-brand-white text-sm leading-relaxed">
               Read how RDP uses artificial intelligence and computational tools while preserving human
               editorial responsibility, source protection, verification, and transparency.
             </p>
-            <a href="/ai-use/" class="mt-3 inline-block text-brand-gold text-sm font-semibold hover:text-brand-orange transition">AI use and editorial principles &rarr;</a>
+            <a href="/ai-use/" class="mt-3 inline-block on-green-link text-sm">AI use and editorial principles &rarr;</a>
           </div>
 
         </div>
@@ -440,24 +455,24 @@
     ══════════════════════════════════════════ -->
     <section id="contact" class="py-12 md:py-16 bg-brand-green">
       <div class="max-w-3xl mx-auto px-4">
-        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-gold mb-5">Contact</h2>
-        <p class="text-brand-sand text-base leading-relaxed">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-white mb-5">Contact</h2>
+        <p class="text-brand-white text-base leading-relaxed">
           General inquiries:
-          <a href="mailto:webmaster@restoring-democracy.org" class="text-brand-gold underline underline-offset-2 hover:text-brand-orange break-all">webmaster@restoring-democracy.org</a>
+          <a href="mailto:webmaster@restoring-democracy.org" class="on-green-link break-all">webmaster@restoring-democracy.org</a>
           &middot;
-          <a href="tel:+17542936975" class="text-brand-gold underline underline-offset-2 hover:text-brand-orange whitespace-nowrap">754-293-6975</a>
+          <a href="tel:+17542936975" class="on-green-link whitespace-nowrap">754-293-6975</a>
         </p>
-        <p class="mt-3 text-brand-sand text-base leading-relaxed">
+        <p class="mt-3 text-brand-white text-base leading-relaxed">
           Found an error?
-          <a href="/corrections/" class="text-brand-gold underline underline-offset-2 hover:text-brand-orange">Report it on our corrections page &rarr;</a>
+          <a href="/corrections/" class="on-green-link">Report it on our corrections page &rarr;</a>
         </p>
         <div class="tips-bar rounded-xl p-6 mt-6">
-          <p class="text-brand-sand text-sm leading-relaxed">
-            <span class="text-brand-gold font-semibold">Sensitive information:</span>
+          <p class="text-brand-white text-sm leading-relaxed">
+            <strong class="font-bold">Sensitive information:</strong>
             use Secure Tips, not ordinary email or phone. The page explains how to reach us by Signal or a dedicated tip address, and the risks of each. No contact method is risk-free.
           </p>
           <a href="/secure-tips/"
-             class="mt-4 inline-block text-brand-gold text-sm font-semibold hover:text-brand-sand transition">
+             class="mt-4 inline-block on-green-link text-sm">
             Visit Secure Tips &rarr;
           </a>
         </div>
@@ -469,7 +484,7 @@
   <!-- ══════════════════════════════════════════
        FOOTER
   ══════════════════════════════════════════ -->
-  <footer class="bg-brand-green-dark text-brand-sand border-t border-brand-gold/15 py-12 px-4" role="contentinfo">
+  <footer class="bg-brand-green-dark text-brand-white border-t border-white/10 py-12 px-4" role="contentinfo">
     <div class="max-w-6xl mx-auto">
       <h2 class="sr-only">Site information</h2>
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
@@ -479,52 +494,51 @@
             <source srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.webp" type="image/webp">
             <img src="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.png" loading="lazy" decoding="async" class="h-9 w-auto mb-3" alt="Restoring Democracy's Promise logo" width="1536" height="857">
           </picture>
-          <p class="font-serif text-xs italic text-brand-gold">Quantifying the Truth</p>
-          <p class="text-xs text-brand-sand/80 mt-0.5">Engineering Precision Journalism</p>
+          <p class="font-serif text-xs italic text-brand-white/80">Quantifying the Truth</p>
         </div>
 
         <div>
-          <h3 class="text-xs uppercase tracking-wider font-bold text-brand-sand/80 mb-3">Investigations</h3>
+          <h3 class="text-xs uppercase tracking-wider font-bold text-brand-white/80 mb-3">Investigations</h3>
           <ul class="space-y-1.5 text-sm">
-            <li><a href="https://investigations.restoring-democracy.org" class="text-brand-gold hover:text-brand-sand transition font-semibold">Browse Investigations &#8599;</a></li>
-            <li><a href="/journalism/"                 class="text-brand-sand/80 hover:text-brand-gold transition">Key Investigations</a></li>
-            <li><a href="https://investigations.restoring-democracy.org/feed" class="text-brand-sand/80 hover:text-brand-gold transition">RSS feed</a></li>
+            <li><a href="https://investigations.restoring-democracy.org" class="text-brand-white hover:underline underline-offset-4 transition font-semibold">Browse Investigations &#8599;</a></li>
+            <li><a href="/journalism/"                 class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">Key Investigations</a></li>
+            <li><a href="https://investigations.restoring-democracy.org/feed" class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">RSS feed</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-xs uppercase tracking-wider font-bold text-brand-sand/80 mb-3">Organization</h3>
+          <h3 class="text-xs uppercase tracking-wider font-bold text-brand-white/80 mb-3">Organization</h3>
           <ul class="space-y-1.5 text-sm">
-            <li><a href="/about/"             class="text-brand-sand/80 hover:text-brand-gold transition">About RDP</a></li>
-            <li><a href="/team/"              class="text-brand-sand/80 hover:text-brand-gold transition">Team</a></li>
-            <li><a href="/analytics/"         class="text-brand-sand/80 hover:text-brand-gold transition">RDP Analytics</a></li>
-            <li><a href="/corrections/"      class="text-brand-sand/80 hover:text-brand-gold transition">Corrections</a></li>
-            <li><a href="/ai-use/"            class="text-brand-sand/80 hover:text-brand-gold transition">AI Use &amp; Editorial Principles</a></li>
-            <li><a href="/privacy-policy/" class="text-brand-sand/80 hover:text-brand-gold transition">Privacy Policy</a></li>
-            <li><a href="/security-policy/" class="text-brand-sand/80 hover:text-brand-gold transition">Security Policy</a></li>
+            <li><a href="/about/"             class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">About RDP</a></li>
+            <li><a href="/team/"              class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">Team</a></li>
+            <li><a href="/analytics/"         class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">RDP Analytics</a></li>
+            <li><a href="/corrections/"      class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">Corrections</a></li>
+            <li><a href="/ai-use/"            class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">AI Use &amp; Editorial Principles</a></li>
+            <li><a href="/privacy-policy/" class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">Privacy Policy</a></li>
+            <li><a href="/security-policy/" class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">Security Policy</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-xs uppercase tracking-wider font-bold text-brand-sand/80 mb-3">Contact</h3>
+          <h3 class="text-xs uppercase tracking-wider font-bold text-brand-white/80 mb-3">Contact</h3>
           <ul class="space-y-2 text-sm">
             <li>
-              <span class="text-brand-sand/80">General inquiries: </span>
+              <span class="text-brand-white/80">General inquiries: </span>
               <a href="tel:+17542936975"
-                 class="text-brand-orange hover:text-brand-gold transition whitespace-nowrap">
+                 class="text-brand-white underline underline-offset-4 decoration-white/50 hover:decoration-white transition whitespace-nowrap">
                 754-293-6975
               </a>
             </li>
             <li>
-              <span class="text-brand-sand/80 text-xs block">General &amp; Webmaster</span>
+              <span class="text-brand-white/80 text-xs block">General &amp; Webmaster</span>
               <a href="mailto:webmaster@restoring-democracy.org"
-                 class="text-brand-orange hover:text-brand-gold transition">
+                 class="text-brand-white underline underline-offset-4 decoration-white/50 hover:decoration-white transition">
                 webmaster@restoring-democracy.org
               </a>
             </li>
             <li class="pt-1">
               <a href="/secure-tips/"
-                 class="text-brand-gold hover:text-brand-orange transition font-semibold text-xs uppercase tracking-wide">
+                 class="text-brand-white hover:underline underline-offset-4 transition font-semibold text-xs uppercase tracking-wide">
                 Secure Tips &rarr;
               </a>
             </li>
@@ -535,22 +549,22 @@
 
       <div class="border-t border-white/8 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
         <div class="footer-tooltip">
-          <p class="text-xs text-brand-sand/80">
+          <p class="text-xs text-brand-white/80">
             &copy; 2023&ndash;2026 Restoring Democracy's Promise. All rights reserved.
           </p>
           <span class="tooltip-text">This project is powered by receipts.</span>
         </div>
         <div class="flex items-center gap-4">
           <a href="https://investigations.restoring-democracy.org"
-             class="text-xs text-brand-sand/80 hover:text-brand-gold transition">Browse Investigations &#8599;</a>
+             class="text-xs text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">Browse Investigations &#8599;</a>
           <a href="https://investigations.restoring-democracy.org/feed"
-             class="inline-flex items-center gap-1 text-xs text-brand-sand/80 hover:text-brand-orange transition"
+             class="inline-flex items-center gap-1 text-xs text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition"
              aria-label="RSS feed">
             <svg width="11" height="11" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.18 17.82a2.18 2.18 0 1 0 0-4.36 2.18 2.18 0 0 0 0 4.36ZM4 11.06A8.94 8.94 0 0 1 12.94 20h-2.4A6.54 6.54 0 0 0 4 13.46v-2.4Zm0-4.06A13 13 0 0 1 17 20h-2.4A10.6 10.6 0 0 0 4 9.4V7Z"/></svg>
             RSS
           </a>
           <a href="/privacy-policy/"
-             class="text-xs text-brand-sand/80 hover:text-brand-gold transition">Privacy</a>
+             class="text-xs text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">Privacy</a>
         </div>
       </div>
 

@@ -1,12 +1,13 @@
 {
   "source": "https://investigations.restoring-democracy.org/feed",
-  "revision": "2026-12-03T22:49:08Z",
+  "revision": "2026-12-09T23:02:58Z",
   "items": [
     {
       "title": "Police Found a Des Moines Teen Safe. How Much Plate-Reader History Did They Need?",
       "link": "https://investigations.restoring-democracy.org/p/des-moines-teen-plate-reader-history",
       "date": "2026-12-03",
       "dateLabel": "Dec 3",
+      "summary": "Police say plate readers and cellphone analysis helped identify a vehicle within hours. The teen was found safe that night. How far back investigators searched remains unclear.",
       "sectionId": 450386,
       "category": "Surveillance & Technology",
       "categorySource": "section"
@@ -16,6 +17,7 @@
       "link": "https://investigations.restoring-democracy.org/p/they-called-for-accountability-their",
       "date": "2026-11-30",
       "dateLabel": "Nov 30",
+      "summary": "Should audiences be told about the Veritas relationships described in public filings?",
       "sectionId": 450383,
       "category": "Christian Nationalism",
       "categorySource": "section"
@@ -25,6 +27,7 @@
       "link": "https://investigations.restoring-democracy.org/p/armys-nearly-10-million-iowa-lead",
       "date": "2026-11-23",
       "dateLabel": "Nov 23",
+      "summary": "The Army reported one offer and $770,810 committed at the award. Records reviewed do not establish whether the contractor would test or clean up neighboring property.",
       "sectionId": 450382,
       "category": "Money and Institutions",
       "categorySource": "section"
@@ -34,6 +37,7 @@
       "link": "https://investigations.restoring-democracy.org/p/iowa-2026-election-willems-bird-split-ticket-voting",
       "date": "2026-11-16",
       "dateLabel": "Nov 16",
+      "summary": "An analysis of all 99 counties reveals extensive split-ticket voting, with a particularly striking result in the county where Brenna Bird sued a Republican sheriff.",
       "sectionId": 95395,
       "category": "National & State Elections",
       "categorySource": "section"
@@ -43,6 +47,7 @@
       "link": "https://investigations.restoring-democracy.org/p/four-of-every-five-dollars-in-birds",
       "date": "2026-10-29",
       "dateLabel": "Oct 29",
+      "summary": "Bird praised Iowa donors twice. Her filings show RAGA supplied about 80% of her 2026 campaign cash.",
       "sectionId": 95395,
       "category": "National & State Elections",
       "categorySource": "section"
@@ -52,6 +57,7 @@
       "link": "https://investigations.restoring-democracy.org/p/justice-department-voter-data-reached",
       "date": "2026-10-15",
       "dateLabel": "Oct 15",
+      "summary": "DOJ sued California on Oct. 15 over alleged noncitizen voters, as questions remain about the fate of voter data already shared with ICE.",
       "sectionId": 450391,
       "category": "Voting Rights & Election Systems",
       "categorySource": "section"
@@ -61,6 +67,7 @@
       "link": "https://investigations.restoring-democracy.org/p/court-vacates-doj-voter-list-policy",
       "date": "2026-10-15",
       "dateLabel": "Oct 15",
+      "summary": "Iowa sent its voter list to the Justice Department in March. The Oct. 9 ruling leaves open whether the Justice Department will keep, return, or delete that data.",
       "sectionId": 450391,
       "category": "Voting Rights & Election Systems",
       "categorySource": "section"
@@ -70,6 +77,7 @@
       "link": "https://investigations.restoring-democracy.org/p/hinsons-campaign-took-24500-from",
       "date": "2026-10-04",
       "dateLabel": "Oct 4",
+      "summary": "While Hinson helped shape ICE's budget, private detention contractors' PACs and two executives gave to her campaign.",
       "sectionId": 95395,
       "category": "National & State Elections",
       "categorySource": "section"
@@ -79,6 +87,7 @@
       "link": "https://investigations.restoring-democracy.org/p/the-supreme-court-put-save-back-in",
       "date": "2026-09-26",
       "dateLabel": "Sep 26",
+      "summary": "Iowa's law already tells the state to use it.",
       "sectionId": 450391,
       "category": "Voting Rights & Election Systems",
       "categorySource": "section"
@@ -88,6 +97,7 @@
       "link": "https://investigations.restoring-democracy.org/p/des-moines-expanded-plate-reader",
       "date": "2026-09-20",
       "dateLabel": "Sep 20",
+      "summary": "Des Moines approved a plate reader renewal the same day it asked residents to weigh cuts to city services.",
       "sectionId": 450386,
       "category": "Surveillance & Technology",
       "categorySource": "section"
@@ -97,6 +107,7 @@
       "link": "https://investigations.restoring-democracy.org/p/who-decides-about-central-iowas-plate",
       "date": "2026-09-15",
       "dateLabel": "Sep 15",
+      "summary": "RDP asked 13 central Iowa jurisdictions where they stand on automated plate readers. Their answers reveal a patchwork of pauses, reviews, contract changes, and continued use.",
       "sectionId": 450386,
       "category": "Surveillance & Technology",
       "categorySource": "section"
