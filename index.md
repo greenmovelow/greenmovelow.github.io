@@ -14,7 +14,7 @@ Independent investigative journalism based in Iowa, examining surveillance, immi
 
 [Browse Investigations](https://investigations.restoring-democracy.org/archive).
 
-## Featured investigations
+## Featured Investigations
 
 Public pensions
 
