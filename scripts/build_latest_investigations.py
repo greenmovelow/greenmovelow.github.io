@@ -69,7 +69,7 @@ SUPPORTING_TITLE_PREFIXES = ("evidence locker:",)
 SUPPORTING_PATH_PREFIXES = ("/p/evidence-locker-",)
 
 # Homepage block. Rows must match the markup built by the homepage refresh
-# script (assets/js/latest-feed.js) exactly; scripts/test_latest_feed_render.js
+# script (assets/js/latest-feed-v2.js) exactly; scripts/test_latest_feed_render.js
 # enforces this.
 FEED_LINK_PREFIX = f"https://{CANONICAL_HOST}/"
 FEED_BLOCK_RE = re.compile(
@@ -298,7 +298,7 @@ def display_date(date: str, label: str, with_year: bool) -> str:
 
 
 def render_feed_html(items) -> str:
-    """Render the homepage lead story and recent list exactly as assets/js/latest-feed.js does."""
+    """Render the homepage lead story and recent list exactly as assets/js/latest-feed-v2.js does."""
     rows = []
     for item in items if isinstance(items, list) else []:
         if not isinstance(item, dict):

@@ -9,6 +9,7 @@ on:
       - .github/workflows/latest-feed-check.yml
       - scripts/test_latest_feed_render.js
       - assets/js/latest-feed.js
+      - assets/js/latest-feed-v2.js
       - index.html
       - latest-investigations.json
   push:
@@ -20,6 +21,7 @@ on:
       - .github/workflows/latest-feed-check.yml
       - scripts/test_latest_feed_render.js
       - assets/js/latest-feed.js
+      - assets/js/latest-feed-v2.js
       - index.html
       - latest-investigations.json
 

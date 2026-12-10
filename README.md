@@ -78,8 +78,8 @@ The same run renders the five newest items into the homepage's `#latest-feed` bl
 `index.html` (between the `latest-feed:start` / `latest-feed:end` markers) and
 commits both files together, so the lead and list are part of the initial HTML: they do
 not shift the page when the page loads, and they are readable without JavaScript. In the
-browser, a small script refreshes the rows from `/latest-investigations.json`
-only when that file is newer than the cached HTML. "Newer" is decided by a feed
+browser, a small script (`/assets/js/latest-feed-v2.js`) refreshes the rows from
+`/latest-investigations.json` only when that file is newer than the cached HTML. "Newer" is decided by a feed
 revision (the UTC time the importer generated the feed, e.g.
 `2026-11-14T03:00:00Z`) stored as `"revision"` in the JSON and as
 `data-feed-revision` on `#latest-feed`. It changes only when the items change,
@@ -90,6 +90,27 @@ block by hand; to re-render it from the committed JSON without network access,
 run `python scripts/build_latest_investigations.py --render-only`. If the
 markers are missing, the importer fails without changing either file.
 
+The browser renderer is a versioned asset. The homepage HTML and its scripts
+are cached separately, by browsers and by the CDN, for hours at a time, so a
+visitor can receive a page from one deploy and a script from another. A
+renderer that does not recognize the markup on the page treats the list as
+empty and overwrites it. For that reason:
+
+- `assets/js/latest-feed-v2.js` renders the current markup (lead story plus
+  recent list) and is the only feed script `index.html` loads.
+- `assets/js/latest-feed.js` is the previous row renderer, kept byte-for-byte
+  at its old path so cached copies of the previous homepage keep working. It
+  is frozen: `npm run test:feed` pins its hash. It can be deleted once no
+  cached copy of the pre-December-2026 homepage can still be served.
+- A future markup change that an older renderer cannot read gets a new file
+  (`latest-feed-v3.js`), with the current one left in place the same way.
+  `latest-investigations.json` is shared by every version, so only add fields
+  to it; do not rename or remove the ones an older renderer reads.
+
+For the same reason, homepage-only styling lives in the `<style>` block in
+`index.html` rather than in new utilities in `assets/css/styles.css`: a cached
+stylesheet from an earlier deploy still styles the page correctly.
+
 Substack's public post endpoint and homepage preload format are unsupported
 interfaces and can change. Warnings in the Actions log identify failures; the
 next scheduled run retries. A feed fetch or XML parse failure keeps the entire
@@ -98,7 +119,7 @@ imports:
 
 ```sh
 python -m unittest discover -s scripts -p 'test_latest_investigations.py'
-npm run test:feed   # pre-rendered rows match assets/js/latest-feed.js
+npm run test:feed   # pre-rendered block matches assets/js/latest-feed-v2.js; legacy renderer intact
 python scripts/build_latest_investigations.py
 ```
 

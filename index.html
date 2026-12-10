@@ -94,14 +94,40 @@
 
 
   <style>
-    /* Homepage-only styles. Shared rules live in /assets/css/styles.css. */
+    /* Homepage-only styles. Shared rules live in /assets/css/styles.css, which
+       this redesign leaves untouched: HTML and CSS are cached separately, so
+       anything the new markup needs beyond the stylesheet already deployed
+       is defined here and travels with the page. */
+
+    /* Header: the official gold wordmark (shutter and RDP lettering in one
+       image, 3:1), cropped from /assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png. */
+    .home-wordmark { display: block; height: 2.5rem; width: auto; }
+    @media (min-width: 1180px) { .home-wordmark { height: 2.75rem; } }
+    /* Desktop nav: labels never wrap. From 1024px to 1179px the full nav only
+       just fits beside the wordmark, so it runs slightly tighter there. */
+    .home-nav > * { white-space: nowrap; flex-shrink: 0; }
+    @media (min-width: 1024px) and (max-width: 1179.98px) {
+      .home-nav { gap: .75rem; }
+      .home-nav .nav-link { font-size: .8125rem; }
+    }
 
     /* Masthead: the publication name sits directly under the header bar. */
+    .home-masthead { padding-top: 1.25rem; padding-bottom: 1.75rem; }
     .home-masthead h1 { text-wrap: balance; }
+    .home-masthead p { margin-top: .75rem; line-height: 1.375; }
+    @media (min-width: 768px) {
+      .home-masthead { padding-top: 2.25rem; padding-bottom: 2.5rem; }
+      .home-masthead p { margin-top: 1rem; line-height: 1.625; }
+    }
 
     /* Latest investigations: lead story plus a compact list of recent headlines.
        The markup inside #latest-feed is generated (see the markers below) and
-       mirrored by /assets/js/latest-feed.js, so it is styled here by class. */
+       mirrored by /assets/js/latest-feed-v2.js, so it is styled here by class. */
+    .latest-inner { padding-top: 1.75rem; padding-bottom: 2.5rem; }
+    .latest-inner > h2 { margin-bottom: 1rem; }
+    .archive-link { border: 2px solid #24473e; color: #24473e; transition: background-color .15s, color .15s; }
+    .archive-link:hover { background: #24473e; color: #F6F7F8; }
+    #investigations { border-top: 1px solid #d9d4c7; }
     #latest-feed { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 1.75rem; }
     .lead-story { position: relative; min-width: 0; }
     .lead-kicker { margin-bottom: .5rem; font-size: .75rem; line-height: 1.4; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #2d5c4f; }
@@ -123,6 +149,8 @@
     .recent-list a:hover .recent-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
     .feed-empty { font-size: 1rem; line-height: 1.6; color: #334155; }
     @media (min-width: 768px) {
+      .latest-inner { padding-top: 3rem; padding-bottom: 3.5rem; }
+      .latest-inner > h2 { margin-bottom: 1.5rem; }
       .lead-title { font-size: 2.25rem; line-height: 1.15; }
       .lead-summary { font-size: 1.0625rem; }
     }
@@ -139,6 +167,12 @@
     #standards .standard-card { border-color: rgba(246, 247, 248, .16); }
     #standards .standard-card:hover { border-color: rgba(246, 247, 248, .34); }
     #contact .tips-bar { background: rgba(26, 51, 44, .55); border-color: rgba(246, 247, 248, .18); }
+    .home-footer { border-color: rgba(255, 255, 255, .1); }
+    .footer-muted { color: rgba(246, 247, 248, .8); }
+    .footer-hover { transition: color .15s; }
+    .footer-hover:hover { color: #F6F7F8; text-decoration: underline; text-underline-offset: 4px; }
+    .footer-contact-link { text-decoration: underline; text-decoration-color: rgba(246, 247, 248, .5); text-underline-offset: 4px; transition: text-decoration-color .15s; }
+    .footer-contact-link:hover { text-decoration-color: #F6F7F8; }
 
     /* Keyboard focus: the site-wide gold ring is too faint on warm paper. */
     main :focus-visible, footer :focus-visible { outline: 2px solid #F6F7F8; outline-offset: 3px; }
@@ -160,21 +194,22 @@
     <div class="max-w-7xl mx-auto px-4 lg:px-6">
       <div class="flex items-center justify-between h-16 lg:h-[68px]">
 
-        <a href="/" class="flex items-center gap-3 flex-shrink-0 group">
+        <a href="/" class="flex items-center flex-shrink-0">
           <picture>
-            <source srcset="/assets/Square_logo_transparent_80.webp" type="image/webp">
+            <source type="image/webp"
+                    srcset="/assets/rdp-wordmark-gold-header-240.webp 240w, /assets/rdp-wordmark-gold-header-360.webp 360w"
+                    sizes="(min-width:1180px) 132px, 120px">
             <img id="main-logo"
-                 src="/assets/Square_logo_transparent.png"
+                 src="/assets/rdp-wordmark-gold-header-240.png"
                  alt="Restoring Democracy's Promise home"
-                 width="54"
-                 height="54"
+                 width="240"
+                 height="80"
                  decoding="async"
-                 class="h-9 w-9 lg:h-10 lg:w-10 drop-shadow-md">
+                 class="home-wordmark drop-shadow-md">
           </picture>
-          <span class="text-brand-gold font-serif font-bold text-base lg:text-lg tracking-tight group-hover:text-brand-orange transition-colors leading-tight">RDP</span>
         </a>
 
-        <div class="hidden lg:flex items-center gap-6">
+        <div class="home-nav hidden lg:flex items-center gap-6">
           <a href="/journalism/"     class="nav-link text-brand-sand text-sm">Key Investigations</a>
           <a href="/analytics/"     class="nav-link text-brand-sand text-sm">Analytics</a>
           <a href="/about/"         class="nav-link text-brand-sand text-sm">About</a>
@@ -246,17 +281,17 @@
   <div class="h-16 lg:h-[68px]" aria-hidden="true"></div>
 
   <!-- ══════════════════════════════════════════
-       MASTHEAD — text only; the logo lives in the header bar and the
+       MASTHEAD — text only; the wordmark lives in the header bar and the
        lead story follows directly
   ══════════════════════════════════════════ -->
-  <header class="home-masthead bg-brand-green-dark px-4 pt-5 pb-7 md:pt-9 md:pb-10 text-center">
+  <header class="home-masthead bg-brand-green-dark px-4 text-center">
     <div class="max-w-3xl mx-auto">
 
-      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-white tracking-tight leading-tight">
+      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-sand tracking-tight leading-tight">
         Restoring Democracy's Promise
       </h1>
 
-      <p class="mt-3 md:mt-4 text-base md:text-lg text-brand-white leading-snug md:leading-relaxed max-w-2xl mx-auto">
+      <p class="text-base md:text-lg text-brand-white max-w-2xl mx-auto">
         Independent investigative journalism based in Iowa, examining surveillance, immigration, education, elections, public money, and the institutions shaping democratic life.
       </p>
 
@@ -273,8 +308,8 @@
          outside it so it survives both success and failure.
     ══════════════════════════════════════════ -->
     <section id="latest" class="bg-brand-cream" aria-label="Latest publications">
-      <div class="max-w-6xl mx-auto px-4 pt-7 pb-10 md:pt-12 md:pb-14">
-        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark mb-4 md:mb-6">Latest Investigations</h2>
+      <div class="latest-inner max-w-6xl mx-auto px-4">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">Latest Investigations</h2>
         <p id="feed-status" class="sr-only" role="status"></p>
         <div id="latest-feed" data-feed-revision="2026-12-09T23:02:58Z">
           <!-- latest-feed:start — generated from latest-investigations.json by scripts/build_latest_investigations.py; do not edit by hand -->
@@ -283,7 +318,7 @@
         </div>
         <p class="mt-8">
           <a href="https://investigations.restoring-democracy.org/archive"
-             class="inline-flex items-center gap-1 rounded-full border-2 border-brand-green-dark px-5 py-2.5 text-brand-green-dark font-semibold text-sm md:text-base hover:bg-brand-green-dark hover:text-brand-white transition">
+             class="archive-link inline-flex items-center gap-1 rounded-full px-5 py-2.5 font-semibold text-sm md:text-base">
             Browse all investigations &rarr;
           </a>
         </p>
@@ -293,7 +328,7 @@
     <!-- ══════════════════════════════════════════
          SIGNATURE INVESTIGATIONS (curated; edited by hand)
     ══════════════════════════════════════════ -->
-    <section id="investigations" class="py-12 md:py-16 bg-brand-cream border-t border-paper">
+    <section id="investigations" class="py-12 md:py-16 bg-brand-cream">
       <div class="max-w-6xl mx-auto px-4">
         <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark mb-6">Signature Investigations</h2>
 
@@ -484,7 +519,7 @@
   <!-- ══════════════════════════════════════════
        FOOTER
   ══════════════════════════════════════════ -->
-  <footer class="bg-brand-green-dark text-brand-white border-t border-white/10 py-12 px-4" role="contentinfo">
+  <footer class="bg-brand-green-dark text-brand-white home-footer border-t py-12 px-4" role="contentinfo">
     <div class="max-w-6xl mx-auto">
       <h2 class="sr-only">Site information</h2>
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
@@ -494,45 +529,46 @@
             <source srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.webp" type="image/webp">
             <img src="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.png" loading="lazy" decoding="async" class="h-9 w-auto mb-3" alt="Restoring Democracy's Promise logo" width="1536" height="857">
           </picture>
-          <p class="font-serif text-xs italic text-brand-white/80">Quantifying the Truth</p>
+          <p class="font-serif text-xs italic footer-muted">Quantifying the Truth</p>
+          <p class="text-xs footer-muted mt-0.5">Engineering Precision Journalism</p>
         </div>
 
         <div>
-          <h3 class="text-xs uppercase tracking-wider font-bold text-brand-white/80 mb-3">Investigations</h3>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Investigations</h3>
           <ul class="space-y-1.5 text-sm">
             <li><a href="https://investigations.restoring-democracy.org" class="text-brand-white hover:underline underline-offset-4 transition font-semibold">Browse Investigations &#8599;</a></li>
-            <li><a href="/journalism/"                 class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">Key Investigations</a></li>
-            <li><a href="https://investigations.restoring-democracy.org/feed" class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">RSS feed</a></li>
+            <li><a href="/journalism/"                 class="footer-muted footer-hover">Key Investigations</a></li>
+            <li><a href="https://investigations.restoring-democracy.org/feed" class="footer-muted footer-hover">RSS feed</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-xs uppercase tracking-wider font-bold text-brand-white/80 mb-3">Organization</h3>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Organization</h3>
           <ul class="space-y-1.5 text-sm">
-            <li><a href="/about/"             class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">About RDP</a></li>
-            <li><a href="/team/"              class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">Team</a></li>
-            <li><a href="/analytics/"         class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">RDP Analytics</a></li>
-            <li><a href="/corrections/"      class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">Corrections</a></li>
-            <li><a href="/ai-use/"            class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">AI Use &amp; Editorial Principles</a></li>
-            <li><a href="/privacy-policy/" class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">Privacy Policy</a></li>
-            <li><a href="/security-policy/" class="text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">Security Policy</a></li>
+            <li><a href="/about/"             class="footer-muted footer-hover">About RDP</a></li>
+            <li><a href="/team/"              class="footer-muted footer-hover">Team</a></li>
+            <li><a href="/analytics/"         class="footer-muted footer-hover">RDP Analytics</a></li>
+            <li><a href="/corrections/"      class="footer-muted footer-hover">Corrections</a></li>
+            <li><a href="/ai-use/"            class="footer-muted footer-hover">AI Use &amp; Editorial Principles</a></li>
+            <li><a href="/privacy-policy/" class="footer-muted footer-hover">Privacy Policy</a></li>
+            <li><a href="/security-policy/" class="footer-muted footer-hover">Security Policy</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-xs uppercase tracking-wider font-bold text-brand-white/80 mb-3">Contact</h3>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Contact</h3>
           <ul class="space-y-2 text-sm">
             <li>
-              <span class="text-brand-white/80">General inquiries: </span>
+              <span class="footer-muted">General inquiries: </span>
               <a href="tel:+17542936975"
-                 class="text-brand-white underline underline-offset-4 decoration-white/50 hover:decoration-white transition whitespace-nowrap">
+                 class="text-brand-white footer-contact-link whitespace-nowrap">
                 754-293-6975
               </a>
             </li>
             <li>
-              <span class="text-brand-white/80 text-xs block">General &amp; Webmaster</span>
+              <span class="footer-muted text-xs block">General &amp; Webmaster</span>
               <a href="mailto:webmaster@restoring-democracy.org"
-                 class="text-brand-white underline underline-offset-4 decoration-white/50 hover:decoration-white transition">
+                 class="text-brand-white footer-contact-link">
                 webmaster@restoring-democracy.org
               </a>
             </li>
@@ -549,22 +585,22 @@
 
       <div class="border-t border-white/8 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
         <div class="footer-tooltip">
-          <p class="text-xs text-brand-white/80">
+          <p class="text-xs footer-muted">
             &copy; 2023&ndash;2026 Restoring Democracy's Promise. All rights reserved.
           </p>
           <span class="tooltip-text">This project is powered by receipts.</span>
         </div>
         <div class="flex items-center gap-4">
           <a href="https://investigations.restoring-democracy.org"
-             class="text-xs text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">Browse Investigations &#8599;</a>
+             class="text-xs footer-muted footer-hover">Browse Investigations &#8599;</a>
           <a href="https://investigations.restoring-democracy.org/feed"
-             class="inline-flex items-center gap-1 text-xs text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition"
+             class="inline-flex items-center gap-1 text-xs footer-muted footer-hover"
              aria-label="RSS feed">
             <svg width="11" height="11" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.18 17.82a2.18 2.18 0 1 0 0-4.36 2.18 2.18 0 0 0 0 4.36ZM4 11.06A8.94 8.94 0 0 1 12.94 20h-2.4A6.54 6.54 0 0 0 4 13.46v-2.4Zm0-4.06A13 13 0 0 1 17 20h-2.4A10.6 10.6 0 0 0 4 9.4V7Z"/></svg>
             RSS
           </a>
           <a href="/privacy-policy/"
-             class="text-xs text-brand-white/80 hover:text-brand-white hover:underline underline-offset-4 transition">Privacy</a>
+             class="text-xs footer-muted footer-hover">Privacy</a>
         </div>
       </div>
 
@@ -575,7 +611,7 @@
 
   <script src="/assets/js/pages/home.js"></script>
 
-  <script data-cfasync="false" src="/assets/js/latest-feed.js"></script>
+  <script data-cfasync="false" src="/assets/js/latest-feed-v2.js"></script>
   <!-- Privacy-conscious aggregate analytics. Disabled on sensitive and non-content routes. -->
   <script
     data-goatcounter="https://restoring-democracy.goatcounter.com/count"
