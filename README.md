@@ -50,13 +50,20 @@ This is a modern static website built for speed, readability, security, and long
 ### Latest publications feed
 
 `.github/workflows/latest-investigations.yml` refreshes the 11 latest standalone
-posts every three hours. The RSS feed supplies titles, links, and dates; it does
-not currently include the assigned Substack section. The importer resolves each
+posts every three hours. The RSS feed supplies titles, links, dates, and each
+post's subtitle (stored as a plain-text `summary`); it does not currently
+include the assigned Substack section. The importer resolves each
 published post's `section_id` through the public `/api/v1/posts/<slug>` response
 and matches it to the publication homepage's public section-name data. The
-homepage displays that section as a Category column on desktop and below the
-title on phones. Subcategories keep their own names, such as
-"Voting Rights & Election Systems".
+homepage shows the newest post as the lead story (section label, full
+headline, date, and summary) and the next four as a compact list of dated
+headlines; the lead is never repeated in the list, and older posts stay
+reachable through the "Browse all investigations" archive link. Publishing a
+new post therefore changes the lead with no manual homepage edit. The lead is
+text-only by design: the feed's post images live on Substack's CDN, and the
+homepage makes no third-party image requests. A post with no subtitle or
+section simply renders without those lines. Subcategories keep their own
+names, such as "Voting Rights & Election Systems".
 
 The importer refreshes assignments even when RSS content is unchanged. It
 never substitutes a post tag or the generic "Investigation" label for a section.
@@ -64,15 +71,15 @@ Unassigned or unresolvable sections stay blank. Lookup failures preserve the
 last verified label for the same article while allowing RSS updates to continue;
 if the post lookup succeeds with a different section ID, the old label is not
 reused. The JSON itself holds the small last-good section cache, so no separate
-cache file or credentials are needed. No post bodies, tags, or subscriber data
-are persisted.
+cache file or credentials are needed. No post bodies, tags, images, or
+subscriber data are persisted.
 
-The same run renders those items into the homepage's `#latest-feed` block in
+The same run renders the five newest items into the homepage's `#latest-feed` block in
 `index.html` (between the `latest-feed:start` / `latest-feed:end` markers) and
-commits both files together, so the list is part of the initial HTML: it does
-not shift the page when it loads, and it is readable without JavaScript. In the
-browser, a small script refreshes the rows from `/latest-investigations.json`
-only when that file is newer than the cached HTML. "Newer" is decided by a feed
+commits both files together, so the lead and list are part of the initial HTML: they do
+not shift the page when the page loads, and they are readable without JavaScript. In the
+browser, a small script (`/assets/js/latest-feed-v2.js`) refreshes the rows from
+`/latest-investigations.json` only when that file is newer than the cached HTML. "Newer" is decided by a feed
 revision (the UTC time the importer generated the feed, e.g.
 `2026-11-14T03:00:00Z`) stored as `"revision"` in the JSON and as
 `data-feed-revision` on `#latest-feed`. It changes only when the items change,
@@ -83,6 +90,27 @@ block by hand; to re-render it from the committed JSON without network access,
 run `python scripts/build_latest_investigations.py --render-only`. If the
 markers are missing, the importer fails without changing either file.
 
+The browser renderer is a versioned asset. The homepage HTML and its scripts
+are cached separately, by browsers and by the CDN, for hours at a time, so a
+visitor can receive a page from one deploy and a script from another. A
+renderer that does not recognize the markup on the page treats the list as
+empty and overwrites it. For that reason:
+
+- `assets/js/latest-feed-v2.js` renders the current markup (lead story plus
+  recent list) and is the only feed script `index.html` loads.
+- `assets/js/latest-feed.js` is the previous row renderer, kept byte-for-byte
+  at its old path so cached copies of the previous homepage keep working. It
+  is frozen: `npm run test:feed` pins its hash. It can be deleted once no
+  cached copy of the pre-December-2026 homepage can still be served.
+- A future markup change that an older renderer cannot read gets a new file
+  (`latest-feed-v3.js`), with the current one left in place the same way.
+  `latest-investigations.json` is shared by every version, so only add fields
+  to it; do not rename or remove the ones an older renderer reads.
+
+For the same reason, homepage-only styling lives in the `<style>` block in
+`index.html` rather than in new utilities in `assets/css/styles.css`: a cached
+stylesheet from an earlier deploy still styles the page correctly.
+
 Substack's public post endpoint and homepage preload format are unsupported
 interfaces and can change. Warnings in the Actions log identify failures; the
 next scheduled run retries. A feed fetch or XML parse failure keeps the entire
@@ -91,7 +119,8 @@ imports:
 
 ```sh
 python -m unittest discover -s scripts -p 'test_latest_investigations.py'
-npm run test:feed   # pre-rendered rows match assets/js/latest-feed.js
+npm run test:feed   # pre-rendered block matches assets/js/latest-feed-v2.js; legacy renderer intact
+npm run test:home   # header mark: shutter button, lettering home link, mocked unlock event
 python scripts/build_latest_investigations.py
 ```
 

@@ -8,7 +8,10 @@ on:
       - .github/workflows/latest-investigations.yml
       - .github/workflows/latest-feed-check.yml
       - scripts/test_latest_feed_render.js
+      - scripts/test_home_header.js
       - assets/js/latest-feed.js
+      - assets/js/latest-feed-v2.js
+      - assets/js/pages/home.js
       - index.html
       - latest-investigations.json
   push:
@@ -19,7 +22,10 @@ on:
       - .github/workflows/latest-investigations.yml
       - .github/workflows/latest-feed-check.yml
       - scripts/test_latest_feed_render.js
+      - scripts/test_home_header.js
       - assets/js/latest-feed.js
+      - assets/js/latest-feed-v2.js
+      - assets/js/pages/home.js
       - index.html
       - latest-investigations.json
 
@@ -41,3 +47,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:feed
+      - run: npm run test:home

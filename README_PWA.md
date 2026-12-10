@@ -41,6 +41,9 @@ a correction.
   `assets/og/Banner_RDP_Clear.webp`,
   `assets/og/Banner_RDP_Gen3_Gold_Aperture_1536.webp`, and the
   `Banner_RDP_Gen3_Gold_Aperture_Clear` variants at 320, 640, and 1536px.
+  The homepage header wordmark, `assets/rdp-wordmark-gold-header-240.webp` and
+  `-360.webp` (PNG fallback `-240.png`), is the 1536px Clear banner cropped to
+  its visible mark and scaled; the source artwork is unaltered.
   These appear in page branding, rather than the manifest or a dedicated launch
   configuration. Other WebP assets are analytics branding, editorial imagery,
   a team profile, and the Des Moines ALPR scenes; none configure app launch.

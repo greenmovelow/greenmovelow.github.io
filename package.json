@@ -6,6 +6,7 @@
     "build:markdown": "node scripts/build_markdown.js",
     "test:markdown": "node scripts/build_markdown.js --check",
     "test:feed": "node scripts/test_latest_feed_render.js",
+    "test:home": "node scripts/test_home_header.js",
     "test:csp": "python3 scripts/audit_csp.py && python3 -m unittest discover -s scripts -p 'test_audit_csp.py'",
     "test:actions": "node scripts/test_actions.js",
     "test:sitemap": "python scripts/audit_sitemap.py",

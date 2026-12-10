@@ -269,8 +269,9 @@ class FeedTests(unittest.TestCase):
         page = self.homepage.read_text(encoding="utf-8")
         self.assertNotIn("<p>stale</p>", page)
         self.assertIn(feed.render_feed_html(data["items"]), page)
-        self.assertEqual(page.count('class="feed-item feed-row'), 2)
-        self.assertEqual(page.count("feed-lead"), 1)
+        self.assertEqual(page.count('class="feed-link"'), 2)
+        self.assertEqual(page.count('<article class="lead-story">'), 1)
+        self.assertEqual(page.count('<ul class="recent-list">'), 1)
         self.assertTrue(page.endswith("  <!-- latest-feed:end -->\n</div>\n"))
         before = self.homepage.stat().st_mtime_ns
         self.run_build(raw=rss(["first-story", "second-story"]))
@@ -311,15 +312,55 @@ class FeedTests(unittest.TestCase):
         self.assertIn("&lt;img src=x onerror=alert(1)&gt; &amp; &quot;quotes&quot;", out)
         self.assertIn('href="' + feed.PUBLICATION_URL + '/p/a?x=&quot;1&quot;"', out)
         self.assertIn('datetime="2026-10-29"', out)
-        self.assertIn('<span class="sr-only">Category: </span>A &amp; B</span>', out)
-        self.assertNotIn("Investigation", out)
+        self.assertIn('<p class="lead-kicker"><span class="sr-only">Category: </span>A &amp; B</p>', out)
+        self.assertIn(">Oct. 29, 2026</time>", out)
+        self.assertNotIn(">Investigation<", out)
         self.assertNotIn("example.com", out)
-        self.assertEqual(out.count('class="feed-item'), 2)
-        self.assertTrue(out.startswith(feed.FEED_COLUMNS_HTML))
+        self.assertEqual(out.count('class="feed-link"'), 2)
+        self.assertTrue(out.startswith('<article class="lead-story">'))
+
+    def test_lead_story_carries_date_section_and_summary_and_is_not_repeated(self):
+        items = [
+            {"title": "Newest", "link": feed.PUBLICATION_URL + "/p/newest", "date": "2026-12-03", "dateLabel": "Dec 3",
+             "category": "Surveillance", "categorySource": "section", "summary": " Why it <b>matters</b> & more. "},
+            {"title": "Older", "link": feed.PUBLICATION_URL + "/p/older", "date": "2026-09-05", "dateLabel": "Sep 5",
+             "category": "Elections", "categorySource": "section", "summary": "Not shown in the list."},
+        ]
+        out = feed.render_feed_html(items)
+        lead, _, recent = out.partition("</article>")
+        self.assertIn('<h3 class="lead-title font-serif"><a href="' + feed.PUBLICATION_URL + '/p/newest"', lead)
+        self.assertIn('<time datetime="2026-12-03">Dec. 3, 2026</time>', lead)
+        self.assertIn('<p class="lead-summary">Why it &lt;b&gt;matters&lt;/b&gt; &amp; more.</p>', lead)
+        self.assertEqual(out.count("/p/newest"), 1)
+        self.assertNotIn("/p/older", lead)
+        self.assertIn('<time class="recent-date" datetime="2026-09-05">Sept. 5</time>', recent)
+        self.assertNotIn("Not shown in the list.", out)
+        self.assertNotIn("Elections", out)
+
+    def test_lead_story_without_section_summary_or_usable_date_still_renders(self):
+        out = feed.render_feed_html([
+            {"title": "Bare", "link": feed.PUBLICATION_URL + "/p/bare", "date": "", "dateLabel": "Dec 3"},
+        ])
+        self.assertNotIn("lead-kicker", out)
+        self.assertNotIn("lead-summary", out)
+        self.assertNotIn("recent-list", out)
+        self.assertIn('<time datetime="">Dec 3</time>', out)
+        self.assertTrue(out.endswith(feed.LEAD_CTA_HTML + "</article>"))
+
+    def test_summary_comes_from_the_rss_description_as_plain_text(self):
+        self.assertEqual(feed.summarize(" <p>Plate readers &amp; phones.</p>\n "), "Plate readers & phones.")
+        self.assertEqual(feed.summarize(None), "")
+        long = feed.summarize("word " * 200)
+        self.assertLessEqual(len(long), feed.MAX_SUMMARY_LEN + 1)
+        self.assertTrue(long.endswith("word\u2026"))
+        raw = rss(["first-story"]).replace("</title>", "</title><description><![CDATA[A <em>short</em> subtitle.]]></description>", 2)
+        _, data, _ = self.run_build(raw=raw)
+        self.assertEqual(data["items"][0]["summary"], "A short subtitle.")
+        self.assertIn('<p class="lead-summary">A short subtitle.</p>', self.homepage.read_text(encoding="utf-8"))
 
     def test_render_limits_rows_and_falls_back_when_empty(self):
         many = [{"title": f"t{i}", "link": f"{feed.PUBLICATION_URL}/p/t{i}"} for i in range(15)]
-        self.assertEqual(feed.render_feed_html(many).count('class="feed-item'), feed.MAX_ITEMS)
+        self.assertEqual(feed.render_feed_html(many).count('class="feed-link"'), feed.HOMEPAGE_ITEMS)
         for empty in ([], None, [{"title": "x", "link": "https://example.com/p/x"}]):
             self.assertEqual(feed.render_feed_html(empty), feed.FEED_FALLBACK_HTML)
 

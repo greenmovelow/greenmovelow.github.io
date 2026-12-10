@@ -4,16 +4,20 @@
 Security posture:
 - Fetches the fixed public feed, publication homepage, and post metadata URLs.
 - Refuses XML containing DOCTYPE/ENTITY declarations (entity-expansion guard).
-- Emits sanitized feed fields and the assigned section ID/name only.
+- Emits sanitized feed fields (title, link, date, and the post's public RSS
+  subtitle as a plain-text summary) and the assigned section ID/name only.
 - Strips all HTML from RSS fields; collapses whitespace; truncates lengths.
 - Allowlists article-link hosts and normalizes legacy Substack links to the
   canonical investigations subdomain; strips query strings and fragments.
 - Keeps last-known section metadata on lookup failure; never guesses from tags.
 - Writes the output file only when item content actually changed, so the
   scheduled workflow produces no noise commits.
-- Renders the same items into the homepage's #latest-feed block (between the
-  latest-feed:start/end markers in index.html) so the list is in the initial
-  HTML: no layout shift when it loads, and readable without JavaScript. The
+- Renders the newest items into the homepage's #latest-feed block (between the
+  latest-feed:start/end markers in index.html): the newest story as the lead
+  (headline, date, section and summary) and the next four as a compact list.
+  The block is in the initial HTML: no layout shift when it loads, and readable
+  without JavaScript. Older stories stay reachable through the archive link
+  that sits outside the block. The
   markup mirrors the homepage refresh script; scripts/test_latest_feed_render.js
   checks that the two stay identical.
 - Stamps a feed revision (UTC generation time, "YYYY-MM-DDTHH:MM:SSZ") into
@@ -48,7 +52,10 @@ ALLOWED_LINK_HOSTS = {CANONICAL_HOST, "exposed1.substack.com"}
 OUTPUT = Path("latest-investigations.json")
 HOMEPAGE = Path("index.html")
 MAX_ITEMS = 11
+HOMEPAGE_ITEMS = 5  # rendered on the homepage: one lead story plus four recent headlines
 MAX_TITLE_LEN = 200
+MAX_SUMMARY_LEN = 280
+RENDER_SUMMARY_LEN = 600  # renderer guard; the importer already caps summaries lower
 PUBLICATION_URL = f"https://{CANONICAL_HOST}"
 POST_API_PREFIX = f"{PUBLICATION_URL}/api/v1/posts/"
 MAX_CATEGORY_LEN = 100
@@ -62,7 +69,7 @@ SUPPORTING_TITLE_PREFIXES = ("evidence locker:",)
 SUPPORTING_PATH_PREFIXES = ("/p/evidence-locker-",)
 
 # Homepage block. Rows must match the markup built by the homepage refresh
-# script (assets/js/latest-feed.js) exactly; scripts/test_latest_feed_render.js
+# script (assets/js/latest-feed-v2.js) exactly; scripts/test_latest_feed_render.js
 # enforces this.
 FEED_LINK_PREFIX = f"https://{CANONICAL_HOST}/"
 FEED_BLOCK_RE = re.compile(
@@ -74,13 +81,14 @@ FEED_REVISION_ATTR_RE = re.compile(r'\s+data-feed-revision="[^"]*"')
 REVISION_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 REVISION_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\Z")
 FEED_FALLBACK_HTML = (
-    '<p class="py-2.5 text-sm text-brand-sand">'
+    '<p class="feed-empty">'
     "Read the latest reporting in the investigations archive below.</p>"
 )
-FEED_COLUMNS_HTML = (
-    '<div class="feed-columns" aria-hidden="true">'
-    "<span>Date</span><span>Publication</span><span>Category</span></div>"
-)
+RECENT_LABEL_HTML = '<h3 class="recent-label">More recent reporting</h3>'
+LEAD_CTA_HTML = '<p class="lead-cta" aria-hidden="true">Read the investigation &rarr;</p>'
+ISO_DATE_RE = re.compile(r"(\d{4})-(\d{2})-(\d{2})\Z")
+# AP-style month abbreviations, matching the dates on the homepage's curated cards.
+AP_MONTHS = ("Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec.")
 
 TAG_RE = re.compile(r"<[^>]*>")
 POST_PATH_RE = re.compile(r"/p/([a-z0-9][a-z0-9-]{0,249})/?\Z")
@@ -270,8 +278,27 @@ def _attr(value: str) -> str:
     return html.escape(value, quote=True)
 
 
+def summarize(value: str | None) -> str:
+    """Plain-text summary from the RSS description, cut at a word boundary."""
+    text = strip_text(value, MAX_SUMMARY_LEN * 4)
+    if len(text) <= MAX_SUMMARY_LEN:
+        return text
+    cut = text[:MAX_SUMMARY_LEN].rsplit(" ", 1)[0].rstrip(" ,;:\u2014\u2013-")
+    return (cut or text[: MAX_SUMMARY_LEN - 1]) + "\u2026"
+
+
+def display_date(date: str, label: str, with_year: bool) -> str:
+    """"Dec. 3, 2026" (lead) or "Dec. 3" (list); the stored label if the date is unusable."""
+    match = ISO_DATE_RE.match(date)
+    if match:
+        year, month, day = (int(part) for part in match.groups())
+        if 1 <= month <= 12 and 1 <= day <= 31:
+            return f"{AP_MONTHS[month - 1]} {day}" + (f", {year}" if with_year else "")
+    return label
+
+
 def render_feed_html(items) -> str:
-    """Render homepage feed rows exactly as assets/js/latest-feed.js does."""
+    """Render the homepage lead story and recent list exactly as assets/js/latest-feed-v2.js does."""
     rows = []
     for item in items if isinstance(items, list) else []:
         if not isinstance(item, dict):
@@ -289,22 +316,38 @@ def render_feed_html(items) -> str:
             if item.get("categorySource") == "section" and isinstance(category, str)
             else ""
         )
-        category_html = f'<span class="sr-only">Category: </span>{html.escape(category)}' if category else ""
-        lead = " feed-lead" if not rows else ""
-        rows.append(
-            f'<a href="{_attr(link)}" target="_blank" rel="noopener noreferrer"'
-            f' class="feed-item feed-row{lead} py-2.5 rounded group">'
-            f'<time class="feed-date text-xs text-brand-sand/80 tabular-nums" datetime="{_attr(date)}">{html.escape(label)}</time>'
-            '<span class="feed-title text-sm text-brand-sand group-hover:text-brand-gold transition font-medium leading-snug">'
-            f"{html.escape(title)}</span>"
-            f'<span class="feed-category">{category_html}</span>'
-            "</a>"
-        )
-        if len(rows) >= MAX_ITEMS:
+        summary = item.get("summary")
+        summary = summary.strip()[:RENDER_SUMMARY_LEN] if isinstance(summary, str) else ""
+        anchor = f'<a href="{_attr(link)}" target="_blank" rel="noopener noreferrer" class="feed-link">'
+        if not rows:
+            rows.append(
+                '<article class="lead-story">'
+                + (
+                    f'<p class="lead-kicker"><span class="sr-only">Category: </span>{html.escape(category)}</p>'
+                    if category else ""
+                )
+                + f'<h3 class="lead-title font-serif">{anchor}{html.escape(title)}</a></h3>'
+                f'<p class="lead-date"><time datetime="{_attr(date)}">'
+                f"{html.escape(display_date(date, label, True))}</time></p>"
+                + (f'<p class="lead-summary">{html.escape(summary)}</p>' if summary else "")
+                + LEAD_CTA_HTML
+                + "</article>"
+            )
+        else:
+            rows.append(
+                f"<li>{anchor}"
+                f'<time class="recent-date" datetime="{_attr(date)}">'
+                f"{html.escape(display_date(date, label, False))}</time>"
+                f'<span class="recent-title font-serif">{html.escape(title)}</span>'
+                "</a></li>"
+            )
+        if len(rows) >= HOMEPAGE_ITEMS:
             break
     if not rows:
         return FEED_FALLBACK_HTML
-    return FEED_COLUMNS_HTML + "".join(rows)
+    if len(rows) == 1:
+        return rows[0]
+    return rows[0] + '<div class="recent">' + RECENT_LABEL_HTML + '<ul class="recent-list">' + "".join(rows[1:]) + "</ul></div>"
 
 
 def sync_homepage(items, revision: str) -> bool:
@@ -387,6 +430,7 @@ def main() -> int:
     for item in root.iter("item"):
         title = strip_text(item.findtext("title"), MAX_TITLE_LEN)
         link = normalize_link(item.findtext("link") or "")
+        summary = summarize(item.findtext("description"))
         if not title or not link:
             continue
         if is_supporting_material(title, link):
@@ -407,6 +451,7 @@ def main() -> int:
                 "link": link,
                 "date": date_iso,
                 "dateLabel": date_label,
+                "summary": summary,
             }
         )
         if len(items) >= MAX_ITEMS:

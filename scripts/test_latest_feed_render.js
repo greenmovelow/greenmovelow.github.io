@@ -1,8 +1,8 @@
 // Regression tests for the homepage latest-feed refresh script.
 //
-// The rows in #latest-feed are pre-rendered into index.html by
+// The lead story and recent list in #latest-feed are pre-rendered into index.html by
 // scripts/build_latest_investigations.py and refreshed in the browser by
-// /assets/js/latest-feed.js, which index.html loads from a <script src> tag
+// /assets/js/latest-feed-v2.js, which index.html loads from a <script src> tag
 // (no inline JS: the site CSP omits 'unsafe-inline'). If the two renderers
 // ever disagreed, a refresh would visibly re-lay out the list (a layout
 // shift). These tests run the real script against a DOM built from the
@@ -14,9 +14,14 @@
 //      even when the rows differ.
 //   4. Failed, malformed, or empty JSON keeps the pre-rendered rows.
 //   5. Without fetch(), the pre-rendered rows stay.
+//   6. Deployment transition: HTML and scripts are cached separately, so the
+//      renderer is a versioned asset. The current page loads only the -v2
+//      file; the previous row renderer stays, frozen, at its old path for
+//      cached copies of the previous homepage, and the two are never mixed.
 //
 // Run: npm run test:feed
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -44,20 +49,29 @@ function withNewStory(revision) {
 }
 
 const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
-const feedTag = scripts.find(([, attrs]) => /\bsrc="\/assets\/js\/latest-feed\.js"/.test(attrs));
-assert.ok(feedTag, 'index.html must load /assets/js/latest-feed.js');
+const CURRENT_SCRIPT = 'assets/js/latest-feed-v2.js';
+// The row renderer that shipped with the previous homepage. Frozen: browsers and
+// the CDN may still hold that page, and it loads this exact path.
+const LEGACY_SCRIPT = 'assets/js/latest-feed.js';
+const LEGACY_SHA256 = '7452d61f3750f7223a0eab13d9eb5a2c7726394e457267c75eb17209b9866dc2';
+const feedTag = scripts.find(([, attrs]) => /\bsrc="\/assets\/js\/latest-feed-v2\.js"/.test(attrs));
+assert.ok(feedTag, 'index.html must load /assets/js/latest-feed-v2.js');
 assert.equal(feedTag[2].trim(), '', 'the feed script tag must not carry inline code');
 assert.match(feedTag[1], /data-cfasync="false"/, 'feed script must opt out of Rocket Loader deferral');
-const feedCode = fs.readFileSync(path.join(root, 'assets/js/latest-feed.js'), 'utf8');
-assert.ok(feedCode.includes("'/latest-investigations.json'"), 'latest-feed.js must fetch the feed JSON');
+const feedCode = fs.readFileSync(path.join(root, CURRENT_SCRIPT), 'utf8');
+assert.ok(feedCode.includes("'/latest-investigations.json'"), 'latest-feed-v2.js must fetch the feed JSON');
+const legacyCode = fs.readFileSync(path.join(root, LEGACY_SCRIPT), 'utf8');
+// A cached copy of the previous homepage, reduced to what its renderer reads.
+const legacyPage = revision => `<!DOCTYPE html><html><body><p id="feed-status" class="sr-only" role="status"></p>`
+  + `<div id="latest-feed" data-feed-revision="${revision}"></div></body></html>`;
 
 function rowsHTML(list) {
   // Element children only: the generator markers are comments.
   return [...list.children].map(el => el.outerHTML).join('');
 }
 
-async function run({ json, status = 200, noFetch = false, mutate } = {}) {
-  const { window, document } = parseHTML(html);
+async function run({ json, status = 200, noFetch = false, mutate, code = feedCode, page = html } = {}) {
+  const { window, document } = parseHTML(page);
   const list = document.getElementById('latest-feed');
   if (mutate) mutate(list, document);
   const before = [...list.children];
@@ -72,7 +86,7 @@ async function run({ json, status = 200, noFetch = false, mutate } = {}) {
   } else {
     delete window.fetch;
   }
-  vm.runInNewContext(feedCode, sandbox);
+  vm.runInNewContext(code, sandbox);
   await new Promise(resolve => setTimeout(resolve, 20));
   return {
     list, before, document, revision: list.getAttribute('data-feed-revision'),
@@ -85,11 +99,12 @@ const tests = {
   async 'pre-rendered rows match what the script renders from the same JSON'() {
     const { list: staticList } = await run({ noFetch: true });
     const staticRows = rowsHTML(staticList);
-    assert.equal(staticList.querySelectorAll('a.feed-item').length, Math.min(11, feedJson.items.length));
+    assert.equal(staticList.querySelectorAll('a.feed-link').length, Math.min(5, feedJson.items.length));
+    assert.equal(staticList.querySelectorAll('.lead-story a.feed-link').length, 1, 'exactly one lead story');
     // Force a client render by starting from the no-feed fallback.
     const { list } = await run({
       json: feedJson,
-      mutate: l => { l.innerHTML = '<p class="py-2.5 text-sm text-brand-sand">fallback</p>'; },
+      mutate: l => { l.innerHTML = '<p class="feed-empty">fallback</p>'; },
     });
     assert.equal(rowsHTML(list), staticRows);
   },
@@ -117,10 +132,14 @@ const tests = {
   async 'older HTML receiving a newer feed updates and announces it'() {
     const r = await run({ json: withNewStory(NEWER) });
     assert.ok(!r.untouched);
-    const rows = r.list.querySelectorAll('a.feed-item');
-    assert.equal(rows.length, 11);
-    assert.equal(rows[0].querySelector('.feed-title').textContent, 'A brand-new investigation');
-    assert.ok(rows[0].classList.contains('feed-lead'));
+    const rows = r.list.querySelectorAll('a.feed-link');
+    assert.equal(rows.length, 5);
+    assert.equal(r.list.querySelector('.lead-title a').textContent, 'A brand-new investigation');
+    assert.equal(r.list.querySelector('.lead-date time').textContent, 'Nov. 14, 2026');
+    assert.equal(r.list.querySelector('.lead-summary'), null, 'a lead without a summary renders no empty paragraph');
+    // The previous lead moves into the list once; it is never shown twice.
+    assert.equal(r.list.querySelectorAll(`a[href="${feedJson.items[0].link}"]`).length, 1);
+    assert.equal(r.list.querySelector('.recent-list a').getAttribute('href'), feedJson.items[0].link);
     assert.equal(r.status, 'Latest investigations updated.');
     assert.equal(r.revision, NEWER);
   },
@@ -134,7 +153,7 @@ const tests = {
 
   async 'fewer items in a newer feed still render'() {
     const r = await run({ json: { revision: NEWER, items: feedJson.items.slice(0, 3) } });
-    assert.equal(r.list.querySelectorAll('a.feed-item').length, 3);
+    assert.equal(r.list.querySelectorAll('a.feed-link').length, 3);
   },
 
   async 'a corrected headline with a newer revision is picked up'() {
@@ -143,7 +162,33 @@ const tests = {
     edited.revision = NEWER;
     const r = await run({ json: edited });
     assert.ok(!r.untouched);
-    assert.match(r.list.querySelectorAll('.feed-title')[2].textContent, /\(corrected\)$/);
+    assert.match(r.list.querySelectorAll('.recent-title')[1].textContent, /\(corrected\)$/);
+  },
+
+  async 'a corrected lead summary with a newer revision is picked up'() {
+    const edited = structuredClone(feedJson);
+    edited.items[0].summary = 'A corrected summary.';
+    edited.revision = NEWER;
+    const r = await run({ json: edited });
+    assert.ok(!r.untouched);
+    assert.equal(r.list.querySelector('.lead-summary').textContent, 'A corrected summary.');
+  },
+
+  async 'changes below the rows shown on the page do not touch the DOM'() {
+    if (feedJson.items.length < 6) return;
+    const edited = structuredClone(feedJson);
+    edited.items[5].title += ' (corrected)';
+    edited.items[1].summary = 'List summaries are not displayed.';
+    edited.revision = NEWER;
+    const r = await run({ json: edited });
+    assert.ok(r.untouched);
+    assert.equal(r.status, '');
+  },
+
+  async 'a single story renders as a lead with no empty list'() {
+    const r = await run({ json: { revision: NEWER, items: feedJson.items.slice(0, 1) } });
+    assert.equal(r.list.querySelectorAll('a.feed-link').length, 1);
+    assert.equal(r.list.querySelector('.recent'), null);
   },
 
   async 'missing or malformed JSON revisions cannot replace the rows'() {
@@ -168,9 +213,9 @@ const tests = {
   async 'no-feed fallback is replaced by a valid feed'() {
     const r = await run({
       json: withNewStory(OLDER),
-      mutate: l => { l.innerHTML = '<p class="py-2.5 text-sm text-brand-sand">fallback</p>'; },
+      mutate: l => { l.innerHTML = '<p class="feed-empty">fallback</p>'; },
     });
-    assert.equal(r.list.querySelectorAll('a.feed-item').length, 11);
+    assert.equal(r.list.querySelectorAll('a.feed-link').length, 5);
   },
 
   async 'failures keep the pre-rendered rows'() {
@@ -187,11 +232,69 @@ const tests = {
     }
   },
 
+  // ── Deployment transition ────────────────────────────────────────────────
+  async 'the homepage loads only the versioned renderer, never the legacy path'() {
+    const feedScripts = scripts.map(([, attrs]) => (attrs.match(/\bsrc="([^"]+)"/) || [])[1])
+      .filter(src => src && /latest-feed/.test(src));
+    assert.deepEqual(feedScripts, ['/assets/js/latest-feed-v2.js']);
+  },
+
+  async 'the legacy renderer is still served, unchanged, at its old path'() {
+    assert.equal(crypto.createHash('sha256').update(legacyCode).digest('hex'), LEGACY_SHA256,
+      `${LEGACY_SCRIPT} is frozen for cached copies of the previous homepage; put new behaviour in a new versioned file`);
+    assert.notEqual(legacyCode, feedCode);
+  },
+
+  async 'new HTML with the current JSON keeps its lead and four recent stories'() {
+    const r = await run({ json: feedJson });
+    assert.ok(r.untouched);
+    assert.equal(r.list.querySelectorAll('.lead-story').length, 1);
+    assert.equal(r.list.querySelectorAll('.recent-list a.feed-link').length, Math.min(4, feedJson.items.length - 1));
+    assert.equal(r.list.querySelectorAll('a.feed-item').length, 0, 'no legacy rows on the new page');
+  },
+
+  async 'new HTML still updates in the new markup when a newer feed arrives'() {
+    const r = await run({ json: withNewStory(NEWER) });
+    assert.equal(r.list.querySelector('.lead-title a').textContent, 'A brand-new investigation');
+    assert.equal(r.list.querySelectorAll('.recent-list a.feed-link').length, 4);
+    assert.equal(r.list.querySelectorAll('a.feed-item').length, 0);
+    assert.equal(r.revision, NEWER);
+  },
+
+  async 'cached previous HTML with the legacy renderer still works against the current JSON'() {
+    // The JSON is shared by both page versions and now carries "summary" fields.
+    const first = await run({ code: legacyCode, page: legacyPage(committed), json: feedJson });
+    const rows = first.list.querySelectorAll('a.feed-item.feed-row');
+    assert.equal(rows.length, Math.min(11, feedJson.items.length));
+    assert.equal(rows[0].querySelector('.feed-title').textContent, feedJson.items[0].title);
+    assert.equal(first.list.querySelectorAll('.lead-story, .recent-list').length, 0, 'legacy page must not receive new markup');
+    assert.ok(!first.list.textContent.includes(feedJson.items[0].summary || '\u0000'), 'legacy rows carry no summary');
+    // That page, as rendered, then behaves as before: unchanged feed is a no-op, a newer one updates.
+    const rendered = first.document.toString();
+    const same = await run({ code: legacyCode, page: rendered, json: feedJson });
+    assert.ok(same.untouched);
+    const newer = await run({ code: legacyCode, page: rendered, json: withNewStory(NEWER) });
+    assert.equal(newer.list.querySelector('a.feed-item .feed-title').textContent, 'A brand-new investigation');
+    assert.equal(newer.revision, NEWER);
+  },
+
+  async 'why the paths differ: each renderer overwrites the other page with the wrong markup'() {
+    // Same JSON, same revision, mismatched script. Neither renderer finds its own
+    // rows, so it treats the list as empty and replaces it. This is the mixed-cache
+    // failure; it cannot happen while each page requests its own path.
+    const legacyOnNew = await run({ code: legacyCode, json: feedJson });
+    assert.equal(legacyOnNew.list.querySelectorAll('.lead-story').length, 0);
+    assert.equal(legacyOnNew.list.querySelectorAll('a.feed-item').length, Math.min(11, feedJson.items.length));
+    const seeded = await run({ code: legacyCode, page: legacyPage(committed), json: feedJson });
+    const newOnLegacy = await run({ code: feedCode, page: seeded.document.toString(), json: feedJson });
+    assert.equal(newOnLegacy.list.querySelectorAll('a.feed-item').length, 0);
+  },
+
   async 'markup is escaped'() {
     const evil = { revision: NEWER, items: [{ title: '<img src=x onerror=alert(1)>', link: 'https://investigations.restoring-democracy.org/p/x"y', categorySource: 'section', category: '<b>c</b>' }] };
     const r = await run({ json: evil });
     assert.equal(r.list.querySelectorAll('img, b').length, 0);
-    assert.equal(r.list.querySelector('a.feed-item').getAttribute('href'), 'https://investigations.restoring-democracy.org/p/x"y');
+    assert.equal(r.list.querySelector('a.feed-link').getAttribute('href'), 'https://investigations.restoring-democracy.org/p/x"y');
   },
 };
 

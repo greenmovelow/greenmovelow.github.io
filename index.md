@@ -4,8 +4,6 @@ description: "Independent investigative journalism on surveillance, election sys
 canonical: "https://restoring-democracy.org/"
 ---
 
-![Restoring Democracy's Promise logo](https://restoring-democracy.org/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.png)
-
 # Restoring Democracy's Promise
 
 Independent investigative journalism based in Iowa, examining surveillance, immigration, education, elections, public money, and the institutions shaping democratic life.
@@ -14,7 +12,7 @@ Independent investigative journalism based in Iowa, examining surveillance, immi
 
 [Browse Investigations](https://investigations.restoring-democracy.org/archive).
 
-## Featured Investigations
+## Signature Investigations
 
 Public pensions
 
@@ -98,6 +96,6 @@ General inquiries: [webmaster@restoring-democracy.org](mailto:webmaster@restorin
 
 Found an error? [Report it on our corrections page →](https://restoring-democracy.org/corrections/)
 
-Sensitive information: use Secure Tips, not ordinary email or phone. The page explains how to reach us by Signal or a dedicated tip address, and the risks of each. No contact method is risk-free.
+**Sensitive information:** use Secure Tips, not ordinary email or phone. The page explains how to reach us by Signal or a dedicated tip address, and the risks of each. No contact method is risk-free.
 
 [Visit Secure Tips →](https://restoring-democracy.org/secure-tips/)
