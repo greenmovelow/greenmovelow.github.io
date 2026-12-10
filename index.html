@@ -102,6 +102,14 @@
     /* Header: the official gold wordmark (shutter and RDP lettering in one
        image, 3:1), cropped from /assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png. */
     .home-wordmark { display: block; height: 2.5rem; width: auto; }
+    /* pages/home.js cancels every click on #main-logo (the five-click
+       shortcut), as it did when the shutter was a separate image beside the
+       "RDP" text. This span covers the lettering (39%-100% of the artwork;
+       the shutter ends at 34%), so a click there is an ordinary home link
+       again and the shutter keeps the shortcut. Markup only, so it holds
+       with any cached copy of home.js. */
+    .home-link { position: relative; }
+    .home-link-target { position: absolute; top: 0; bottom: 0; right: 0; left: 36.5%; }
     @media (min-width: 1180px) { .home-wordmark { height: 2.75rem; } }
     /* Desktop nav: labels never wrap. From 1024px to 1179px the full nav only
        just fits beside the wordmark, so it runs slightly tighter there. */
@@ -194,7 +202,7 @@
     <div class="max-w-7xl mx-auto px-4 lg:px-6">
       <div class="flex items-center justify-between h-16 lg:h-[68px]">
 
-        <a href="/" class="flex items-center flex-shrink-0">
+        <a href="/" class="home-link flex items-center flex-shrink-0">
           <picture>
             <source type="image/webp"
                     srcset="/assets/rdp-wordmark-gold-header-240.webp 240w, /assets/rdp-wordmark-gold-header-360.webp 360w"
@@ -207,6 +215,7 @@
                  decoding="async"
                  class="home-wordmark drop-shadow-md">
           </picture>
+          <span class="home-link-target" aria-hidden="true"></span>
         </a>
 
         <div class="home-nav hidden lg:flex items-center gap-6">

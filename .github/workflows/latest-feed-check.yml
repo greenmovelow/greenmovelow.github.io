@@ -10,6 +10,7 @@ on:
       - scripts/test_latest_feed_render.js
       - assets/js/latest-feed.js
       - assets/js/latest-feed-v2.js
+      - assets/js/pages/home.js
       - index.html
       - latest-investigations.json
   push:
@@ -22,6 +23,7 @@ on:
       - scripts/test_latest_feed_render.js
       - assets/js/latest-feed.js
       - assets/js/latest-feed-v2.js
+      - assets/js/pages/home.js
       - index.html
       - latest-investigations.json
 

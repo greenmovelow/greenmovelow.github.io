@@ -18,6 +18,9 @@
 //      renderer is a versioned asset. The current page loads only the -v2
 //      file; the previous row renderer stays, frozen, at its old path for
 //      cached copies of the previous homepage, and the two are never mixed.
+//   7. Header home link: pages/home.js cancels every click on #main-logo
+//      (the five-click shortcut). The wordmark is one image, so the link
+//      keeps a separate target over the lettering that still navigates.
 //
 // Run: npm run test:feed
 const assert = require('node:assert/strict');
@@ -288,6 +291,31 @@ const tests = {
     const seeded = await run({ code: legacyCode, page: legacyPage(committed), json: feedJson });
     const newOnLegacy = await run({ code: feedCode, page: seeded.document.toString(), json: feedJson });
     assert.equal(newOnLegacy.list.querySelectorAll('a.feed-item').length, 0);
+  },
+
+  // ── Header home link ─────────────────────────────────────────────────────
+  async 'a click on the wordmark lettering still follows the home link'() {
+    const { window, document } = parseHTML(html);
+    const homeJs = fs.readFileSync(path.join(root, 'assets', 'js', 'pages', 'home.js'), 'utf8');
+    vm.runInNewContext(homeJs, { window, document, navigator: {}, setTimeout, clearTimeout });
+    const link = document.querySelector('nav a[href="/"]');
+    const logo = link.querySelector('#main-logo');
+    const target = link.querySelector('.home-link-target');
+    assert.ok(logo && target, 'home link needs the wordmark image and a separate link target');
+    const click = el => {
+      const ev = new window.Event('click', { bubbles: true, cancelable: true });
+      el.dispatchEvent(ev);
+      return ev.defaultPrevented;
+    };
+    assert.equal(click(target), false, 'the lettering target must not be cancelled by home.js');
+    assert.equal(click(link), false, 'keyboard activation of the link must navigate');
+    assert.equal(click(logo), true, 'the shutter keeps the five-click shortcut');
+    // One accessible name, from the image alone; the target adds nothing to it.
+    assert.equal(link.querySelectorAll('img').length, 1);
+    assert.equal(logo.getAttribute('alt'), "Restoring Democracy's Promise home");
+    assert.equal(target.getAttribute('aria-hidden'), 'true');
+    assert.equal(link.textContent.trim(), '');
+    assert.match(html, /\.home-link-target\s*\{[^}]*position:\s*absolute/, 'the target must overlay the artwork');
   },
 
   async 'markup is escaped'() {
