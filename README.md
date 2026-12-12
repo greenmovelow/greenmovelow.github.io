@@ -118,6 +118,13 @@ of the previous About page, kept byte-for-byte at its old path and pinned by
 not depend on how a cache keys query strings. The next incompatible change
 gets `about-v3.js`, with `about-v2.js` left in place.
 
+The Team page is built the same way. `team/index.html` carries the homepage
+header and the About page's reading rules in its own `<style>` block and loads
+`assets/js/pages/team-v2.js`; `assets/js/pages/team.js` is the previous Team
+page's script, kept byte-for-byte at its old path and pinned by
+`npm run test:team`. The same test fails if the Team page's header drifts
+from the homepage's or its shared rules drift from the About page's.
+
 Substack's public post endpoint and homepage preload format are unsupported
 interfaces and can change. Warnings in the Actions log identify failures; the
 next scheduled run retries. A feed fetch or XML parse failure keeps the entire
@@ -129,6 +136,7 @@ python -m unittest discover -s scripts -p 'test_latest_investigations.py'
 npm run test:feed   # pre-rendered block matches assets/js/latest-feed-v2.js; legacy renderer intact
 npm run test:home   # header mark: shutter button, lettering home link, mocked unlock event
 npm run test:about  # About page: header matches the homepage, share controls, versioned script, legacy script intact
+npm run test:team   # Team page: header matches the homepage, shared rules match About, approved wording, versioned script
 python scripts/build_latest_investigations.py
 ```
 

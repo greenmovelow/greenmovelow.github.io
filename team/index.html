@@ -84,175 +84,382 @@
 <link rel="stylesheet" href="/assets/css/styles.css">
 
   <style>
-    .section-divider::after {
-      content: ''; display: block; width: 72px; height: 3px; margin-top: 12px; background: #D4AF37; border-radius: 2px;
+    /* Team-page styles. /assets/css/styles.css is left untouched: HTML and CSS
+       are cached separately, so everything this markup needs beyond the
+       stylesheet already deployed is defined here and travels with the page.
+       The header, masthead and footer rules are the homepage's own, and the
+       .about-* reading rules are the About page's own (same class names, same
+       values) so the three pages render one header and one reading surface;
+       scripts/test_team_page.js fails if they drift. When the remaining
+       administrative pages have moved over, these shared rules can be lifted
+       into the stylesheet in one step. */
+
+    /* ── Shared with the homepage: header ── */
+    /* Header: the official gold wordmark (shutter and RDP lettering in one
+       image, 3:1), cropped from /assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png.
+       The file is drawn twice at the same size, once in each of two sibling
+       controls, and each control clips it to its own part. The split
+       (44px of 120, 48px of 132) falls in the transparent gap between the
+       shutter (ends at 34% of the width) and the lettering (starts at 39%),
+       so nothing is cut and the two regions never overlap. */
+    .home-brand-shutter, .home-brand-link { display: block; flex: none; height: 2.5rem; overflow: hidden; }
+    .home-brand-shutter { width: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
+    .home-brand-link { width: 4.75rem; }
+    .home-wordmark { display: block; height: 2.5rem; width: auto; max-width: none; }
+    .home-brand-link .home-wordmark { margin-left: -2.75rem; }
+    @media (min-width: 1180px) {
+      .home-brand-shutter, .home-brand-link, .home-wordmark { height: 2.75rem; }
+      .home-brand-shutter { width: 3rem; }
+      .home-brand-link { width: 5.25rem; }
+      .home-brand-link .home-wordmark { margin-left: -3rem; }
     }
+    /* Desktop nav: labels never wrap. From 1024px to 1179px the full nav only
+       just fits beside the wordmark, so it runs slightly tighter there. */
+    .home-nav > * { white-space: nowrap; flex-shrink: 0; }
+    @media (min-width: 1024px) and (max-width: 1179.98px) {
+      .home-nav { gap: .75rem; }
+      .home-nav .nav-link { font-size: .8125rem; }
+    }
+
+    /* ── Shared with the homepage: masthead ── */
+    /* Masthead: the publication name sits directly under the header bar. */
+    .home-masthead { padding-top: 1.25rem; padding-bottom: 1.75rem; }
+    .home-masthead h1 { text-wrap: balance; }
+    .home-masthead p { margin-top: .75rem; line-height: 1.375; }
+    @media (min-width: 768px) {
+      .home-masthead { padding-top: 2.25rem; padding-bottom: 2.5rem; }
+      .home-masthead p { margin-top: 1rem; line-height: 1.625; }
+    }
+
+    /* ── Shared with the homepage: footer ── */
+    .home-footer { border-color: rgba(255, 255, 255, .1); }
+    .footer-rule { border-top: 1px solid rgba(255, 255, 255, .1); }
+    .footer-muted { color: rgba(246, 247, 248, .8); }
+    .footer-hover { transition: color .15s; }
+    .footer-hover:hover { color: #F6F7F8; text-decoration: underline; text-underline-offset: 4px; }
+    .footer-contact-link { text-decoration: underline; text-decoration-color: rgba(246, 247, 248, .5); text-underline-offset: 4px; transition: text-decoration-color .15s; }
+    .footer-contact-link:hover { text-decoration-color: #F6F7F8; }
+
+    /* ── Shared with the About page: reading surface ── */
+    /* Copied whole, selectors included, so the rules stay identical to
+       About's; a selector that names an element this page lacks is inert. */
+    /* Sections: one reading column down the page, separated by a hairline
+       rather than by boxes. */
+    .about-section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .about-section.about-first { padding-top: 1.75rem; }
+    .about-rule { border-top: 1px solid #d9d4c7; }
+    @media (min-width: 768px) {
+      .about-section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+      .about-section.about-first { padding-top: 3rem; }
+    }
+
+    /* Long-form text: the homepage lead summary's size, colour and measure. */
+    .about-prose { margin-top: 1rem; max-width: 42rem; }
+    .about-prose p { font-size: 1rem; line-height: 1.65; color: #334155; overflow-wrap: break-word; }
+    .about-prose p + p { margin-top: 1.125rem; }
+    @media (min-width: 768px) {
+      .about-prose { margin-top: 1.25rem; }
+      .about-prose p, .about-lede { font-size: 1.0625rem; }
+    }
+
+    /* From 1024px a section's heading sits in a side column and its content
+       in the reading column beside it. */
+    @media (min-width: 1024px) {
+      .about-split, .about-section .about-founder { display: grid; grid-template-columns: 17rem minmax(0, 1fr); column-gap: 3.5rem; align-items: start; }
+      .about-split h2 { text-wrap: balance; }
+      .about-split > .about-prose, .about-split > .about-lede, .about-split > div > .about-lede:first-child { margin-top: .25rem; }
+    }
+
+    .about-kicker { font-size: .75rem; line-height: 1.4; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #475569; }
+    .about-link { color: #2d5c4f; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(45, 92, 79, .45); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; }
+    .about-link:hover { color: #24473e; text-decoration-color: #24473e; }
+
+    /* ── Team page only ── */
+    /* Profile: name, then the professional title one step down in size and
+       weight, then the biography in the reading column. */
+    .team-profile { margin-top: 1rem; max-width: 42rem; }
+    .team-name { font-size: 1.25rem; line-height: 1.3; font-weight: 700; color: #24473e; }
+    .team-role { margin-top: .25rem; font-size: 1rem; line-height: 1.5; font-weight: 600; color: #2d5c4f; }
+    @media (min-width: 768px) {
+      .team-profile { margin-top: 1.25rem; }
+      .team-name { font-size: 1.5rem; }
+    }
+
+    /* Coverage areas: a ruled grid, two across from 640px. */
+    .team-areas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 2rem; margin-top: 1.25rem; max-width: 42rem; }
+    @media (min-width: 640px) { .team-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; } }
+    .team-area { border-top: 1px solid #d9d4c7; padding-top: .875rem; }
+    .team-area h3 { font-size: 1.125rem; line-height: 1.375; font-weight: 700; color: #24473e; text-wrap: balance; overflow-wrap: break-word; }
+    .team-area p { margin-top: .5rem; font-size: .9375rem; line-height: 1.6; color: #334155; }
+
+    /* Credentials and contact: label beside value from 640px, stacked below. */
+    .team-facts { margin-top: 1.25rem; max-width: 42rem; border-bottom: 1px solid #d9d4c7; }
+    .team-facts li { border-top: 1px solid #d9d4c7; padding: .75rem 0; }
+    .team-facts .about-kicker { display: block; }
+    .team-fact { display: block; margin-top: .25rem; font-size: 1rem; line-height: 1.55; color: #334155; overflow-wrap: anywhere; }
+    @media (min-width: 640px) {
+      .team-facts li { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); column-gap: 1.5rem; align-items: baseline; }
+      .team-fact { margin-top: 0; }
+    }
+    @media (min-width: 1024px) {
+      .about-split > .team-profile, .about-split > .team-areas, .about-split > .team-facts { margin-top: .25rem; }
+    }
+
+    /* Share feedback for the header share controls: a short status line that
+       is always in the accessibility tree and only visible while it has text. */
+    .share-toast { position: fixed; left: 50%; bottom: 1.25rem; z-index: 60; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 6rem); padding: .625rem 1rem; border-radius: .5rem; background: #24473e; color: #F6F7F8; font-size: .875rem; line-height: 1.4; text-align: center; box-shadow: 0 4px 16px rgba(0, 0, 0, .2); transition: opacity .2s; }
+    .share-toast:empty { opacity: 0; padding: 0; box-shadow: none; pointer-events: none; }
+
+    /* Back to top: the shared control, without its gold arrow and border. */
+    .back-to-top { color: #F6F7F8; border-color: rgba(246, 247, 248, .35); }
+    .back-to-top:hover { border-color: #F6F7F8; }
+
+    /* Keyboard focus: the site-wide gold ring stays in the header; it is too
+       faint on warm paper, and near-white reads best on green. */
+    main :focus-visible, .back-to-top:focus-visible { outline: 2px solid #24473e; outline-offset: 3px; }
+    main .on-green :focus-visible, footer :focus-visible { outline: 2px solid #F6F7F8; outline-offset: 3px; }
   </style>
+
+  <script src="/assets/js/actions.js" defer></script>
 
 </head>
 <body class="bg-brand-cream text-brand-offblack font-sans antialiased">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <nav class="nav-bar fixed top-0 left-0 right-0 z-50 bg-brand-green-dark" role="navigation" aria-label="Main navigation">
+  <!-- Header: the homepage's header, reproduced control for control. The only
+       differences are the homepage-relative Standards link (/#standards) and
+       aria-current on Team. scripts/test_team_page.js compares the two. -->
+  <nav class="nav-bar fixed top-0 left-0 right-0 z-50 bg-brand-green-dark"
+       role="navigation" aria-label="Main navigation">
     <div class="max-w-7xl mx-auto px-4 lg:px-6">
       <div class="flex items-center justify-between h-16 lg:h-[68px]">
-        <a href="/" class="flex items-center gap-3 flex-shrink-0 group">
-          <img id="main-logo" width="40" height="40" src="/assets/Square_logo_transparent.png" alt="Restoring Democracy's Promise home" class="h-9 w-9 lg:h-10 lg:w-10 drop-shadow-md">
-          <span class="text-brand-gold font-serif font-bold text-base lg:text-lg tracking-tight group-hover:text-brand-orange transition-colors leading-tight">RDP</span>
-        </a>
-        <div class="hidden lg:flex items-center gap-5">
-          <a href="/#investigations" class="nav-link text-brand-sand text-sm">Investigations</a>
-          <a href="/analytics/" class="nav-link text-brand-sand text-sm">Analytics</a>
-          <a href="/about/" class="nav-link text-brand-sand text-sm">About</a>
-          <a href="/team/" class="nav-link text-brand-gold text-sm">Team</a>
-          <a href="/#standards" class="nav-link text-brand-sand text-sm">Standards</a>
-          <a href="https://investigations.restoring-democracy.org" target="_blank" rel="noopener noreferrer" class="nav-link text-brand-sand text-sm whitespace-nowrap">Browse Investigations</a>
-          <a href="/secure-tips/" class="nav-link text-brand-sand text-sm">Secure Tips</a>
-          <a href="https://investigations.restoring-democracy.org/subscribe" class="ml-2 bg-brand-gold text-brand-offblack text-sm font-bold py-2 px-5 rounded-full hover:bg-brand-orange transition-all duration-200 shadow-md">Subscribe</a>
+
+        <!-- Official horizontal wordmark as two sibling controls: the shutter
+             is a button, the RDP lettering is the home link. Both draw the
+             same file and each clips it to its own part, so the mark reads as
+             one piece of artwork. -->
+        <div class="home-brand flex items-center flex-shrink-0 drop-shadow-md">
+          <button type="button" id="main-logo" class="home-brand-shutter"
+                  aria-label="Restoring Democracy's Promise emblem">
+            <picture>
+              <source type="image/webp"
+                      srcset="/assets/rdp-wordmark-gold-header-240.webp 240w, /assets/rdp-wordmark-gold-header-360.webp 360w"
+                      sizes="(min-width:1180px) 132px, 120px">
+              <img src="/assets/rdp-wordmark-gold-header-240.png" alt=""
+                   width="240" height="80" decoding="async" class="home-wordmark">
+            </picture>
+          </button>
+          <a href="/" class="home-brand-link">
+            <picture>
+              <source type="image/webp"
+                      srcset="/assets/rdp-wordmark-gold-header-240.webp 240w, /assets/rdp-wordmark-gold-header-360.webp 360w"
+                      sizes="(min-width:1180px) 132px, 120px">
+              <img src="/assets/rdp-wordmark-gold-header-240.png"
+                   alt="Restoring Democracy's Promise home"
+                   width="240" height="80" decoding="async" class="home-wordmark">
+            </picture>
+          </a>
         </div>
-        <button id="mobile-toggle" class="lg:hidden p-2 text-brand-sand hover:text-brand-gold transition" aria-label="Toggle menu" aria-expanded="false">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+
+        <div class="home-nav hidden lg:flex items-center gap-6">
+          <a href="/journalism/"       class="nav-link text-brand-sand text-sm">Key Investigations</a>
+          <a href="/analytics/"       class="nav-link text-brand-sand text-sm">Analytics</a>
+          <a href="/about/"           class="nav-link text-brand-sand text-sm">About</a>
+          <a href="/team/"            class="nav-link text-brand-sand text-sm" aria-current="page">Team</a>
+          <a href="/#standards"       class="nav-link text-brand-sand text-sm">Standards</a>
+          <a href="https://investigations.restoring-democracy.org"
+             class="nav-link text-brand-gold text-sm font-semibold inline-flex items-center gap-1">
+            Browse Investigations
+            <svg width="11" height="11" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a href="https://investigations.restoring-democracy.org/feed"
+             aria-label="RSS feed" title="RSS feed"
+             class="p-1.5 rounded text-brand-sand/80 hover:text-brand-orange transition-colors">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.18 17.82a2.18 2.18 0 1 0 0-4.36 2.18 2.18 0 0 0 0 4.36ZM4 11.06A8.94 8.94 0 0 1 12.94 20h-2.4A6.54 6.54 0 0 0 4 13.46v-2.4Zm0-4.06A13 13 0 0 1 17 20h-2.4A10.6 10.6 0 0 0 4 9.4V7Z"/></svg>
+          </a>
+          <a href="/secure-tips/"    class="nav-link text-brand-sand text-sm">Secure Tips</a>
+          <button data-action="shareThisPage" title="Share this page"
+                  class="p-2 rounded-md text-brand-sand/80 hover:text-brand-gold transition-colors"
+                  aria-label="Share this page">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+          <a href="https://investigations.restoring-democracy.org/subscribe"
+             class="ml-1 bg-brand-gold text-brand-offblack text-xs font-bold py-2 px-4 rounded-full
+                    hover:bg-brand-orange transition-all duration-200 shadow-md tracking-wide uppercase">
+            Subscribe
+          </a>
+        </div>
+
+        <button id="mobile-toggle"
+                class="lg:hidden p-2 text-brand-sand hover:text-brand-gold transition"
+                aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="w-6 h-6" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
       </div>
-      <div id="mobile-menu" class="mobile-menu lg:hidden bg-brand-green-dark border-t border-brand-sand/20">
-        <div class="py-3 space-y-1">
-          <a href="/#investigations" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Investigations</a>
-          <a href="/analytics/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Analytics</a>
-          <a href="/about/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">About</a>
-          <a href="/team/" class="block py-2.5 px-3 text-brand-gold text-sm font-medium rounded transition">Team</a>
-          <a href="/#standards" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Standards</a>
-          <a href="https://investigations.restoring-democracy.org" target="_blank" rel="noopener noreferrer" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Browse Investigations</a>
-          <a href="/secure-tips/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Secure Tips</a>
-          <div class="pt-2 pb-1"><a href="https://investigations.restoring-democracy.org/subscribe" class="block text-center bg-brand-gold text-brand-offblack text-sm font-bold py-2.5 px-5 rounded-full">Subscribe</a></div>
+    </div>
+
+    <div id="mobile-menu"
+         class="mobile-menu lg:hidden bg-brand-green-dark border-t border-brand-gold/10">
+      <div class="max-w-7xl mx-auto px-4 py-3 space-y-0.5">
+        <a href="/journalism/"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Key Investigations</a>
+        <a href="/analytics/"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Analytics</a>
+        <a href="/about/"         class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">About</a>
+        <a href="/team/"          class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition" aria-current="page">Team</a>
+        <a href="/#standards"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Standards</a>
+        <a href="https://investigations.restoring-democracy.org"
+           class="block py-2.5 px-3 text-brand-gold hover:text-brand-sand text-sm font-semibold rounded transition">Browse Investigations &#8599;</a>
+        <a href="/secure-tips/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Secure Tips</a>
+        <button data-action="shareThisPage"
+                class="w-full text-left py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">
+          Share This Page
+        </button>
+        <div class="pt-2 pb-1">
+          <a href="https://investigations.restoring-democracy.org/subscribe"
+             class="block text-center bg-brand-gold text-brand-offblack text-sm font-bold py-2.5 px-5 rounded-full">
+            Subscribe
+          </a>
         </div>
       </div>
     </div>
   </nav>
+  <div class="h-16 lg:h-[68px]" aria-hidden="true"></div>
 
-  <header class="hero-section pt-28 sm:pt-32 pb-12 sm:pb-14 text-white">
-    <div class="relative max-w-4xl mx-auto px-4 z-10 text-center">
-      <picture>
-        <source srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.webp" type="image/webp">
-        <img src="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png" width="1536" height="857" decoding="async" alt="Restoring Democracy's Promise logo" class="mx-auto mb-6 h-20 md:h-24 w-auto drop-shadow-2xl hero-enter hero-d1">
-      </picture>
-      <h1 class="font-serif text-4xl md:text-6xl font-bold text-brand-gold tracking-tight leading-tight">Editorial Team</h1>
-      <p class="mt-4 max-w-2xl mx-auto text-base md:text-xl text-brand-sand leading-relaxed">An independent investigative newsroom following evidence across surveillance, money, government power, civil rights, immigration, voting rights, and education.</p>
+  <!-- Masthead: text only, on the homepage's solid green. The wordmark appears
+       once, in the header above. -->
+  <header class="home-masthead bg-brand-green-dark px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-sand tracking-tight leading-tight">Editorial Team</h1>
+      <p class="text-base md:text-lg text-brand-white max-w-2xl mx-auto">Restoring Democracy’s Promise is an independent digital publication based in Iowa, investigating surveillance, money in politics, government power, civil rights, immigration, voting rights, and education.</p>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-10 md:py-14">
-    <section class="mb-12">
-      <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark mb-6 section-divider">Lead Profile</h2>
-      <article class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8">
-        <h3 class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">Timothy C. Tucker</h3>
-        <p class="text-brand-orange font-semibold mt-2 text-base md:text-lg">Founder &amp; Executive Editor</p>
+  <main id="main-content">
+    <section class="about-section about-first bg-brand-cream">
+      <div class="max-w-6xl mx-auto px-4 about-split">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">Editorial Leadership</h2>
+        <article class="team-profile">
+          <h3 class="team-name font-serif">Timothy C. Tucker</h3>
+          <p class="team-role">Founder &amp; Executive Editor</p>
+          <div class="about-prose">
+            <p>Timothy C. Tucker is the Founder and Executive Editor of Restoring Democracy’s Promise, an independent digital publication specializing in investigative journalism. His reporting began at the local level, documenting extremist school board candidates, but expanded as evidence led into the national networks shaping those campaigns.</p>
+            <p>Working from one of the country’s active testing grounds for Christian nationalism, Tucker focuses on how religion is weaponized through dark money networks, model legislation, and coordinated influence operations. His work connects local stories to the larger national struggle over democratic accountability and institutional capture.</p>
+            <p>Trained as an electrical engineer and a member of Investigative Reporters &amp; Editors, Tucker brings a systems-oriented, evidence-driven approach to journalism—emphasizing measurable claims, transparent sourcing, and reproducible analysis.</p>
+            <p>Through <a href="/analytics/" class="about-link">RDP Analytics</a>, the publication’s research and methods division, he develops interactive data models, network maps, and technical explainers that help the public inspect how power is organized, financed, and deployed.</p>
+          </div>
+        </article>
+      </div>
+    </section>
 
-        <div class="mt-6 space-y-5 text-brand-offblack leading-relaxed text-[1.02rem]">
-          <p>Timothy C. Tucker is the Founder and Executive Editor of Restoring Democracy’s Promise, an independent investigative newsroom based in Iowa. His reporting began at the local level, documenting extremist school board candidates, but expanded as evidence led into the national networks shaping those campaigns.</p>
-          <p>Working from one of the country’s active testing grounds for Christian nationalism, Tucker focuses on how religion is weaponized through dark money networks, model legislation, and coordinated influence operations. His work connects local stories to the larger national struggle over democratic accountability and institutional capture.</p>
-          <p>Trained as an electrical engineer and a member of Investigative Reporters &amp; Editors, Tucker brings a systems-oriented, evidence-driven approach to journalism—emphasizing measurable claims, transparent sourcing, and reproducible analysis.</p>
-          <p>Through <a href="/analytics/" class="text-brand-green font-semibold hover:text-brand-green-dark underline decoration-brand-gold/40 underline-offset-2">RDP Analytics</a>, the newsroom’s research and methods division, he develops interactive data models, network maps, and technical explainers that help the public inspect how power is organized, financed, and deployed.</p>
+    <section class="about-section about-rule bg-brand-cream">
+      <div class="max-w-6xl mx-auto px-4 about-split">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">Building the Publication</h2>
+        <div class="about-prose">
+          <p>Restoring Democracy’s Promise is exploring nonprofit status and working to expand its independent reporting and research capacity. We are seeking founding board members to help guide that effort, along with potential partners, reporters, editors, researchers and contributors who share our evidence-first public-interest mission. Interested collaborators may <a href="https://tally.so/r/yPDJy6" target="_blank" rel="noopener noreferrer" class="about-link">contact us</a>.</p>
         </div>
-      </article>
-    </section>
-
-    <section class="mb-12 md:mb-14">
-      <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark mb-6 section-divider">Building the Newsroom</h2>
-      <div class="bg-white rounded-2xl shadow-sm border border-dashed border-slate-300 p-6 md:p-8">
-        <p class="text-brand-offblack leading-relaxed">Restoring Democracy’s Promise is exploring nonprofit status and building toward a larger independent newsroom. We are seeking founding board members to help guide that effort, along with potential partners, reporters, editors, researchers and contributors who share our evidence-first public-interest mission. Interested collaborators may <a href="https://tally.so/r/yPDJy6" target="_blank" rel="noopener noreferrer" class="text-brand-green font-semibold hover:text-brand-green-dark underline decoration-brand-gold/40 underline-offset-2">contact us</a>.</p>
-      </div>
-    </section>
-    <section class="mb-12 md:mb-14">
-      <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark mb-6 section-divider">Coverage Areas</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
-        <article class="bg-white rounded-xl shadow-sm p-5 md:p-6 border border-slate-200">
-          <h3 class="font-semibold text-brand-green-dark text-lg mb-2">Surveillance Systems</h3>
-          <p class="text-slate-600 text-sm leading-7">Identity verification, public-private data systems, and the machinery of warrantless surveillance.</p>
-        </article>
-        <article class="bg-white rounded-xl shadow-sm p-5 md:p-6 border border-slate-200">
-          <h3 class="font-semibold text-brand-green-dark text-lg mb-2">Dark Money &amp; Influence Networks</h3>
-          <p class="text-slate-600 text-sm leading-7">Donor pipelines, model legislation, and coordinated influence shaping policy from behind the curtain.</p>
-        </article>
-        <article class="bg-white rounded-xl shadow-sm p-5 md:p-6 border border-slate-200">
-          <h3 class="font-semibold text-brand-green-dark text-lg mb-2">Government Accountability</h3>
-          <p class="text-slate-600 text-sm leading-7">Public records, procurement trails, conflicts of interest, and the architecture of state power.</p>
-        </article>
-        <article class="bg-white rounded-xl shadow-sm p-5 md:p-6 border border-slate-200">
-          <h3 class="font-semibold text-brand-green-dark text-lg mb-2">Civil Rights &amp; Immigration</h3>
-          <p class="text-slate-600 text-sm leading-7">Due process, identity systems, administrative barriers, and policies that shape the rights and mobility of immigrants and marginalized communities.</p>
-        </article>
-        <article class="bg-white rounded-xl shadow-sm p-5 md:p-6 border border-slate-200">
-          <h3 class="font-semibold text-brand-green-dark text-lg mb-2">Voting Rights &amp; Election Systems</h3>
-          <p class="text-slate-600 text-sm leading-7">Voter access, election administration, verification systems, and the laws and institutions governing democratic participation.</p>
-        </article>
-        <article class="bg-white rounded-xl shadow-sm p-5 md:p-6 border border-slate-200">
-          <h3 class="font-semibold text-brand-green-dark text-lg mb-2">Church-State &amp; Education</h3>
-          <p class="text-slate-600 text-sm leading-7">Christian nationalism in schools, faith-based governance, and the intersection of religion and public policy.</p>
-        </article>
       </div>
     </section>
 
-    <section class="mb-2">
-      <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark mb-6 section-divider">Credentials &amp; Contact</h2>
-      <div class="bg-brand-green-dark rounded-2xl p-6 md:p-8 text-brand-sand border border-brand-green">
-        <ul class="space-y-3 text-sm md:text-base leading-relaxed">
-          <li><span class="font-semibold text-brand-gold">Education:</span> B.S. in Electrical Engineering, Iowa State University</li>
-          <li><span class="font-semibold text-brand-gold">Professional Membership:</span> Member, Investigative Reporters &amp; Editors (IRE)</li>
-          <li><span class="font-semibold text-brand-gold">Editorial inquiries:</span> <a href="mailto:press@restoring-democracy.org" class="text-brand-orange hover:text-brand-gold underline underline-offset-2">press@restoring-democracy.org</a></li>
-          <li><span class="font-semibold text-brand-gold">Secure tips:</span> Signal restoredemocracy.01</li>
-          <li><span class="font-semibold text-brand-gold">Muck Rack:</span> <a href="https://muckrack.com/timothyc-tucker" target="_blank" rel="noopener noreferrer" class="text-brand-orange hover:text-brand-gold underline underline-offset-2">Timothy C. Tucker</a></li>
+    <section class="about-section about-rule bg-brand-cream">
+      <div class="max-w-6xl mx-auto px-4 about-split">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">Coverage Areas</h2>
+        <div class="team-areas">
+          <article class="team-area">
+            <h3 class="font-serif">Surveillance Systems</h3>
+            <p>Identity verification, public-private data systems, and the machinery of warrantless surveillance.</p>
+          </article>
+          <article class="team-area">
+            <h3 class="font-serif">Dark Money &amp; Influence Networks</h3>
+            <p>Donor pipelines, model legislation, and coordinated influence shaping policy from behind the curtain.</p>
+          </article>
+          <article class="team-area">
+            <h3 class="font-serif">Government Accountability</h3>
+            <p>Public records, procurement trails, conflicts of interest, and the architecture of state power.</p>
+          </article>
+          <article class="team-area">
+            <h3 class="font-serif">Civil Rights &amp; Immigration</h3>
+            <p>Due process, identity systems, administrative barriers, and policies that shape the rights and mobility of immigrants and marginalized communities.</p>
+          </article>
+          <article class="team-area">
+            <h3 class="font-serif">Voting Rights &amp; Election Systems</h3>
+            <p>Voter access, election administration, verification systems, and the laws and institutions governing democratic participation.</p>
+          </article>
+          <article class="team-area">
+            <h3 class="font-serif">Church-State &amp; Education</h3>
+            <p>Christian nationalism in schools, faith-based governance, and the intersection of religion and public policy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section about-rule bg-brand-cream">
+      <div class="max-w-6xl mx-auto px-4 about-split">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">Credentials &amp; Contact</h2>
+        <ul class="team-facts">
+          <li><span class="about-kicker">Education:</span> <span class="team-fact">B.S. in Electrical Engineering, Iowa State University</span></li>
+          <li><span class="about-kicker">Professional Membership:</span> <span class="team-fact">Member, Investigative Reporters &amp; Editors (IRE)</span></li>
+          <li><span class="about-kicker">Editorial inquiries:</span> <span class="team-fact"><a href="mailto:press@restoring-democracy.org" class="about-link">press@restoring-democracy.org</a></span></li>
+          <li><span class="about-kicker">Secure tips:</span> <span class="team-fact">Signal restoredemocracy.01</span></li>
+          <li><span class="about-kicker">Muck Rack:</span> <span class="team-fact"><a href="https://muckrack.com/timothyc-tucker" target="_blank" rel="noopener noreferrer" class="about-link">Timothy C. Tucker</a></span></li>
         </ul>
       </div>
     </section>
   </main>
 
-  <footer class="bg-brand-green-dark text-brand-sand border-t border-brand-gold/15 py-10 px-4 mt-10">
+  <p id="share-status" class="share-toast" role="status" aria-live="polite"></p>
+
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>
+  </button>
+
+  <footer class="bg-brand-green-dark text-brand-white home-footer border-t py-12 px-4" role="contentinfo">
     <div class="max-w-6xl mx-auto">
+      <h2 class="sr-only">Site information</h2>
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
         <div class="md:col-span-1">
           <picture>
-            <source srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.webp" type="image/webp">
-            <img src="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png" width="1536" height="857" loading="lazy" decoding="async" class="h-10 w-auto mb-3" alt="Restoring Democracy's Promise logo">
+            <source srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_320.webp" type="image/webp">
+            <img src="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.png" loading="lazy" decoding="async" class="h-9 w-auto mb-3" alt="Restoring Democracy's Promise logo" width="1536" height="857">
           </picture>
-          <p class="font-serif text-sm italic text-brand-gold">Quantifying the Truth</p>
-          <p class="text-xs text-brand-sand/50 mt-0.5">Engineering Precision Journalism</p>
+          <p class="font-serif text-xs italic footer-muted">Quantifying the Truth</p>
+          <p class="text-xs footer-muted mt-0.5">Engineering Precision Journalism</p>
         </div>
         <div>
-          <h4 class="text-xs uppercase tracking-wider font-bold text-brand-sand/70 mb-3">Investigations</h4>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Investigations</h3>
           <ul class="space-y-1.5 text-sm">
-            <li><a href="/journalism/" class="text-brand-sand/80 hover:text-brand-gold transition font-semibold">Key Investigations</a></li>
-            <li><a href="/dream_machine/" class="text-brand-sand/80 hover:text-brand-gold transition">The Dream Machine</a></li>
-            <li><a href="/iowa-doge-pension-privatize/" class="text-brand-sand/80 hover:text-brand-gold transition">Pension Privatization</a></li>
-            <li><a href="/the-god-machine/" class="text-brand-sand/80 hover:text-brand-gold transition">The God Machine</a></li>
+            <li><a href="/journalism/" class="text-brand-white hover:underline underline-offset-4 transition font-semibold">Key Investigations</a></li>
+            <li><a href="/dream_machine/" class="footer-muted footer-hover">The Dream Machine</a></li>
+            <li><a href="/iowa-doge-pension-privatize/" class="footer-muted footer-hover">Pension Privatization</a></li>
+            <li><a href="/the-god-machine/" class="footer-muted footer-hover">The God Machine</a></li>
           </ul>
         </div>
         <div>
-          <h4 class="text-xs uppercase tracking-wider font-bold text-brand-sand/70 mb-3">Organization</h4>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Organization</h3>
           <ul class="space-y-1.5 text-sm">
-            <li><a href="/about/" class="text-brand-sand/80 hover:text-brand-gold transition">About Restoring Democracy's Promise</a></li>
-            <li><a href="/team/" class="text-brand-sand/80 hover:text-brand-gold transition">Team</a></li>
-            <li><a href="/#standards" class="text-brand-sand/80 hover:text-brand-gold transition">Standards &amp; Corrections</a></li>
-            <li><a href="/ai-use/" class="text-brand-sand/80 hover:text-brand-gold transition">AI Use &amp; Editorial Principles</a></li>
-            <li><a href="/privacy-policy/" class="text-brand-sand/80 hover:text-brand-gold transition">Privacy Policy</a></li>
+            <li><a href="/about/" class="footer-muted footer-hover">About Restoring Democracy's Promise</a></li>
+            <li><a href="/team/" class="footer-muted footer-hover">Team</a></li>
+            <li><a href="/#standards" class="footer-muted footer-hover">Standards &amp; Corrections</a></li>
+            <li><a href="/ai-use/" class="footer-muted footer-hover">AI Use &amp; Editorial Principles</a></li>
+            <li><a href="/privacy-policy/" class="footer-muted footer-hover">Privacy Policy</a></li>
           </ul>
         </div>
         <div>
-          <h4 class="text-xs uppercase tracking-wider font-bold text-brand-sand/70 mb-3">Contact</h4>
-          <p class="text-sm text-brand-sand/80">Webmaster &amp; General Inquiries</p>
-          <a href="mailto:webmaster@restoring-democracy.org" class="mt-2 inline-block text-brand-orange hover:text-brand-gold transition">webmaster@restoring-democracy.org</a>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Contact</h3>
+          <p class="text-sm footer-muted">Webmaster &amp; General Inquiries</p>
+          <a href="mailto:webmaster@restoring-democracy.org" class="mt-2 inline-block text-sm text-brand-white footer-contact-link">webmaster@restoring-democracy.org</a>
         </div>
       </div>
-      <div class="border-t border-brand-sand/10 pt-6 text-center">
+      <div class="footer-rule pt-6 text-center">
         <div class="footer-tooltip inline-block">
-          <p class="text-xs text-brand-sand/50">&copy; 2023–2026 Restoring Democracy's Promise. All rights reserved.</p>
+          <p class="text-xs footer-muted">&copy; 2023–2026 Restoring Democracy's Promise. All rights reserved.</p>
           <span class="tooltip-text">This project is powered by receipts.</span>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="/assets/js/pages/team.js"></script>
+  <script src="/assets/js/pages/team-v2.js"></script>
   <!-- Privacy-conscious aggregate analytics. Disabled on sensitive and non-content routes. -->
   <script
     data-goatcounter="https://restoring-democracy.goatcounter.com/count"
