@@ -386,10 +386,52 @@ const tests = {
     assert.ok(mail && text(mail) === TIP_EMAIL);
     assert.match(text(mail.closest('li')), /^Low-risk tips by email:/);
     assert.doesNotMatch(text(main), /encrypted email/i, 'the Passmail address is never called encrypted email');
-    assert.ok(sectionText('security').includes('Use of encrypted communication tools (Signal, Proton Mail) for sensitive editorial correspondence.'));
+    // Proton Mail is not named pending the publisher's confirmation.
+    assert.ok(sectionText('security').includes('Use of encrypted communication tools, including Signal, for sensitive editorial correspondence.'));
+    assert.doesNotMatch(text(main), /Proton/);
+    // Original records: preserve them, ask first; no public Wi-Fi advice.
+    assert.ok(s.includes('Protecting original records: Original files and metadata may be important evidence and may also reveal your identity. Preserve original materials. If sharing a document could put you at risk, contact us through Signal before transferring it.'));
+    assert.doesNotMatch(text(main), /Wi-Fi|dedicated device|identifying metadata when possible/i);
     assert.ok(sectionText('contact').includes(`Signal: ${SIGNAL_USERNAME}`));
     assert.ok(sectionText('contact').includes('please use Signal rather than standard email or phone'));
     assert.equal(text(main).match(/restoredemocracy\.\d+/g).every(u => u === SIGNAL_USERNAME), true);
+  },
+
+  'Cloudflare Web Analytics is disclosed conditionally in 3.2 and 6, apart from security processing'() {
+    const all = text(main);
+    assert.ok(all.includes('Cloudflare Web Analytics: Where enabled, Cloudflare Web Analytics provides aggregate measurement of page views and page performance on main-site pages. This is readership measurement, separate from the security and delivery processing described below. It is not used on our Secure Tips page, and RDP does not use it to identify or profile readers.'));
+    const third = sectionText('third-party');
+    assert.ok(third.includes("Cloudflare Web Analytics (Cloudflare privacy policy) — Where enabled, provides aggregate page-view and performance measurement on main-site pages, separate from Cloudflare's security and delivery services. It is not used on our Secure Tips page."));
+    // Precursor stays disclosed as security processing.
+    assert.ok(all.includes('Cloudflare Precursor: When enabled, Cloudflare may inject a client-side security script'));
+    // The disclosure enables nothing: no Cloudflare beacon is loaded by this page.
+    assert.doesNotMatch(pageHtml, /cloudflareinsights|beacon\.min\.js/);
+  },
+
+  'contact and partnership forms: externally hosted by Tally, not for confidential tips'() {
+    const item = [...main.querySelectorAll('li')].find(li => text(li).startsWith('Contact and partnership forms:'));
+    assert.ok(item, 'Section 3.1 describes the forms');
+    assert.equal(text(item), 'Contact and partnership forms: Some pages link to contact and partnership forms hosted externally by Tally. We receive the information you choose to submit, such as your name and contact details, organizational affiliation, a description of your inquiry, and anything else you provide. These forms are not suitable for confidential tips; sensitive sources should use the guidance on our Secure Tips page.');
+    assert.equal(item.querySelector('a').getAttribute('href'), '/secure-tips/');
+    assert.doesNotMatch(text(main), /contact form on our website/);
+    const tally = [...page.getElementById('third-party').closest('section').querySelectorAll('li')].find(li => text(li).startsWith('Tally'));
+    assert.ok(tally, 'Tally is listed in Section 6');
+    assert.equal(tally.querySelector('a').getAttribute('href'), 'https://tally.so/help/privacy-policy');
+    assert.equal(tally.querySelector('a').getAttribute('rel'), 'noopener noreferrer');
+    assert.equal(page.querySelectorAll('form, iframe').length, 0, 'the forms are linked, not embedded');
+  },
+
+  'retention of correspondence and source communications reads as approved'() {
+    const s = sectionText('data-retention');
+    assert.ok(s.includes('Correspondence and editorial records: We limit the retention of correspondence and source materials to legitimate editorial, research, verification, archival and legal needs. We take reasonable steps to protect sensitive information and minimize unnecessary retention of identifying information.'));
+    assert.ok(s.includes('Source communications: Communications from confidential sources are handled with the highest level of care. We store such communications using encrypted methods and retain them only as long as those needs require.'));
+  },
+
+  'the California summary lists the rights, conditionally, without asserting coverage'() {
+    const s = sectionText('state-laws');
+    assert.ok(s.includes('Where applicable, California residents have the right to: know what personal information we collect and how it is used; request deletion of personal information; correct inaccurate personal information; opt out of the sale or sharing of personal information (we do not sell personal data); limit the use and disclosure of sensitive personal information; and not be discriminated against for exercising these rights.'));
+    assert.doesNotMatch(s, /we (are|is) (subject to|covered by)|thresholds|certif|fully compliant/i);
+    assert.ok(sectionText('who-we-are').includes('with a focus on accountability reporting and civic systems analysis'));
   },
 
   'the disclosures the policy must keep are all still there'() {
