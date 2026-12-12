@@ -13,6 +13,10 @@ on:
       - assets/js/latest-feed-v2.js
       - assets/js/pages/home.js
       - index.html
+      - scripts/test_about_page.js
+      - assets/js/pages/about.js
+      - assets/js/actions.js
+      - about/index.html
       - latest-investigations.json
   push:
     branches: [main]
@@ -27,6 +31,10 @@ on:
       - assets/js/latest-feed-v2.js
       - assets/js/pages/home.js
       - index.html
+      - scripts/test_about_page.js
+      - assets/js/pages/about.js
+      - assets/js/actions.js
+      - about/index.html
       - latest-investigations.json
 
 permissions:
@@ -48,3 +56,4 @@ jobs:
       - run: npm ci
       - run: npm run test:feed
       - run: npm run test:home
+      - run: npm run test:about

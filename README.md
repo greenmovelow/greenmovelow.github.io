@@ -121,6 +121,7 @@ imports:
 python -m unittest discover -s scripts -p 'test_latest_investigations.py'
 npm run test:feed   # pre-rendered block matches assets/js/latest-feed-v2.js; legacy renderer intact
 npm run test:home   # header mark: shutter button, lettering home link, mocked unlock event
+npm run test:about  # About page: header matches the homepage, share controls, cached-page compatibility
 python scripts/build_latest_investigations.py
 ```
 
