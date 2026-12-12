@@ -30,9 +30,3 @@
         }
       });
     }
-    let clickCount = 0, timer;
-    document.getElementById('main-logo').addEventListener('click', function(e) {
-      e.preventDefault(); clickCount++; clearTimeout(timer);
-      timer = setTimeout(() => { clickCount = 0; }, 1000);
-      if (clickCount === 5) window.location.href = '/vault.html';
-    });

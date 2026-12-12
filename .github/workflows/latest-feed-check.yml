@@ -12,15 +12,19 @@ on:
       - assets/js/latest-feed.js
       - assets/js/latest-feed-v2.js
       - assets/js/pages/home.js
+      - assets/js/pages/secure-tips.js
+      - assets/js/pages/security-policy.js
       - index.html
       - scripts/test_about_page.js
       - assets/js/pages/about.js
       - assets/js/pages/about-v2.js
+      - assets/js/pages/about-v3.js
       - assets/js/actions.js
       - about/index.html
       - scripts/test_team_page.js
       - assets/js/pages/team.js
       - assets/js/pages/team-v2.js
+      - assets/js/pages/team-v3.js
       - team/index.html
       - latest-investigations.json
   push:
@@ -35,15 +39,19 @@ on:
       - assets/js/latest-feed.js
       - assets/js/latest-feed-v2.js
       - assets/js/pages/home.js
+      - assets/js/pages/secure-tips.js
+      - assets/js/pages/security-policy.js
       - index.html
       - scripts/test_about_page.js
       - assets/js/pages/about.js
       - assets/js/pages/about-v2.js
+      - assets/js/pages/about-v3.js
       - assets/js/actions.js
       - about/index.html
       - scripts/test_team_page.js
       - assets/js/pages/team.js
       - assets/js/pages/team-v2.js
+      - assets/js/pages/team-v3.js
       - team/index.html
       - latest-investigations.json
 

@@ -169,23 +169,12 @@
 
     /* ── Shared with the homepage: header ── */
     /* Header: the official gold wordmark (shutter and RDP lettering in one
-       image, 3:1), cropped from /assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png.
-       The file is drawn twice at the same size, once in each of two sibling
-       controls, and each control clips it to its own part. The split
-       (44px of 120, 48px of 132) falls in the transparent gap between the
-       shutter (ends at 34% of the width) and the lettering (starts at 39%),
-       so nothing is cut and the two regions never overlap. */
-    .home-brand-shutter, .home-brand-link { display: block; flex: none; height: 2.5rem; overflow: hidden; }
-    .home-brand-shutter { width: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
-    .home-brand-link { width: 4.75rem; }
-    .home-wordmark { display: block; height: 2.5rem; width: auto; max-width: none; }
-    .home-brand-link .home-wordmark { margin-left: -2.75rem; }
-    @media (min-width: 1180px) {
-      .home-brand-shutter, .home-brand-link, .home-wordmark { height: 2.75rem; }
-      .home-brand-shutter { width: 3rem; }
-      .home-brand-link { width: 5.25rem; }
-      .home-brand-link .home-wordmark { margin-left: -3rem; }
-    }
+       image, 3:1), cropped from /assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png
+       and drawn at the homepage's size: 120x40, and 132x44 from 1180px. Here
+       the whole mark is one link to the homepage. The homepage alone splits
+       it into a shutter button and a lettering link. */
+    .site-wordmark { display: block; height: 2.5rem; width: auto; max-width: none; }
+    @media (min-width: 1180px) { .site-wordmark { height: 2.75rem; } }
     /* Desktop nav: labels never wrap. From 1024px to 1179px the full nav only
        just fits beside the wordmark, so it runs slightly tighter there. */
     .home-nav > * { white-space: nowrap; flex-shrink: 0; }
@@ -315,39 +304,27 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Header: the homepage's header, reproduced control for control. The only
-       differences are the homepage-relative Standards link (/#standards) and
-       aria-current on About. scripts/test_about_page.js compares the two. -->
+       differences are the wordmark (one home link here; a shutter button plus
+       a lettering link on the homepage), the homepage-relative Standards link
+       (/#standards) and aria-current on About. scripts/test_about_page.js
+       compares the two. -->
   <nav class="nav-bar fixed top-0 left-0 right-0 z-50 bg-brand-green-dark"
        role="navigation" aria-label="Main navigation">
     <div class="max-w-7xl mx-auto px-4 lg:px-6">
       <div class="flex items-center justify-between h-16 lg:h-[68px]">
 
-        <!-- Official horizontal wordmark as two sibling controls: the shutter
-             is a button, the RDP lettering is the home link. Both draw the
-             same file and each clips it to its own part, so the mark reads as
-             one piece of artwork. -->
-        <div class="home-brand flex items-center flex-shrink-0 drop-shadow-md">
-          <button type="button" id="main-logo" class="home-brand-shutter"
-                  aria-label="Restoring Democracy's Promise emblem">
-            <picture>
-              <source type="image/webp"
-                      srcset="/assets/rdp-wordmark-gold-header-240.webp 240w, /assets/rdp-wordmark-gold-header-360.webp 360w"
-                      sizes="(min-width:1180px) 132px, 120px">
-              <img src="/assets/rdp-wordmark-gold-header-240.png" alt=""
-                   width="240" height="80" decoding="async" class="home-wordmark">
-            </picture>
-          </button>
-          <a href="/" class="home-brand-link">
-            <picture>
-              <source type="image/webp"
-                      srcset="/assets/rdp-wordmark-gold-header-240.webp 240w, /assets/rdp-wordmark-gold-header-360.webp 360w"
-                      sizes="(min-width:1180px) 132px, 120px">
-              <img src="/assets/rdp-wordmark-gold-header-240.png"
-                   alt="Restoring Democracy's Promise home"
-                   width="240" height="80" decoding="async" class="home-wordmark">
-            </picture>
-          </a>
-        </div>
+        <!-- Official horizontal wordmark as a single home link: a tap anywhere
+             on the mark, shutter or lettering, goes to the homepage. -->
+        <a href="/" class="site-brand flex items-center flex-shrink-0 drop-shadow-md">
+          <picture>
+            <source type="image/webp"
+                    srcset="/assets/rdp-wordmark-gold-header-240.webp 240w, /assets/rdp-wordmark-gold-header-360.webp 360w"
+                    sizes="(min-width:1180px) 132px, 120px">
+            <img src="/assets/rdp-wordmark-gold-header-240.png"
+                 alt="Restoring Democracy's Promise home"
+                 width="240" height="80" decoding="async" class="site-wordmark">
+          </picture>
+        </a>
 
         <div class="home-nav hidden lg:flex items-center gap-6">
           <a href="/journalism/"       class="nav-link text-brand-sand text-sm">Key Investigations</a>
@@ -635,7 +612,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/pages/about-v2.js"></script>
+  <script src="/assets/js/pages/about-v3.js"></script>
   <!-- Privacy-conscious aggregate analytics. Disabled on sensitive and non-content routes. -->
   <script
     data-goatcounter="https://restoring-democracy.goatcounter.com/count"

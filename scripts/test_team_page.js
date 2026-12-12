@@ -6,25 +6,28 @@
 // stylesheet is cached separately from the HTML, so the page ships what it
 // needs). These tests compare the committed team/index.html with the committed
 // index.html and about/index.html, and run the real
-// /assets/js/pages/team-v2.js against the page:
+// /assets/js/pages/team-v3.js against the page:
 //   1. The header markup matches the homepage's, control for control. The
-//      only differences allowed are the homepage-relative Standards link
-//      (/#standards) and aria-current on Team.
+//      only differences allowed are the wordmark (one home link here), the
+//      homepage-relative Standards link (/#standards) and aria-current on
+//      Team.
 //   2. The header and masthead rules match the homepage's, and the footer,
 //      reading-surface, share and focus rules match the About page's.
 //   3. The wordmark appears once, in the header; the masthead is text only.
 //   4. The title, canonical, social titles and structured data are intact.
 //   5. The page says what was approved: the masthead sentence, the two
 //      renamed headings, the two biography edits, and everything else kept.
-//   6. The shutter handler never cancels the lettering's home link, and
-//      exactly the fifth quick shutter activation opens /vault.html.
+//   6. The whole wordmark is one link to the homepage. The five-activation
+//      shortcut belongs to the homepage alone: this page has no shutter
+//      button, and no number of taps on the mark does anything but go home.
 //   7. The hamburger opens and closes the mobile menu.
 //   8. The header share controls work: native share, clipboard fallback,
 //      and a status message in a polite live region.
 //   9. Mixed caches: HTML and JavaScript are cached separately, so the page
-//      loads its script from a versioned path (team-v2.js) and the previous
-//      script stays, frozen, at its old path (team.js) for cached copies of
-//      the previous page. Each page asks only for the script written for it.
+//      loads its script from a versioned path (team-v3.js) and the earlier
+//      scripts stay, frozen, at their paths (team-v2.js, team.js) for cached
+//      copies of the earlier pages. Each page asks only for the script
+//      written for it.
 //
 // navigator.share and the clipboard are always mocks. Nothing here makes a
 // network request.
@@ -44,9 +47,15 @@ const homeHtml = read('index.html');
 const aboutHtml = read('about', 'index.html');
 const PAGE_URL = 'https://restoring-democracy.org/team/';
 const PAGE_TITLE = "Team | Restoring Democracy's Promise";
-const PAGE_SCRIPT = '/assets/js/pages/team-v2.js';
-const teamJs = read('assets', 'js', 'pages', 'team-v2.js');
-// The script that shipped with the previous Team page. Frozen: browsers and
+const PAGE_SCRIPT = '/assets/js/pages/team-v3.js';
+const teamJs = read('assets', 'js', 'pages', 'team-v3.js');
+// The script of the Team page whose wordmark was two controls (a shutter
+// button with the five-activation shortcut, and a lettering link). Frozen,
+// like the legacy script below.
+const V2_SCRIPT = '/assets/js/pages/team-v2.js';
+const V2_SHA256 = 'df1320d6bd37f7b36e05b8b42d942555a4a87b88270eb3ba695d693e12fd7acc';
+const v2Js = read('assets', 'js', 'pages', 'team-v2.js');
+// The script that shipped with the Team page before that. Frozen: browsers and
 // the CDN can hold that page for hours after a deploy, and it asks for this path.
 const LEGACY_SCRIPT = '/assets/js/pages/team.js';
 const LEGACY_SHA256 = 'cba4dac44b3f8dbc256248b648c62a02a4cfc53b9b529b247d8f6a9d7aa46c4f';
@@ -62,6 +71,15 @@ const PREVIOUS_PAGE = `<!DOCTYPE html><html><body>
   <nav class="nav-bar"><a href="/"><img id="main-logo" alt="${HOME_NAME}"><span>RDP</span></a>
   <button id="mobile-toggle" aria-expanded="false"></button>
   <div id="mobile-menu"><a href="/team/">Team</a></div></nav></body></html>`;
+
+// The Team page of the generation in between: the homepage's two-control
+// wordmark and header share controls. It loads team-v2.js.
+const TWO_CONTROL_PAGE = `<!DOCTYPE html><html><body>
+  <nav class="nav-bar"><div><button type="button" id="main-logo"></button><a href="/"><img alt="${HOME_NAME}"></a></div>
+  <button data-action="shareThisPage"></button>
+  <button id="mobile-toggle" aria-expanded="false"></button>
+  <div id="mobile-menu"><a href="/team/">Team</a></div></nav>
+  <p id="share-status"></p><button id="back-to-top"></button></body></html>`;
 
 // ── Markup comparison ───────────────────────────────────────────────────────
 // An element as tag, sorted attributes (class order and spacing ignored) and
@@ -131,12 +149,9 @@ function load({ page = teamHtml, code = teamJs, share, clipboard } = {}) {
   };
   return {
     document, location, click, context,
-    shutter: document.getElementById('main-logo'),
     link: document.querySelector('nav a[href="/"]'),
     status: () => document.getElementById('share-status').textContent,
-    activate(n) { for (let i = 0; i < n; i++) click(document.getElementById('main-logo')); },
-    // Runs pending timers: the one-second pause that ends a run of shutter
-    // activations, and the delay that clears the share message.
+    // Runs pending timers, such as the delay that clears the share message.
     pause() { timers.splice(0).forEach(fn => fn()); },
   };
 }
@@ -161,6 +176,23 @@ const tests = {
     const standards = homeNav.querySelectorAll('a[href="#standards"]');
     assert.equal(standards.length, 2, 'the homepage links to its own Standards section twice');
     for (const el of standards) el.setAttribute('href', '/#standards');
+    // The wordmark: one home link here, two controls on the homepage. Both
+    // draw the same picture at the same size; each is the first item in the
+    // header row and is taken out before the rest is compared.
+    const mine = teamNav.querySelector('a.site-brand');
+    const theirs = homeNav.querySelector('div.home-brand');
+    const picture = el => {
+      const p = shape(el.querySelector('picture'));
+      p.children[1].attrs.class = '(wordmark)';
+      return p;
+    };
+    assert.deepEqual(picture(mine), picture(theirs.querySelector('a.home-brand-link')));
+    const classes = el => el.getAttribute('class').split(/\s+/).filter(c => !/^(site|home)-brand$/.test(c)).sort();
+    assert.deepEqual(classes(mine), classes(theirs), 'the same layout classes on the mark');
+    assert.equal(mine.previousElementSibling, null);
+    assert.equal(theirs.previousElementSibling, null);
+    mine.remove();
+    theirs.remove();
     assert.deepEqual(shape(teamNav), shape(homeNav));
   },
 
@@ -173,10 +205,16 @@ const tests = {
   'the header and masthead rules match the homepage'() {
     const mine = inlineRules(teamHtml);
     const theirs = inlineRules(homeHtml);
-    const shared = key => /\.home-(brand|wordmark|nav|masthead)/.test(key);
+    const shared = key => /\.home-(nav|masthead)/.test(key);
     const pick = rules => Object.fromEntries([...rules].filter(([key]) => shared(key)).sort());
-    assert.ok(Object.keys(pick(theirs)).length >= 10, 'the homepage still defines its header rules inline');
+    assert.ok(Object.keys(pick(theirs)).length >= 6, 'the homepage still defines its header rules inline');
     assert.deepEqual(pick(mine), pick(theirs));
+    // The wordmark is drawn at the homepage's size: 2.5rem high, and 2.75rem
+    // from 1180px. The homepage's two-control rules are not carried here.
+    assert.equal(mine.get('|.site-wordmark'), theirs.get('|.home-wordmark'));
+    assert.equal(mine.get('@media (min-width: 1180px)|.site-wordmark'), 'height: 2.75rem;');
+    assert.equal(theirs.get('@media (min-width: 1180px)|.home-brand-shutter, .home-brand-link, .home-wordmark'), 'height: 2.75rem;');
+    assert.ok(![...mine.keys()].some(key => /\.home-(brand|wordmark)/.test(key)), 'no homepage wordmark rules on this page');
   },
 
   'the footer, reading-surface, share and focus rules match the About page'() {
@@ -210,8 +248,8 @@ const tests = {
 
   'the wordmark appears once, in the header, and the masthead is text only'() {
     const wordmarks = [...team.querySelectorAll('img')].filter(img => /rdp-wordmark-gold-header/.test(img.getAttribute('src')));
-    assert.equal(wordmarks.length, 2, 'one file, drawn once in each of the two header controls');
-    assert.ok(wordmarks.every(img => img.closest('nav.nav-bar')));
+    assert.equal(wordmarks.length, 1, 'drawn once, inside the home link');
+    assert.ok(wordmarks[0].closest('nav.nav-bar a[href="/"]'));
     const masthead = team.querySelector('header.home-masthead');
     assert.equal(masthead.querySelectorAll('img, picture, svg, button').length, 0);
     assert.equal(team.querySelectorAll('h1').length, 1);
@@ -332,40 +370,32 @@ const tests = {
     assert.ok(home.getElementById('standards'), 'the homepage still has the section the link targets');
   },
 
-  'the shutter is a button and the lettering a sibling home link'() {
-    const { document, shutter, link } = load();
-    assert.equal(document.querySelectorAll('#main-logo').length, 1);
-    assert.equal(shutter.tagName, 'BUTTON');
-    assert.equal(link.getAttribute('href'), '/');
-    assert.equal(shutter.nextElementSibling, link);
-    assert.equal(link.querySelector('img').getAttribute('alt'), HOME_NAME);
-    assert.equal(shutter.querySelector('img').getAttribute('alt'), '');
+  'the whole wordmark is one home link, with no shutter button'() {
+    const { document, link } = load();
+    assert.equal(document.querySelectorAll('nav a[href="/"]').length, 1);
+    assert.ok(link.classList.contains('site-brand'));
+    const img = link.querySelector('img');
+    assert.equal(img.getAttribute('alt'), HOME_NAME, 'the link takes its name from the image');
+    assert.equal(link.querySelectorAll('img').length, 1);
+    assert.equal(link.hasAttribute('aria-label'), false);
+    assert.equal(document.getElementById('main-logo'), null, 'no shutter control on this page');
+    assert.equal(link.parentElement.querySelectorAll(':scope > button:not(#mobile-toggle)').length, 0);
+    assert.equal(link.querySelectorAll('button').length, 0);
   },
 
-  'the shutter handler never cancels the lettering home link'() {
+  'nothing cancels a tap on the wordmark, and no number of taps opens the vault'() {
     const t = load();
+    const img = t.link.querySelector('img');
     assert.equal(t.click(t.link), false, 'keyboard or pointer activation of the link');
-    assert.equal(t.click(t.link.querySelector('img')), false, 'a tap on the letters');
+    assert.equal(t.click(img), false, 'a tap anywhere on the artwork');
     assert.equal(t.click(t.link, { ctrlKey: true }), false, 'Ctrl-click');
     assert.equal(t.click(t.link, { metaKey: true }), false, 'Cmd-click');
-    t.activate(4);
-    assert.equal(t.click(t.link.querySelector('img')), false, 'not even in the middle of a run of shutter activations');
-    for (let i = 0; i < 8; i++) t.click(t.link.querySelector('img'));
+    for (let i = 0; i < 12; i++) assert.equal(t.click(img), false, 'quick repeated taps are still plain link activations');
     assert.equal(t.location.href, PAGE_URL, 'the script leaves the link to the browser');
-  },
-
-  'exactly the fifth quick shutter activation opens the vault'() {
-    const t = load();
-    t.activate(4);
-    assert.equal(t.location.href, PAGE_URL, 'four is not enough');
-    t.activate(1);
-    assert.equal(t.location.href, '/vault.html');
-  },
-
-  'activations spread over more than a second never open the vault'() {
-    const t = load();
-    for (let i = 0; i < 3; i++) { t.activate(4); t.pause(); }
-    assert.equal(t.location.href, PAGE_URL);
+    // The shortcut belongs to the homepage alone.
+    assert.doesNotMatch(teamJs, /vault|main-logo/);
+    assert.doesNotMatch(teamHtml, /vault\.html|id="main-logo"/);
+    assert.match(read('assets', 'js', 'pages', 'home.js'), /vault\.html/, 'the homepage keeps it');
   },
 
   'the hamburger opens and closes the mobile menu'() {
@@ -405,7 +435,7 @@ const tests = {
   async 'share uses the native share sheet, with the Team page title, text and URL'() {
     const shared = [];
     const t = load({ share: async data => { shared.push({ ...data }); } });
-    assert.equal(typeof t.context.shareThisPage, 'function', 'team-v2.js defines the action as a global');
+    assert.equal(typeof t.context.shareThisPage, 'function', 'team-v3.js defines the action as a global');
     await t.context.shareThisPage();
     assert.deepEqual(shared, [{
       title: PAGE_TITLE,
@@ -447,26 +477,50 @@ const tests = {
 
   'the page loads only the versioned script, never the legacy path'() {
     assert.equal(team.querySelectorAll(`script[src="${PAGE_SCRIPT}"]`).length, 1);
-    assert.equal(team.querySelectorAll(`script[src="${LEGACY_SCRIPT}"]`).length, 0);
-    assert.ok(!teamHtml.includes(`${LEGACY_SCRIPT}"`), 'no reference to the legacy path anywhere in the page');
+    for (const old of [V2_SCRIPT, LEGACY_SCRIPT]) {
+      assert.equal(team.querySelectorAll(`script[src="${old}"]`).length, 0);
+      assert.ok(!teamHtml.includes(`${old}"`), `no reference to ${old} anywhere in the page`);
+    }
     assert.doesNotMatch(PAGE_SCRIPT, /\?/, 'versioned by filename: no reliance on query strings reaching the cache key');
   },
 
-  'the previous script is still served, unchanged, at its old path'() {
-    assert.equal(crypto.createHash('sha256').update(legacyJs).digest('hex'), LEGACY_SHA256,
-      `${LEGACY_SCRIPT} is frozen for cached copies of the previous Team page; put new behaviour in a new versioned file`);
+  'the earlier scripts are still served, unchanged, at their old paths'() {
+    const sha = code => crypto.createHash('sha256').update(code).digest('hex');
+    assert.equal(sha(v2Js), V2_SHA256,
+      `${V2_SCRIPT} is frozen for cached copies of the two-control Team page; put new behaviour in a new versioned file`);
+    assert.equal(sha(legacyJs), LEGACY_SHA256,
+      `${LEGACY_SCRIPT} is frozen for cached copies of the Team page before that; put new behaviour in a new versioned file`);
+    assert.notEqual(v2Js, teamJs);
     assert.notEqual(legacyJs, teamJs);
   },
 
-  'why the paths differ: the previous script cannot run the new header'() {
-    // Had the new page kept the old path, a cached copy of the previous
-    // script would run against it: the menu works, but the share controls
-    // find no shareThisPage() to call, the shutter does nothing and the
-    // back-to-top button never appears.
+  'why the path changed again: the two-control script cannot run a header without a shutter'() {
+    // team-v2.js binds the shortcut to #main-logo, which this page no longer
+    // has. Had the page kept that path, a cached copy would stop with an
+    // error there; under its own path the page never meets it.
+    assert.throws(() => load({ code: v2Js }), { name: 'TypeError' });
+    assert.match(v2Js, /getElementById\('main-logo'\)\.addEventListener/);
+  },
+
+  async 'a cached copy of the two-control Team page still works with the script it loads'() {
+    const copied = [];
+    const t = load({ page: TWO_CONTROL_PAGE, code: v2Js, clipboard: async url => { copied.push(url); } });
+    const toggle = t.document.getElementById('mobile-toggle');
+    t.click(toggle);
+    assert.ok(t.document.getElementById('mobile-menu').classList.contains('open'));
+    assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+    assert.equal(t.click(t.link.querySelector('img')), false, 'its lettering link still navigates');
+    await t.context.shareThisPage();
+    assert.deepEqual(copied, [PAGE_URL]);
+    assert.equal(t.status(), 'Link copied to clipboard.');
+  },
+
+  'why the paths differ: the legacy script cannot run the header'() {
+    // Had the page kept the oldest path, a cached copy of the legacy script
+    // would run against it: the menu works, but the share controls find no
+    // shareThisPage() to call and the back-to-top button never appears.
     const t = load({ code: legacyJs });
     assert.equal(typeof t.context.shareThisPage, 'undefined');
-    t.activate(5);
-    assert.equal(t.location.href, PAGE_URL);
     assert.doesNotMatch(legacyJs, /back-to-top|main-logo|share/);
   },
 
@@ -492,6 +546,7 @@ const tests = {
     assert.equal(counters.length, 1);
     assert.match(counters[0], /data-goatcounter="https:\/\/restoring-democracy\.goatcounter\.com\/count"/);
     assert.doesNotMatch(teamJs, /goatcounter/i, 'no tracking was added to the Team page script');
+    assert.doesNotMatch(v2Js, /goatcounter/i);
     assert.doesNotMatch(legacyJs, /goatcounter/i);
   },
 };
