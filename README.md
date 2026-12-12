@@ -138,6 +138,21 @@ previous page's script, kept byte-for-byte and pinned by
 header link and the two `.analytics-wordmark` rules with the Team page's link
 and `.site-wordmark` rules.
 
+The Secure Tips page uses the same header, masthead and reading surface, and is
+deliberately free of analytics: it stays on the exclusion list in
+`scripts/audit_analytics.py`, loads only same-origin files, has no form, sets
+`<meta name="referrer" content="no-referrer">`, and has no Markdown companion.
+Its script, `assets/js/pages/secure-tips-v2.js`, makes no network request and
+stores nothing; the Copy Username and Copy Email buttons write to the clipboard
+only when pressed, and sharing passes on the canonical address only. Both email
+addresses on the page sit inside `<!--email_off-->` comments so that Cloudflare's
+email obfuscation, if enabled at the edge, leaves them readable without
+JavaScript. `assets/js/pages/secure-tips.js` is the previous page's script, kept
+byte-for-byte and pinned by `npm run test:tips`, which also fails if analytics,
+a third-party resource, a form or a changed Signal username or tip address
+appears on the page. When the guidance changes, update the visible "Last
+updated" date and `dateModified` together.
+
 The five-activation shortcut on the header shutter belongs to the homepage
 only (`assets/js/pages/home.js`). On every other page the header logo is a
 plain link to `/` wherever it is tapped; `npm run test:home` fails if any
@@ -156,6 +171,7 @@ npm run test:home   # header mark: shutter button, lettering home link, mocked u
 npm run test:about  # About page: header matches the homepage, one home-link wordmark, share controls, versioned script, earlier scripts intact
 npm run test:team   # Team page: header matches the homepage, shared rules match About, approved wording, versioned script
 npm run test:analytics  # RDP Analytics: division wordmark in the shared header, approved wording, exhibits, menu keyboard behaviour, versioned script
+npm run test:tips   # Secure Tips: approved guidance, exact Signal username and tip address, copy controls, no analytics or third-party requests, canonical-only sharing
 python scripts/build_latest_investigations.py
 ```
 
