@@ -4,29 +4,27 @@ description: "Meet the founder of Restoring Democracy's Promise and explore its 
 canonical: "https://restoring-democracy.org/team/"
 ---
 
-![Restoring Democracy's Promise logo](https://restoring-democracy.org/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png)
-
 # Editorial Team
 
-An independent investigative newsroom following evidence across surveillance, money, government power, civil rights, immigration, voting rights, and education.
+Restoring Democracy’s Promise is an independent digital publication based in Iowa, investigating surveillance, money in politics, government power, civil rights, immigration, voting rights, and education.
 
-## Lead Profile
+## Editorial Leadership
 
 ### Timothy C. Tucker
 
 Founder & Executive Editor
 
-Timothy C. Tucker is the Founder and Executive Editor of Restoring Democracy’s Promise, an independent investigative newsroom based in Iowa. His reporting began at the local level, documenting extremist school board candidates, but expanded as evidence led into the national networks shaping those campaigns.
+Timothy C. Tucker is the Founder and Executive Editor of Restoring Democracy’s Promise, an independent digital publication specializing in investigative journalism. His reporting began at the local level, documenting extremist school board candidates, but expanded as evidence led into the national networks shaping those campaigns.
 
 Working from one of the country’s active testing grounds for Christian nationalism, Tucker focuses on how religion is weaponized through dark money networks, model legislation, and coordinated influence operations. His work connects local stories to the larger national struggle over democratic accountability and institutional capture.
 
 Trained as an electrical engineer and a member of Investigative Reporters & Editors, Tucker brings a systems-oriented, evidence-driven approach to journalism—emphasizing measurable claims, transparent sourcing, and reproducible analysis.
 
-Through [RDP Analytics](https://restoring-democracy.org/analytics/), the newsroom’s research and methods division, he develops interactive data models, network maps, and technical explainers that help the public inspect how power is organized, financed, and deployed.
+Through [RDP Analytics](https://restoring-democracy.org/analytics/), the publication’s research and methods division, he develops interactive data models, network maps, and technical explainers that help the public inspect how power is organized, financed, and deployed.
 
-## Building the Newsroom
+## Building the Publication
 
-Restoring Democracy’s Promise is exploring nonprofit status and building toward a larger independent newsroom. We are seeking founding board members to help guide that effort, along with potential partners, reporters, editors, researchers and contributors who share our evidence-first public-interest mission. Interested collaborators may [contact us](https://tally.so/r/yPDJy6).
+Restoring Democracy’s Promise is exploring nonprofit status and working to expand its independent reporting and research capacity. We are seeking founding board members to help guide that effort, along with potential partners, reporters, editors, researchers and contributors who share our evidence-first public-interest mission. Interested collaborators may [contact us](https://tally.so/r/yPDJy6).
 
 ## Coverage Areas
 
