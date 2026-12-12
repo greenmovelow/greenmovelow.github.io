@@ -15,6 +15,7 @@ on:
       - index.html
       - scripts/test_about_page.js
       - assets/js/pages/about.js
+      - assets/js/pages/about-v2.js
       - assets/js/actions.js
       - about/index.html
       - latest-investigations.json
@@ -33,6 +34,7 @@ on:
       - index.html
       - scripts/test_about_page.js
       - assets/js/pages/about.js
+      - assets/js/pages/about-v2.js
       - assets/js/actions.js
       - about/index.html
       - latest-investigations.json

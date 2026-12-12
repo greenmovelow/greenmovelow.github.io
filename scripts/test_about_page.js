@@ -4,7 +4,7 @@
 // header rules in its own inline <style> (the stylesheet is cached separately
 // from the HTML, so the page ships what it needs). These tests compare the
 // committed about/index.html with the committed index.html, and run the real
-// /assets/js/pages/about.js against the page:
+// /assets/js/pages/about-v2.js against the page:
 //   1. The header markup matches the homepage's, control for control. The
 //      only differences allowed are the homepage-relative Standards link
 //      (/#standards) and aria-current on About.
@@ -15,13 +15,17 @@
 //   5. The hamburger opens and closes the mobile menu.
 //   6. The header share controls work: native share, clipboard fallback,
 //      and a status message in a polite live region.
-//   7. A cached copy of the previous About page still works with this script.
+//   7. Mixed caches: HTML and JavaScript are cached separately, so the page
+//      loads its script from a versioned path (about-v2.js) and the previous
+//      script stays, frozen, at its old path (about.js) for cached copies of
+//      the previous page. Each page asks only for the script written for it.
 //
 // navigator.share and the clipboard are always mocks. Nothing here makes a
 // network request.
 //
 // Run: npm run test:about
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -31,13 +35,20 @@ const root = path.resolve(__dirname, '..');
 const read = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8');
 const aboutHtml = read('about', 'index.html');
 const homeHtml = read('index.html');
-const aboutJs = read('assets', 'js', 'pages', 'about.js');
+const PAGE_SCRIPT = '/assets/js/pages/about-v2.js';
+const aboutJs = read('assets', 'js', 'pages', 'about-v2.js');
+// The script that shipped with the previous About page. Frozen: browsers and
+// the CDN can hold that page for hours after a deploy, and it asks for this path.
+const LEGACY_SCRIPT = '/assets/js/pages/about.js';
+const LEGACY_SHA256 = '4e4003dc9219f115cea0cee5605ffa269a555d13082f2413c3028d55663a9cc2';
+const legacyJs = read('assets', 'js', 'pages', 'about.js');
 const actionsJs = read('assets', 'js', 'actions.js');
 
 const HOME_NAME = "Restoring Democracy's Promise home";
 
 // The About page as it was before it took the homepage header: the shutter
-// image sits inside the home link, and the share button is in the hero.
+// image sits inside the home link, and the share button is in the hero. It
+// loads the legacy script path.
 const PREVIOUS_PAGE = `<!DOCTYPE html><html><body>
   <nav class="nav-bar"><a href="/"><img id="main-logo" alt="${HOME_NAME}"><span>RDP</span></a>
   <button id="mobile-toggle" aria-expanded="false"></button>
@@ -91,8 +102,8 @@ function inlineRules(html) {
   return rules;
 }
 
-// ── Running about.js ────────────────────────────────────────────────────────
-function load({ page = aboutHtml, share, clipboard } = {}) {
+// ── Running the page script ────────────────────────────────────────────────────────
+function load({ page = aboutHtml, code = aboutJs, share, clipboard } = {}) {
   const { document, Event } = parseHTML(page);
   const timers = [];
   const location = { href: 'https://restoring-democracy.org/about/' };
@@ -105,7 +116,7 @@ function load({ page = aboutHtml, share, clipboard } = {}) {
     IntersectionObserver: class { observe() {} unobserve() {} },
     setTimeout: fn => timers.push(fn), clearTimeout() {},
   };
-  vm.runInNewContext(aboutJs, context);
+  vm.runInNewContext(code, context);
   const click = (el, init = {}) => {
     const ev = new Event('click', { bubbles: true, cancelable: true });
     Object.assign(ev, init);
@@ -162,7 +173,7 @@ const tests = {
 
   'the page loads the action dispatcher, its own script, and no homepage feed code'() {
     const srcs = [...about.querySelectorAll('script[src]')].map(s => s.getAttribute('src'));
-    assert.deepEqual(srcs, ['/assets/js/actions.js', '/assets/js/pages/about.js', 'https://gc.zgo.at/count.js']);
+    assert.deepEqual(srcs, ['/assets/js/actions.js', PAGE_SCRIPT, 'https://gc.zgo.at/count.js']);
     assert.ok(about.querySelector('script[src="/assets/js/actions.js"]').hasAttribute('defer'));
     assert.equal(about.querySelectorAll('script:not([src]):not([type="application/ld+json"])').length, 0, 'no inline JavaScript');
     assert.match(actionsJs, /shareThisPage:\s*function/, 'shareThisPage is a registered action');
@@ -269,7 +280,7 @@ const tests = {
   async 'share uses the native share sheet when there is one'() {
     const shared = [];
     const t = load({ share: async data => { shared.push({ ...data }); } });
-    assert.equal(typeof t.context.shareThisPage, 'function', 'about.js defines the action as a global');
+    assert.equal(typeof t.context.shareThisPage, 'function', 'about-v2.js defines the action as a global');
     await t.context.shareThisPage();
     assert.deepEqual(shared, [{
       title: "About | Restoring Democracy's Promise",
@@ -308,27 +319,60 @@ const tests = {
     }
   },
 
-  async 'a cached copy of the previous About page still works with this script'() {
+  'the page loads only the versioned script, never the legacy path'() {
+    assert.equal(about.querySelectorAll(`script[src="${PAGE_SCRIPT}"]`).length, 1);
+    assert.equal(about.querySelectorAll(`script[src="${LEGACY_SCRIPT}"]`).length, 0);
+    assert.ok(!aboutHtml.includes(`${LEGACY_SCRIPT}"`), 'no reference to the legacy path anywhere in the page');
+    assert.doesNotMatch(PAGE_SCRIPT, /\?/, 'versioned by filename: no reliance on query strings reaching the cache key');
+  },
+
+  'the previous script is still served, unchanged, at its old path'() {
+    assert.equal(crypto.createHash('sha256').update(legacyJs).digest('hex'), LEGACY_SHA256,
+      `${LEGACY_SCRIPT} is frozen for cached copies of the previous About page; put new behaviour in a new versioned file`);
+    assert.notEqual(legacyJs, aboutJs);
+  },
+
+  'why the paths differ: the previous script has no share action for the new header'() {
+    // Had the new page kept the old path, a cached copy of the previous
+    // script would run against it: everything else works, but the two header
+    // share controls find no shareThisPage() to call.
+    const t = load({ code: legacyJs });
+    assert.equal(typeof t.context.shareThisPage, 'undefined');
+    assert.equal(t.document.getElementById('share-about'), null, 'and the button that script binds is not on the new page');
+  },
+
+  async 'a cached copy of the previous About page still works with the script it loads'() {
     const copied = [];
-    const t = load({ page: PREVIOUS_PAGE, clipboard: async url => { copied.push(url); } });
-    // Its share button is in the hero and has no data-action.
+    const t = load({ page: PREVIOUS_PAGE, code: legacyJs, clipboard: async url => { copied.push(url); } });
+    // Its share button is in the hero and is bound by the legacy script.
     t.click(t.document.getElementById('share-about'));
     await new Promise(resolve => setImmediate(resolve));
     assert.deepEqual(copied, ['https://restoring-democracy.org/about/']);
     assert.equal(t.status(), 'Link copied to clipboard.');
-    // There the shutter image sits inside the link, as before.
+    // Native share, as that page always did it.
+    const shared = [];
+    const n = load({ page: PREVIOUS_PAGE, code: legacyJs, share: async data => { shared.push(data.url); } });
+    n.click(n.document.getElementById('share-about'));
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(shared, ['https://restoring-democracy.org/about/']);
+    assert.equal(n.status(), 'Shared successfully.');
+    // Menu and shortcut: there the shutter image sits inside the link.
+    const toggle = t.document.getElementById('mobile-toggle');
+    t.click(toggle);
+    assert.ok(t.document.getElementById('mobile-menu').classList.contains('open'));
     assert.equal(t.click(t.link.querySelector('span')), false, 'the RDP text still navigates');
     t.pause();
     t.activate(5);
     assert.equal(t.location.href, '/vault.html');
   },
 
-  'the page loads the counter once and about.js reports nothing to it'() {
+  'the page loads the counter once and neither script reports anything to it'() {
     const tags = [...aboutHtml.matchAll(/<script\b[^>]*>/gi)].map(m => m[0]);
     const counters = tags.filter(tag => /goatcounter|gc\.zgo\.at/i.test(tag));
     assert.equal(counters.length, 1);
     assert.match(counters[0], /data-goatcounter="https:\/\/restoring-democracy\.goatcounter\.com\/count"/);
     assert.doesNotMatch(aboutJs, /goatcounter/i, 'no tracking was added to the About page script');
+    assert.doesNotMatch(legacyJs, /goatcounter/i);
   },
 };
 

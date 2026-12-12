@@ -12,34 +12,24 @@
     const btt = document.getElementById('back-to-top');
     window.addEventListener('scroll', () => { btt.classList.toggle('show', window.scrollY > 600); }, { passive: true });
     btt.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    /* Share: the header's share controls call shareThisPage() through
-       /assets/js/actions.js. Native share sheet first, then the clipboard;
-       the outcome is written to #share-status, a polite live region. */
-    const shareStatus = document.getElementById('share-status');
-    let shareStatusTimer;
-    function announceShare(message) {
-      if (!shareStatus) return;
-      shareStatus.textContent = message;
-      clearTimeout(shareStatusTimer);
-      shareStatusTimer = setTimeout(() => { shareStatus.textContent = ''; }, 5000);
-    }
-    async function shareThisPage() {
-      const shareData = { title: document.title, text: "About Restoring Democracy's Promise", url: window.location.href };
-      if (navigator.share) {
-        try { await navigator.share(shareData); announceShare('Shared successfully.'); return; }
-        catch (error) { if (error && error.name === 'AbortError') return; }
-      }
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        announceShare('Link copied to clipboard.');
-      } catch (error) {
-        announceShare('Unable to share right now. You can copy the URL from your browser bar.');
-      }
-    }
-    /* Pages cached from before the header carried the share controls still
-       have their own button; it keeps working until that copy expires. */
     const shareButton = document.getElementById('share-about');
-    if (shareButton) shareButton.addEventListener('click', shareThisPage);
+    const shareStatus = document.getElementById('share-status');
+    if (shareButton && shareStatus) {
+      shareButton.addEventListener('click', async () => {
+        const shareData = { title: document.title, text: "About Restoring Democracy's Promise", url: window.location.href };
+        try {
+          if (navigator.share) {
+            await navigator.share(shareData);
+            shareStatus.textContent = 'Shared successfully.';
+            return;
+          }
+          await navigator.clipboard.writeText(window.location.href);
+          shareStatus.textContent = 'Link copied to clipboard.';
+        } catch (error) {
+          shareStatus.textContent = 'Unable to share right now. You can copy the URL from your browser bar.';
+        }
+      });
+    }
     let clickCount = 0, timer;
     document.getElementById('main-logo').addEventListener('click', function(e) {
       e.preventDefault(); clickCount++; clearTimeout(timer);
