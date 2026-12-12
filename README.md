@@ -127,6 +127,17 @@ pages' scripts, kept byte-for-byte at their paths and pinned by
 `npm run test:team`. The same test fails if the Team page's header drifts
 from the homepage's or its shared rules drift from the About page's.
 
+The RDP Analytics page follows the same pattern, with one branding exception:
+its header shows the RDP Analytics wordmark
+(`assets/rdp-analytics-wordmark-gold-header-*.{webp,png}`, cropped from
+`assets/rdp-analytics-logo-1200.png` to its artwork and drawn at 160x56, or
+140x49 from 1024px to 1279px) inside the same header row. `analytics/index.html`
+loads `assets/js/pages/analytics-v2.js`; `assets/js/pages/analytics.js` is the
+previous page's script, kept byte-for-byte and pinned by
+`npm run test:analytics`. To return to the publication's wordmark, replace the
+header link and the two `.analytics-wordmark` rules with the Team page's link
+and `.site-wordmark` rules.
+
 The five-activation shortcut on the header shutter belongs to the homepage
 only (`assets/js/pages/home.js`). On every other page the header logo is a
 plain link to `/` wherever it is tapped; `npm run test:home` fails if any
@@ -144,6 +155,7 @@ npm run test:feed   # pre-rendered block matches assets/js/latest-feed-v2.js; le
 npm run test:home   # header mark: shutter button, lettering home link, mocked unlock event; shortcut on no other page
 npm run test:about  # About page: header matches the homepage, one home-link wordmark, share controls, versioned script, earlier scripts intact
 npm run test:team   # Team page: header matches the homepage, shared rules match About, approved wording, versioned script
+npm run test:analytics  # RDP Analytics: division wordmark in the shared header, approved wording, exhibits, menu keyboard behaviour, versioned script
 python scripts/build_latest_investigations.py
 ```
 

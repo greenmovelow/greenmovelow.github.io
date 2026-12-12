@@ -3,7 +3,6 @@
 <head>
   <link rel="preload" href="/assets/fonts/inter-v20-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/lora-v37-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="/assets/rdp-analytics-logo-1200.webp" type="image/webp">
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -100,43 +99,171 @@
   </script>
 
   <link rel="stylesheet" href="/assets/css/styles.css">
+  <style>
+    /* RDP Analytics page styles. /assets/css/styles.css is left untouched: HTML
+       and CSS are cached separately, so everything this markup needs beyond
+       the stylesheet already deployed is defined here and travels with the
+       page. The header, masthead and footer rules are the homepage's own, and
+       the .about-* reading rules are the About page's own (same class names,
+       same values) so the pages render one header and one reading surface;
+       scripts/test_analytics_page.js fails if they drift. When the remaining
+       administrative pages have moved over, these shared rules can be lifted
+       into the stylesheet in one step. */
 
+    /* ── This page's one branding exception: the header wordmark ── */
+    /* The official RDP Analytics gold wordmark (aperture, RDP, ANALYTICS),
+       cropped to its artwork from /assets/rdp-analytics-logo-1200.png. At
+       20:7 it is wider and taller than the publication's 3:1 mark, so it uses
+       the room the header row already has: 160x56 in the 64px row and from
+       1280px, and 140x49 from 1024px to 1279px, where the full nav sits
+       beside it. The row keeps the homepage's height and the nav its place.
+       The whole mark is one link to the homepage.
+       To fall back to the publication's wordmark, use the header link from
+       /team/index.html and its two .site-wordmark rules in place of these. */
+    .analytics-wordmark { display: block; height: 3.5rem; width: auto; max-width: none; }
+    @media (min-width: 1024px) and (max-width: 1279.98px) { .analytics-wordmark { height: 3.0625rem; } }
 
+    /* ── Shared with the homepage: header ── */
+    /* Desktop nav: labels never wrap. From 1024px to 1179px the full nav only
+       just fits beside the wordmark, so it runs slightly tighter there. */
+    .home-nav > * { white-space: nowrap; flex-shrink: 0; }
+    @media (min-width: 1024px) and (max-width: 1179.98px) {
+      .home-nav { gap: .75rem; }
+      .home-nav .nav-link { font-size: .8125rem; }
+    }
 
+    /* ── Shared with the homepage: masthead ── */
+    /* Masthead: the publication name sits directly under the header bar. */
+    .home-masthead { padding-top: 1.25rem; padding-bottom: 1.75rem; }
+    .home-masthead h1 { text-wrap: balance; }
+    .home-masthead p { margin-top: .75rem; line-height: 1.375; }
+    @media (min-width: 768px) {
+      .home-masthead { padding-top: 2.25rem; padding-bottom: 2.5rem; }
+      .home-masthead p { margin-top: 1rem; line-height: 1.625; }
+    }
 
+    /* ── Shared with the homepage: footer ── */
+    .home-footer { border-color: rgba(255, 255, 255, .1); }
+    .footer-rule { border-top: 1px solid rgba(255, 255, 255, .1); }
+    .footer-muted { color: rgba(246, 247, 248, .8); }
+    .footer-hover { transition: color .15s; }
+    .footer-hover:hover { color: #F6F7F8; text-decoration: underline; text-underline-offset: 4px; }
+    .footer-contact-link { text-decoration: underline; text-decoration-color: rgba(246, 247, 248, .5); text-underline-offset: 4px; transition: text-decoration-color .15s; }
+    .footer-contact-link:hover { text-decoration-color: #F6F7F8; }
+
+    /* ── Shared with the About page: reading surface ── */
+    /* Copied whole, selectors included, so the rules stay identical to
+       About's; a selector that names an element this page lacks is inert. */
+    /* Sections: one reading column down the page, separated by a hairline
+       rather than by boxes. */
+    .about-section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .about-section.about-first { padding-top: 1.75rem; }
+    .about-rule { border-top: 1px solid #d9d4c7; }
+    @media (min-width: 768px) {
+      .about-section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+      .about-section.about-first { padding-top: 3rem; }
+    }
+
+    /* Long-form text: the homepage lead summary's size, colour and measure. */
+    .about-prose { margin-top: 1rem; max-width: 42rem; }
+    .about-prose p { font-size: 1rem; line-height: 1.65; color: #334155; overflow-wrap: break-word; }
+    .about-prose p + p { margin-top: 1.125rem; }
+    @media (min-width: 768px) {
+      .about-prose { margin-top: 1.25rem; }
+      .about-prose p, .about-lede { font-size: 1.0625rem; }
+    }
+
+    /* From 1024px a section's heading sits in a side column and its content
+       in the reading column beside it. */
+    @media (min-width: 1024px) {
+      .about-split, .about-section .about-founder { display: grid; grid-template-columns: 17rem minmax(0, 1fr); column-gap: 3.5rem; align-items: start; }
+      .about-split h2 { text-wrap: balance; }
+      .about-split > .about-prose, .about-split > .about-lede, .about-split > div > .about-lede:first-child { margin-top: .25rem; }
+    }
+
+    .about-kicker { font-size: .75rem; line-height: 1.4; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #475569; }
+    .about-link { color: #2d5c4f; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(45, 92, 79, .45); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; }
+    .about-link:hover { color: #24473e; text-decoration-color: #24473e; }
+
+    /* ── RDP Analytics page only ── */
+    /* The line under the H1 reads as a standfirst: same white as the
+       paragraph below it, one step larger and heavier. */
+    .analytics-standfirst { text-wrap: balance; }
+
+    /* Methods: two blocks in the reading column. Each ends with its published
+       exhibits as a short ruled list of links. */
+    .analytics-methods { margin-top: 1rem; max-width: 42rem; }
+    .analytics-method + .analytics-method { margin-top: 2.5rem; }
+    .analytics-method h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; color: #24473e; text-wrap: balance; }
+    .analytics-method .about-prose { margin-top: .625rem; }
+    .analytics-exhibits { margin-top: 1.25rem; border-bottom: 1px solid #d9d4c7; }
+    .analytics-exhibits li { border-top: 1px solid #d9d4c7; }
+    .analytics-exhibit { display: block; padding: .8125rem 0; font-size: 1rem; line-height: 1.4; font-weight: 600; color: #2d5c4f; transition: color .15s; }
+    .analytics-exhibit:hover { color: #24473e; text-decoration: underline; text-underline-offset: 4px; }
+    @media (min-width: 768px) {
+      .analytics-methods { margin-top: 1.25rem; }
+      .analytics-method h3 { font-size: 1.5rem; }
+      .analytics-exhibit { font-size: 1.0625rem; }
+    }
+    @media (min-width: 1024px) {
+      .about-split > .analytics-methods { margin-top: .25rem; }
+    }
+
+    /* Footer: the bottom row keeps this page's three utility links beside
+       the copyright line. */
+    .analytics-footer-bar { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: .75rem; }
+    .analytics-footer-bar ul { display: flex; align-items: center; gap: 1rem; }
+    @media (min-width: 768px) { .analytics-footer-bar { flex-direction: row; } }
+
+    /* Share feedback for the header share controls: a short status line that
+       is always in the accessibility tree and only visible while it has text. */
+    .share-toast { position: fixed; left: 50%; bottom: 1.25rem; z-index: 60; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 6rem); padding: .625rem 1rem; border-radius: .5rem; background: #24473e; color: #F6F7F8; font-size: .875rem; line-height: 1.4; text-align: center; box-shadow: 0 4px 16px rgba(0, 0, 0, .2); transition: opacity .2s; }
+    .share-toast:empty { opacity: 0; padding: 0; box-shadow: none; pointer-events: none; }
+
+    /* Back to top: the shared control, without its gold arrow and border. */
+    .back-to-top { color: #F6F7F8; border-color: rgba(246, 247, 248, .35); }
+    .back-to-top:hover { border-color: #F6F7F8; }
+
+    /* Keyboard focus: the site-wide gold ring stays in the header; it is too
+       faint on warm paper, and near-white reads best on green. */
+    main :focus-visible, .back-to-top:focus-visible { outline: 2px solid #24473e; outline-offset: 3px; }
+    main .on-green :focus-visible, footer :focus-visible { outline: 2px solid #F6F7F8; outline-offset: 3px; }
+  </style>
   <script src="/assets/js/actions.js" defer></script>
 </head>
 
 <body class="bg-brand-cream text-brand-offblack font-sans antialiased">
-<a class="skip-link" href="#main-content">Skip to main content</a>
-<div class="flex flex-col min-h-screen">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- ═══════════════ NAVIGATION ═══════════════ -->
+  <!-- Header: the homepage's header, reproduced control for control. The
+       differences are the wordmark (the RDP Analytics mark, one home link),
+       the homepage-relative Standards link (/#standards), aria-current on
+       Analytics, and a closed mobile menu that is inert until it is opened.
+       scripts/test_analytics_page.js compares the two. -->
   <nav class="nav-bar fixed top-0 left-0 right-0 z-50 bg-brand-green-dark"
        role="navigation" aria-label="Main navigation">
     <div class="max-w-7xl mx-auto px-4 lg:px-6">
       <div class="flex items-center justify-between h-16 lg:h-[68px]">
 
-        <a href="/" class="flex items-center gap-3 flex-shrink-0 group">
+        <!-- The RDP Analytics wordmark, in the header on this page only. One
+             link: a tap anywhere on the mark goes to the homepage. -->
+        <a href="/" class="site-brand flex items-center flex-shrink-0 drop-shadow-md">
           <picture>
-            <source srcset="/assets/Square_logo_transparent_80.webp" type="image/webp">
-            <img id="main-logo"
-                 src="/assets/Square_logo_transparent.png"
-                 alt="Restoring Democracy's Promise home"
-                 width="54"
-                 height="54"
-                 decoding="async"
-                 class="h-9 w-9 lg:h-10 lg:w-10 drop-shadow-md">
+            <source type="image/webp"
+                    srcset="/assets/rdp-analytics-wordmark-gold-header-320.webp 320w, /assets/rdp-analytics-wordmark-gold-header-480.webp 480w"
+                    sizes="(min-width:1280px) 160px, (min-width:1024px) 140px, 160px">
+            <img src="/assets/rdp-analytics-wordmark-gold-header-320.png"
+                 alt="RDP Analytics, Restoring Democracy's Promise home"
+                 width="320" height="112" decoding="async" class="analytics-wordmark">
           </picture>
-          <span class="text-brand-gold font-serif font-bold text-base lg:text-lg tracking-tight group-hover:text-brand-orange transition-colors leading-tight">RDP</span>
         </a>
 
-        <div class="hidden lg:flex items-center gap-6">
-          <a href="/journalism/"     class="nav-link text-brand-sand text-sm">Key Investigations</a>
-          <a href="/analytics/"     class="nav-link text-brand-sand text-sm">Analytics</a>
-          <a href="/about/"         class="nav-link text-brand-sand text-sm">About</a>
-          <a href="/team/"          class="nav-link text-brand-sand text-sm">Team</a>
-          <a href="/#standards"      class="nav-link text-brand-sand text-sm">Standards</a>
+        <div class="home-nav hidden lg:flex items-center gap-6">
+          <a href="/journalism/"       class="nav-link text-brand-sand text-sm">Key Investigations</a>
+          <a href="/analytics/"       class="nav-link text-brand-sand text-sm" aria-current="page">Analytics</a>
+          <a href="/about/"           class="nav-link text-brand-sand text-sm">About</a>
+          <a href="/team/"            class="nav-link text-brand-sand text-sm">Team</a>
+          <a href="/#standards"       class="nav-link text-brand-sand text-sm">Standards</a>
           <a href="https://investigations.restoring-democracy.org"
              class="nav-link text-brand-gold text-sm font-semibold inline-flex items-center gap-1">
             Browse Investigations
@@ -147,15 +274,11 @@
              class="p-1.5 rounded text-brand-sand/80 hover:text-brand-orange transition-colors">
             <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.18 17.82a2.18 2.18 0 1 0 0-4.36 2.18 2.18 0 0 0 0 4.36ZM4 11.06A8.94 8.94 0 0 1 12.94 20h-2.4A6.54 6.54 0 0 0 4 13.46v-2.4Zm0-4.06A13 13 0 0 1 17 20h-2.4A10.6 10.6 0 0 0 4 9.4V7Z"/></svg>
           </a>
-          <a href="/secure-tips/" class="nav-link text-brand-sand text-sm">Secure Tips</a>
+          <a href="/secure-tips/"    class="nav-link text-brand-sand text-sm">Secure Tips</a>
           <button data-action="shareThisPage" title="Share this page"
                   class="p-2 rounded-md text-brand-sand/80 hover:text-brand-gold transition-colors"
                   aria-label="Share this page">
-            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-            </svg>
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           </button>
           <a href="https://investigations.restoring-democracy.org/subscribe"
              class="ml-1 bg-brand-gold text-brand-offblack text-xs font-bold py-2 px-4 rounded-full
@@ -166,10 +289,8 @@
 
         <button id="mobile-toggle"
                 class="lg:hidden p-2 text-brand-sand hover:text-brand-gold transition"
-                aria-label="Toggle navigation menu"
-                aria-expanded="false"
-                aria-controls="mobile-menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="w-6 h-6" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
@@ -180,10 +301,10 @@
          class="mobile-menu lg:hidden bg-brand-green-dark border-t border-brand-gold/10">
       <div class="max-w-7xl mx-auto px-4 py-3 space-y-0.5">
         <a href="/journalism/"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Key Investigations</a>
-        <a href="/analytics/"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Analytics</a>
+        <a href="/analytics/"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition" aria-current="page">Analytics</a>
         <a href="/about/"         class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">About</a>
         <a href="/team/"          class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Team</a>
-        <a href="/#standards"      class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Standards</a>
+        <a href="/#standards"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Standards</a>
         <a href="https://investigations.restoring-democracy.org"
            class="block py-2.5 px-3 text-brand-gold hover:text-brand-sand text-sm font-semibold rounded transition">Browse Investigations &#8599;</a>
         <a href="/secure-tips/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Secure Tips</a>
@@ -200,185 +321,140 @@
       </div>
     </div>
   </nav>
-  <div class="h-16 lg:h-[68px]"></div>
+  <div class="h-16 lg:h-[68px]" aria-hidden="true"></div>
 
-  <!-- ════════════════════════════════════════
-       HERO — Rewritten per delta spec §1
-  ════════════════════════════════════════ -->
-
-  <header class="hero-section text-center pt-10 pb-10 md:pt-12 md:pb-14 px-4">
-    <div class="relative max-w-4xl mx-auto z-10">
-      <h1>
-        <picture>
-          <source media="(max-width:640px)" srcset="/assets/rdp-analytics-logo-600.webp" type="image/webp">
-          <source srcset="/assets/rdp-analytics-logo-1200.webp" type="image/webp">
-          <img src="/assets/rdp-analytics-logo-1200.png" width="1200" height="476"
-               alt="RDP Analytics" class="mx-auto h-16 md:h-24 w-auto">
-        </picture>
-      </h1>
-      <p class="mt-5 text-brand-gold font-serif text-lg md:text-xl">
-        The research and methods division of Restoring Democracy's Promise
-      </p>
-      <p class="mt-6 max-w-3xl mx-auto text-brand-white text-base md:text-lg leading-relaxed">
-        RDP Analytics builds data models, network maps and statistical analyses for our reporting and supports journalists, researchers and public-interest organizations. We use these methods to examine public records, test competing explanations and document what the evidence establishes.
-      </p>
+  <!-- Masthead: text only, on the homepage's solid green. The wordmark appears
+       once, in the header above. -->
+  <header class="home-masthead bg-brand-green-dark px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-sand tracking-tight leading-tight">RDP Analytics</h1>
+      <p class="analytics-standfirst text-lg md:text-xl font-semibold text-brand-white max-w-2xl mx-auto">The research and methods division of Restoring Democracy’s Promise.</p>
+      <p class="text-base md:text-lg text-brand-white max-w-2xl mx-auto">We develop data models, network maps and statistical analyses to support investigative journalism, examine public records and test competing explanations.</p>
     </div>
   </header>
 
-  <main id="main-content" class="flex-grow" tabindex="-1">
-    <section class="py-10 md:py-14 bg-brand-offblack" aria-labelledby="methods-principle">
-      <div class="max-w-4xl mx-auto px-4">
-        <h2 id="methods-principle" class="font-serif text-2xl font-bold text-brand-gold mb-4">How we work</h2>
-        <p class="text-brand-sand text-base md:text-lg leading-relaxed">
-          Our analyses start with primary records: statutes, contracts, filings and procurement data. We build them to be auditable, adversarially tested, and reproducible. We document assumptions and explain our methods, recognizing that source protections and the availability of underlying records can limit independent replication. Datasets, charts and code are covered by our <a href="/corrections/" class="text-brand-gold underline hover:text-brand-orange">corrections policy</a>.
-        </p>
-      </div>
-    </section>
-
-    <section class="py-12 md:py-16 bg-brand-cream" aria-labelledby="methods-and-work">
-      <div class="max-w-4xl mx-auto px-4">
-        <h2 id="methods-and-work" class="font-serif text-3xl md:text-4xl font-bold text-brand-green-dark mb-8">Methods and published work</h2>
-
-        <div class="pb-8 border-b border-brand-green/20">
-          <h3 class="font-serif text-2xl font-bold text-brand-green-dark mb-3">Documenting institutional breakdowns</h3>
-          <p class="text-brand-offblack text-base md:text-lg leading-relaxed mb-4">
-            RDP examined gaps in federal oversight during the 2025 government shutdown and produced two analytical exhibits. These are retrospective studies of the shutdown and its institutional context; modeling assumptions and interpretations should be distinguished from directly documented events.
-          </p>
-          <p class="text-base leading-relaxed">
-            <a href="/shutdown-analysis/" class="text-brand-green-dark font-semibold underline hover:text-brand-green">Oversight vacuum analysis</a>
-            <span aria-hidden="true"> &middot; </span>
-            <a href="/shutdown-accountability/" class="text-brand-green-dark font-semibold underline hover:text-brand-green">Shutdown accountability model</a>
-          </p>
-        </div>
-
-        <div class="pt-8">
-          <h3 class="font-serif text-2xl font-bold text-brand-green-dark mb-3">Network analysis and CTMV</h3>
-          <p class="text-brand-offblack text-base md:text-lg leading-relaxed mb-4">
-            Comparative Theory &amp; Model Validation (CTMV) means testing competing explanations against the documentary record, including whether organizations operate independently or show evidence of common relationships. Our published Pincer exhibits map connections across organizations, policies and financing. A shared connection by itself does not establish coordination.
-          </p>
-          <p class="text-base leading-relaxed">
-            <a href="/pincer-dataviz/" class="text-brand-green-dark font-semibold underline hover:text-brand-green">Pincer network map</a>
-            <span aria-hidden="true"> &middot; </span>
-            <a href="/pincer-financial/" class="text-brand-green-dark font-semibold underline hover:text-brand-green">Financial Superhighway exhibit</a>
-          </p>
+  <main id="main-content" tabindex="-1">
+    <section class="about-section about-first bg-brand-cream" aria-labelledby="methods-principle">
+      <div class="max-w-6xl mx-auto px-4 about-split">
+        <h2 id="methods-principle" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">How we work</h2>
+        <div class="about-prose">
+          <p>We use these methods to document what the evidence establishes. Our analyses start with primary records: statutes, contracts, filings and procurement data. We build them to be auditable, adversarially tested, and reproducible. We document assumptions and explain our methods, recognizing that source protections and the availability of underlying records can limit independent replication. Datasets, charts and code are covered by our <a href="/corrections/" class="about-link">corrections policy</a>.</p>
         </div>
       </div>
     </section>
 
-    <section class="py-10 md:py-14 bg-brand-cream" aria-labelledby="working-with-us">
-      <div class="max-w-4xl mx-auto px-4 border-t border-brand-green/20 pt-8">
-        <h2 id="working-with-us" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark mb-4">Working with RDP Analytics</h2>
-        <p class="text-brand-offblack text-base md:text-lg leading-relaxed">
-          We welcome inquiries from journalists, researchers and public-interest organizations investigating public records, policy systems and networked power. Tell us what you are examining, and we can discuss whether and how to collaborate. This is not a standing research service or a tiered access program.
-        </p>
+    <section class="about-section about-rule bg-brand-cream" aria-labelledby="methods-and-work">
+      <div class="max-w-6xl mx-auto px-4 about-split">
+        <h2 id="methods-and-work" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">Methods and published work</h2>
+        <div class="analytics-methods">
+          <div class="analytics-method">
+            <h3 class="font-serif">Documenting institutional breakdowns</h3>
+            <div class="about-prose">
+              <p>RDP examined gaps in federal oversight during the 2025 government shutdown and produced two analytical exhibits. These are retrospective studies of the shutdown and its institutional context; modeling assumptions and interpretations should be distinguished from directly documented events.</p>
+            </div>
+            <ul class="analytics-exhibits">
+              <li><a href="/shutdown-analysis/" class="analytics-exhibit">Oversight vacuum analysis <span aria-hidden="true">&rarr;</span></a></li>
+              <li><a href="/shutdown-accountability/" class="analytics-exhibit">Shutdown accountability model <span aria-hidden="true">&rarr;</span></a></li>
+            </ul>
+          </div>
+          <div class="analytics-method">
+            <h3 class="font-serif">Network analysis and CTMV</h3>
+            <div class="about-prose">
+              <p>Comparative Theory &amp; Model Validation (CTMV) means testing competing explanations against the documentary record, including whether organizations operate independently or show evidence of common relationships. Our published Pincer exhibits map connections across organizations, policies and financing. A shared connection by itself does not establish coordination.</p>
+            </div>
+            <ul class="analytics-exhibits">
+              <li><a href="/pincer-dataviz/" class="analytics-exhibit">Pincer network map <span aria-hidden="true">&rarr;</span></a></li>
+              <li><a href="/pincer-financial/" class="analytics-exhibit">Financial Superhighway exhibit <span aria-hidden="true">&rarr;</span></a></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="contact" class="py-12 md:py-16 bg-brand-green-dark" aria-labelledby="contact-heading">
-      <div class="max-w-4xl mx-auto px-4">
-        <h2 id="contact-heading" class="font-serif text-3xl font-bold text-brand-gold mb-4">Contact</h2>
-        <p class="text-brand-sand text-base md:text-lg leading-relaxed mb-4">
-          For collaboration, media or research inquiries, <a href="https://tally.so/r/yPDJy6" class="text-brand-gold font-semibold underline hover:text-brand-orange">use our contact form</a>.
-        </p>
-        <p class="text-brand-sand text-base md:text-lg leading-relaxed">
-          Restoring Democracy's Promise is exploring nonprofit status and is seeking founding board members. <a href="/team/" class="text-brand-gold font-semibold underline hover:text-brand-orange">Learn more on our Team page</a>.
-        </p>
+    <section class="about-section about-rule bg-brand-cream" aria-labelledby="working-with-us">
+      <div class="max-w-6xl mx-auto px-4 about-split">
+        <h2 id="working-with-us" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">Working with RDP Analytics</h2>
+        <div class="about-prose">
+          <p>RDP Analytics also supports work beyond our own reporting. We welcome inquiries from journalists, researchers and public-interest organizations investigating public records, policy systems and networked power. Tell us what you are examining, and we can discuss whether and how to collaborate. This is not a standing research service or a tiered access program.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="about-section about-rule bg-brand-cream" aria-labelledby="contact-heading">
+      <div class="max-w-6xl mx-auto px-4 about-split">
+        <h2 id="contact-heading" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">Contact</h2>
+        <div class="about-prose">
+          <p>For collaboration, media or research inquiries, <a href="https://tally.so/r/yPDJy6" class="about-link">use our contact form</a>.</p>
+          <p>Restoring Democracy's Promise is exploring nonprofit status and is seeking founding board members. <a href="/team/" class="about-link">Learn more on our Team page</a>.</p>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- ═══════════════ FOOTER ═══════════════ -->
-  <footer class="bg-brand-green-dark text-brand-sand border-t border-brand-gold/15 py-12 px-4" role="contentinfo">
+  <p id="share-status" class="share-toast" role="status" aria-live="polite"></p>
+
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>
+  </button>
+
+  <!-- Footer: the About and Team footer treatment, with the publication's own
+       wordmark and this page's existing destinations. -->
+  <footer class="bg-brand-green-dark text-brand-white home-footer border-t py-12 px-4" role="contentinfo">
     <div class="max-w-6xl mx-auto">
       <h2 class="sr-only">Site information</h2>
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-
         <div class="md:col-span-1">
           <picture>
-            <source srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.webp" type="image/webp">
+            <source srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_320.webp" type="image/webp">
             <img src="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.png" loading="lazy" decoding="async" class="h-9 w-auto mb-3" alt="Restoring Democracy's Promise logo" width="1536" height="857">
           </picture>
-          <p class="font-serif text-xs italic text-brand-gold">Quantifying the Truth</p>
-          <p class="text-xs text-brand-sand/80 mt-0.5">Engineering Precision Journalism</p>
+          <p class="font-serif text-xs italic footer-muted">Quantifying the Truth</p>
+          <p class="text-xs footer-muted mt-0.5">Engineering Precision Journalism</p>
         </div>
-
         <div>
-          <h3 class="text-xs uppercase tracking-wider font-bold text-brand-sand/80 mb-3">Investigations</h3>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Investigations</h3>
           <ul class="space-y-1.5 text-sm">
-            <li><a href="https://investigations.restoring-democracy.org" class="text-brand-gold hover:text-brand-sand transition font-semibold">Browse Investigations &#8599;</a></li>
-            <li><a href="/journalism/"                 class="text-brand-sand/80 hover:text-brand-gold transition">Key Investigations</a></li>
-            <li><a href="https://investigations.restoring-democracy.org/feed" class="text-brand-sand/80 hover:text-brand-gold transition">RSS feed</a></li>
+            <li><a href="https://investigations.restoring-democracy.org" class="text-brand-white hover:underline underline-offset-4 transition font-semibold">Browse Investigations &#8599;</a></li>
+            <li><a href="/journalism/" class="footer-muted footer-hover">Key Investigations</a></li>
+            <li><a href="https://investigations.restoring-democracy.org/feed" class="footer-muted footer-hover">RSS feed</a></li>
           </ul>
         </div>
-
         <div>
-          <h3 class="text-xs uppercase tracking-wider font-bold text-brand-sand/80 mb-3">Organization</h3>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Organization</h3>
           <ul class="space-y-1.5 text-sm">
-            <li><a href="/about/"             class="text-brand-sand/80 hover:text-brand-gold transition">About RDP</a></li>
-            <li><a href="/team/"              class="text-brand-sand/80 hover:text-brand-gold transition">Team</a></li>
-            <li><a href="/analytics/"         class="text-brand-sand/80 hover:text-brand-gold transition">RDP Analytics</a></li>
-            <li><a href="/corrections/"      class="text-brand-sand/80 hover:text-brand-gold transition">Corrections</a></li>
-            <li><a href="/ai-use/"            class="text-brand-sand/80 hover:text-brand-gold transition">AI Use &amp; Editorial Principles</a></li>
-            <li><a href="/privacy-policy/" class="text-brand-sand/80 hover:text-brand-gold transition">Privacy Policy</a></li>
-            <li><a href="/security-policy/" class="text-brand-sand/80 hover:text-brand-gold transition">Security Policy</a></li>
+            <li><a href="/about/" class="footer-muted footer-hover">About RDP</a></li>
+            <li><a href="/team/" class="footer-muted footer-hover">Team</a></li>
+            <li><a href="/analytics/" class="footer-muted footer-hover">RDP Analytics</a></li>
+            <li><a href="/corrections/" class="footer-muted footer-hover">Corrections</a></li>
+            <li><a href="/ai-use/" class="footer-muted footer-hover">AI Use &amp; Editorial Principles</a></li>
+            <li><a href="/privacy-policy/" class="footer-muted footer-hover">Privacy Policy</a></li>
+            <li><a href="/security-policy/" class="footer-muted footer-hover">Security Policy</a></li>
           </ul>
         </div>
-
         <div>
-          <h3 class="text-xs uppercase tracking-wider font-bold text-brand-sand/80 mb-3">Contact</h3>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Contact</h3>
           <ul class="space-y-2 text-sm">
-            <li>
-              <span class="text-brand-sand/80">General inquiries: </span>
-              <a href="tel:+17542936975"
-                 class="text-brand-orange hover:text-brand-gold transition whitespace-nowrap">
-                754-293-6975
-              </a>
-            </li>
-            <li>
-              <span class="text-brand-sand/80 text-xs block">General &amp; Webmaster</span>
-              <a href="mailto:webmaster@restoring-democracy.org"
-                 class="text-brand-orange hover:text-brand-gold transition">
-                webmaster@restoring-democracy.org
-              </a>
-            </li>
-            <li class="pt-1">
-              <a href="/secure-tips/"
-                 class="text-brand-gold hover:text-brand-orange transition font-semibold text-xs uppercase tracking-wide">
-                Secure Tips &rarr;
-              </a>
-            </li>
+            <li><span class="footer-muted">General inquiries: </span><a href="tel:+17542936975" class="text-brand-white footer-contact-link whitespace-nowrap">754-293-6975</a></li>
+            <li><span class="footer-muted text-xs block">General &amp; Webmaster</span><a href="mailto:webmaster@restoring-democracy.org" class="text-brand-white footer-contact-link">webmaster@restoring-democracy.org</a></li>
+            <li class="pt-1"><a href="/secure-tips/" class="text-brand-white font-semibold footer-contact-link">Secure Tips &rarr;</a></li>
           </ul>
         </div>
-
       </div>
-
-      <div class="border-t border-white/8 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+      <div class="footer-rule pt-6 analytics-footer-bar">
         <div class="footer-tooltip">
-          <p class="text-xs text-brand-sand/80">
-            &copy; 2023&ndash;2026 Restoring Democracy's Promise. All rights reserved.
-          </p>
+          <p class="text-xs footer-muted">&copy; 2023&ndash;2026 Restoring Democracy's Promise. All rights reserved.</p>
           <span class="tooltip-text">This project is powered by receipts.</span>
         </div>
-        <div class="flex items-center gap-4">
-          <a href="https://investigations.restoring-democracy.org"
-             class="text-xs text-brand-sand/80 hover:text-brand-gold transition">Browse Investigations &#8599;</a>
-          <a href="https://investigations.restoring-democracy.org/feed"
-             class="inline-flex items-center gap-1 text-xs text-brand-sand/80 hover:text-brand-orange transition"
-             aria-label="RSS feed">
-            <svg width="11" height="11" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.18 17.82a2.18 2.18 0 1 0 0-4.36 2.18 2.18 0 0 0 0 4.36ZM4 11.06A8.94 8.94 0 0 1 12.94 20h-2.4A6.54 6.54 0 0 0 4 13.46v-2.4Zm0-4.06A13 13 0 0 1 17 20h-2.4A10.6 10.6 0 0 0 4 9.4V7Z"/></svg>
-            RSS
-          </a>
-          <a href="/privacy-policy/"
-             class="text-xs text-brand-sand/80 hover:text-brand-gold transition">Privacy</a>
-        </div>
+        <ul class="text-xs">
+          <li><a href="https://investigations.restoring-democracy.org" class="footer-muted footer-hover">Browse Investigations &#8599;</a></li>
+          <li><a href="https://investigations.restoring-democracy.org/feed" class="footer-muted footer-hover">RSS</a></li>
+          <li><a href="/privacy-policy/" class="footer-muted footer-hover">Privacy</a></li>
+        </ul>
       </div>
-
     </div>
   </footer>
 
-  <script src="/assets/js/pages/analytics.js"></script>
-
-</div>
+  <script src="/assets/js/pages/analytics-v2.js"></script>
   <!-- Privacy-conscious aggregate analytics. Disabled on sensitive and non-content routes. -->
   <script
     data-goatcounter="https://restoring-democracy.goatcounter.com/count"
