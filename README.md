@@ -112,18 +112,36 @@ For the same reason, homepage-only styling lives in the `<style>` block in
 stylesheet from an earlier deploy still styles the page correctly.
 
 The About page follows the same rule for its page script. `about/index.html`
-loads `assets/js/pages/about-v2.js`; `assets/js/pages/about.js` is the script
-of the previous About page, kept byte-for-byte at its old path and pinned by
-`npm run test:about`. Versioning is by filename, not query string, so it does
-not depend on how a cache keys query strings. The next incompatible change
-gets `about-v3.js`, with `about-v2.js` left in place.
+loads `assets/js/pages/about-v3.js`; `about-v2.js` and `about.js` are the
+scripts of the two earlier About pages, kept byte-for-byte at their paths and
+pinned by `npm run test:about`. Versioning is by filename, not query string,
+so it does not depend on how a cache keys query strings. The next incompatible
+change gets `about-v4.js`, with `about-v3.js` left in place. Once a deploy is
+more than a cache lifetime old, the scripts of pages older than the previous
+one can be deleted together with their pins in the test.
 
 The Team page is built the same way. `team/index.html` carries the homepage
 header and the About page's reading rules in its own `<style>` block and loads
-`assets/js/pages/team-v2.js`; `assets/js/pages/team.js` is the previous Team
-page's script, kept byte-for-byte at its old path and pinned by
+`assets/js/pages/team-v3.js`; `team-v2.js` and `team.js` are the earlier Team
+pages' scripts, kept byte-for-byte at their paths and pinned by
 `npm run test:team`. The same test fails if the Team page's header drifts
 from the homepage's or its shared rules drift from the About page's.
+
+The RDP Analytics page follows the same pattern, with one branding exception:
+its header shows the RDP Analytics wordmark
+(`assets/rdp-analytics-wordmark-gold-header-*.{webp,png}`, cropped from
+`assets/rdp-analytics-logo-1200.png` to its artwork and drawn at 160x56, or
+140x49 from 1024px to 1279px) inside the same header row. `analytics/index.html`
+loads `assets/js/pages/analytics-v2.js`; `assets/js/pages/analytics.js` is the
+previous page's script, kept byte-for-byte and pinned by
+`npm run test:analytics`. To return to the publication's wordmark, replace the
+header link and the two `.analytics-wordmark` rules with the Team page's link
+and `.site-wordmark` rules.
+
+The five-activation shortcut on the header shutter belongs to the homepage
+only (`assets/js/pages/home.js`). On every other page the header logo is a
+plain link to `/` wherever it is tapped; `npm run test:home` fails if any
+other page loads a script that opens the vault or carries a shutter button.
 
 Substack's public post endpoint and homepage preload format are unsupported
 interfaces and can change. Warnings in the Actions log identify failures; the
@@ -134,9 +152,10 @@ imports:
 ```sh
 python -m unittest discover -s scripts -p 'test_latest_investigations.py'
 npm run test:feed   # pre-rendered block matches assets/js/latest-feed-v2.js; legacy renderer intact
-npm run test:home   # header mark: shutter button, lettering home link, mocked unlock event
-npm run test:about  # About page: header matches the homepage, share controls, versioned script, legacy script intact
+npm run test:home   # header mark: shutter button, lettering home link, mocked unlock event; shortcut on no other page
+npm run test:about  # About page: header matches the homepage, one home-link wordmark, share controls, versioned script, earlier scripts intact
 npm run test:team   # Team page: header matches the homepage, shared rules match About, approved wording, versioned script
+npm run test:analytics  # RDP Analytics: division wordmark in the shared header, approved wording, exhibits, menu keyboard behaviour, versioned script
 python scripts/build_latest_investigations.py
 ```
 

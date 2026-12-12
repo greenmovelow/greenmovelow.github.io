@@ -13,6 +13,9 @@
 //   5. A cached copy of the previous homepage (shutter image inside the link)
 //      still works with this script.
 //   6. The hamburger opens and closes the mobile menu.
+//   7. The shortcut is the homepage's alone: no other page of the site loads
+//      a script that opens the vault, so every other header logo is a plain
+//      link home.
 //
 // The counter is always a mock: nothing here loads count.js or makes a
 // network request, so running the tests never adds to the real tally.
@@ -185,6 +188,33 @@ const tests = {
     t.click(toggle);
     assert.ok(!menu.classList.contains('open'));
     assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+  },
+
+  'the shortcut is on the homepage only: no other page loads a script that opens the vault'() {
+    const pages = [];
+    (function walk(dir) {
+      for (const entry of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
+        if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
+        const rel = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(rel);
+        else if (entry.name.endsWith('.html') && rel !== 'index.html') pages.push(rel);
+      }
+    })('');
+    assert.ok(pages.length >= 40, `expected to find the site's pages, found ${pages.length}`);
+    let scripts = 0;
+    for (const page of pages) {
+      const source = fs.readFileSync(path.join(root, page), 'utf8');
+      const srcs = [...source.matchAll(/<script\b[^>]*\bsrc="(\/assets\/js\/[^"?#]+)"/g)].map(m => m[1]);
+      for (const src of srcs) {
+        scripts++;
+        assert.doesNotMatch(fs.readFileSync(path.join(root, src), 'utf8'), /vault\.html/,
+          `${page} loads ${src}, which opens the vault; the shortcut belongs to the homepage only`);
+      }
+      assert.equal(parseHTML(source).document.querySelectorAll('button#main-logo').length, 0,
+        `${page} has a shutter button; its logo should be a plain link home`);
+    }
+    assert.ok(scripts >= 20, `expected to check the pages' scripts, checked ${scripts}`);
+    assert.match(homeJs, /vault\.html/);
   },
 
   'the homepage loads the counter once, from the existing snippet'() {

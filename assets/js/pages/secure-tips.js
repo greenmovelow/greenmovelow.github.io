@@ -25,10 +25,3 @@
         toggle.setAttribute('aria-expanded', 'false');
       });
     });
-
-    let n = 0, t;
-    document.getElementById('main-logo').addEventListener('click', e => {
-      e.preventDefault(); n++;
-      clearTimeout(t); t = setTimeout(() => { n = 0; }, 1000);
-      if (n === 5) window.location.href = 'vault.html';
-    });
