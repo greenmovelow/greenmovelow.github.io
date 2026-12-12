@@ -6,15 +6,13 @@ canonical: "https://restoring-democracy.org/about/"
 
 [Skip to main content](https://restoring-democracy.org/about/#main-content)
 
- ![Restoring Democracy's Promise logo](https://restoring-democracy.org/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png)
-
 # About Restoring Democracy's Promise
 
 Independent reporting on power, systems, and public accountability.
 
 Restoring Democracy’s Promise is an independent investigative journalism publication focused on systems, power, public accountability, and the institutions that shape democratic life.
 
-Mission
+## Mission
 
 Restoring Democracy’s Promise reports on systems, policy, and power with an evidence-first standard. The publication focuses on democratic governance, constitutional limits, civil liberties, and public accountability through independent investigative journalism.
 

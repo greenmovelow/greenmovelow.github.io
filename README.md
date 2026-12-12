@@ -111,6 +111,13 @@ For the same reason, homepage-only styling lives in the `<style>` block in
 `index.html` rather than in new utilities in `assets/css/styles.css`: a cached
 stylesheet from an earlier deploy still styles the page correctly.
 
+The About page follows the same rule for its page script. `about/index.html`
+loads `assets/js/pages/about-v2.js`; `assets/js/pages/about.js` is the script
+of the previous About page, kept byte-for-byte at its old path and pinned by
+`npm run test:about`. Versioning is by filename, not query string, so it does
+not depend on how a cache keys query strings. The next incompatible change
+gets `about-v3.js`, with `about-v2.js` left in place.
+
 Substack's public post endpoint and homepage preload format are unsupported
 interfaces and can change. Warnings in the Actions log identify failures; the
 next scheduled run retries. A feed fetch or XML parse failure keeps the entire
@@ -121,6 +128,7 @@ imports:
 python -m unittest discover -s scripts -p 'test_latest_investigations.py'
 npm run test:feed   # pre-rendered block matches assets/js/latest-feed-v2.js; legacy renderer intact
 npm run test:home   # header mark: shutter button, lettering home link, mocked unlock event
+npm run test:about  # About page: header matches the homepage, share controls, versioned script, legacy script intact
 python scripts/build_latest_investigations.py
 ```
 
