@@ -30,6 +30,10 @@ on:
       - assets/js/pages/analytics.js
       - assets/js/pages/analytics-v2.js
       - analytics/index.html
+      - scripts/test_secure_tips_page.js
+      - assets/js/pages/secure-tips-v2.js
+      - secure-tips/index.html
+      - scripts/audit_analytics.py
       - latest-investigations.json
   push:
     branches: [main]
@@ -61,6 +65,10 @@ on:
       - assets/js/pages/analytics.js
       - assets/js/pages/analytics-v2.js
       - analytics/index.html
+      - scripts/test_secure_tips_page.js
+      - assets/js/pages/secure-tips-v2.js
+      - secure-tips/index.html
+      - scripts/audit_analytics.py
       - latest-investigations.json
 
 permissions:
@@ -85,3 +93,4 @@ jobs:
       - run: npm run test:about
       - run: npm run test:team
       - run: npm run test:analytics
+      - run: npm run test:tips

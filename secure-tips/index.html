@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+  <!-- Source privacy: no request or navigation that starts on this page
+       carries a Referer header, so no other site or page learns that a
+       reader came from Secure Tips. -->
+  <meta name="referrer" content="no-referrer">
   <link rel="preload" href="/assets/fonts/inter-v20-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/lora-v37-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -54,7 +58,7 @@
     "@type": "WebPage",
     "name": "Secure Tips — Restoring Democracy's Promise",
     "url": "https://restoring-democracy.org/secure-tips/",
-    "dateModified": "2026-10-06",
+    "dateModified": "2026-12-12",
     "isPartOf": {"@type":"WebSite","name":"Restoring Democracy's Promise","url":"https://restoring-democracy.org/"},
     "publisher": {"@type":"Organization","name":"Restoring Democracy's Promise","url":"https://restoring-democracy.org/"}
   }
@@ -62,133 +66,226 @@
 
   <link rel="stylesheet" href="/assets/css/styles.css">
 
-
   <style>
-    /* Full-bleed dark gradient — same family as index hero */
-    body {
-      background: linear-gradient(160deg,
-        #0d1a15 0%, #111f1a 15%, #1a332c 35%, #24473e 60%, #2d5c4f 85%, #24473e 100%
-      );
-      min-height: 100vh;
-      color: #F6F7F8;
+    /* Secure Tips page styles. /assets/css/styles.css is left untouched: HTML
+       and CSS are cached separately, so everything this markup needs beyond
+       the stylesheet already deployed is defined here and travels with the
+       page. The header, masthead and footer rules are the homepage's own, and
+       the .about-* reading rules are the About page's own (same class names,
+       same values), so this page renders the same header and reading surface
+       as the homepage, About, Team and RDP Analytics;
+       scripts/test_secure_tips_page.js fails if they drift. */
+
+    /* ── Shared with the homepage: header ── */
+    /* Header: the official gold wordmark (shutter and RDP lettering in one
+       image, 3:1), cropped from /assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png
+       and drawn at the homepage's size: 120x40, and 132x44 from 1180px. Here
+       the whole mark is one link to the homepage. The homepage alone splits
+       it into a shutter button and a lettering link. */
+    .site-wordmark { display: block; height: 2.5rem; width: auto; max-width: none; }
+    @media (min-width: 1180px) { .site-wordmark { height: 2.75rem; } }
+    /* Desktop nav: labels never wrap. From 1024px to 1179px the full nav only
+       just fits beside the wordmark, so it runs slightly tighter there. */
+    .home-nav > * { white-space: nowrap; flex-shrink: 0; }
+    @media (min-width: 1024px) and (max-width: 1179.98px) {
+      .home-nav { gap: .75rem; }
+      .home-nav .nav-link { font-size: .8125rem; }
     }
 
-    .method-card {
-      background: rgba(26,51,44,0.65);
-      border: 1px solid rgba(212,175,55,0.2);
-      border-radius: 0.875rem;
-      width: 100%; overflow: hidden;
-    }
-    .method-card.best { border-color: rgba(212,175,55,0.4); }
-
-    .method-label {
-      font-size: 0.75rem; letter-spacing: 0.08em;
-      text-transform: uppercase; font-weight: 700;
+    /* ── Shared with the homepage: masthead ── */
+    /* Masthead: the publication name sits directly under the header bar. */
+    .home-masthead { padding-top: 1.25rem; padding-bottom: 1.75rem; }
+    .home-masthead h1 { text-wrap: balance; }
+    .home-masthead p { margin-top: .75rem; line-height: 1.375; }
+    @media (min-width: 768px) {
+      .home-masthead { padding-top: 2.25rem; padding-bottom: 2.5rem; }
+      .home-masthead p { margin-top: 1rem; line-height: 1.625; }
     }
 
-    .signal-id {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      background: rgba(0,0,0,0.35);
-      border: 1px solid rgba(212,175,55,0.22);
-      border-radius: 0.5rem;
-      padding: 0.65rem 0.9rem;
-      color: #D4AF37;
-      font-size: 1rem;
-      font-weight: 600;
-      word-break: break-all;
+    /* ── Shared with the homepage: footer ── */
+    .home-footer { border-color: rgba(255, 255, 255, .1); }
+    .footer-rule { border-top: 1px solid rgba(255, 255, 255, .1); }
+    .footer-muted { color: rgba(246, 247, 248, .8); }
+    .footer-hover { transition: color .15s; }
+    .footer-hover:hover { color: #F6F7F8; text-decoration: underline; text-underline-offset: 4px; }
+    .footer-contact-link { text-decoration: underline; text-decoration-color: rgba(246, 247, 248, .5); text-underline-offset: 4px; transition: text-decoration-color .15s; }
+    .footer-contact-link:hover { text-decoration-color: #F6F7F8; }
+
+    /* ── Shared with the About page: reading surface ── */
+    /* Copied whole, selectors included, so the rules stay identical to
+       About's; a selector that names an element this page lacks is inert. */
+    /* Sections: one reading column down the page, separated by a hairline
+       rather than by boxes. */
+    .about-section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .about-section.about-first { padding-top: 1.75rem; }
+    .about-rule { border-top: 1px solid #d9d4c7; }
+    @media (min-width: 768px) {
+      .about-section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+      .about-section.about-first { padding-top: 3rem; }
     }
 
-    .secure-list > li {
-      padding: 0.85rem 0;
-      border-top: 1px solid rgba(212,175,55,0.14);
-    }
-    .secure-list > li:last-child { border-bottom: 1px solid rgba(212,175,55,0.14); }
-
-    .secure-contact-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1rem;
+    /* Long-form text: the homepage lead summary's size, colour and measure. */
+    .about-prose { margin-top: 1rem; max-width: 42rem; }
+    .about-prose p { font-size: 1rem; line-height: 1.65; color: #334155; overflow-wrap: break-word; }
+    .about-prose p + p { margin-top: 1.125rem; }
+    @media (min-width: 768px) {
+      .about-prose { margin-top: 1.25rem; }
+      .about-prose p, .about-lede { font-size: 1.0625rem; }
     }
 
-    .template-block {
-      background: rgba(0,0,0,0.42);
-      border: 1px solid rgba(212,175,55,0.18);
-      border-radius: 0.875rem;
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      line-height: 1.75;
-      color: #e4d5b9;
-      padding: 1.1rem 1rem;
-      word-break: break-word;
+    /* From 1024px a section's heading sits in a side column and its content
+       in the reading column beside it. */
+    @media (min-width: 1024px) {
+      .about-split, .about-section .about-founder { display: grid; grid-template-columns: 17rem minmax(0, 1fr); column-gap: 3.5rem; align-items: start; }
+      .about-split h2 { text-wrap: balance; }
+      .about-split > .about-prose, .about-split > .about-lede, .about-split > div > .about-lede:first-child { margin-top: .25rem; }
     }
 
-    .alert-box {
-      background: rgba(212,175,55,0.07);
-      border: 1px solid rgba(212,175,55,0.22);
-      border-left: 3px solid #D4AF37;
-      border-radius: 0 0.75rem 0.75rem 0;
+    .about-kicker { font-size: .75rem; line-height: 1.4; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #475569; }
+    .about-link { color: #2d5c4f; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(45, 92, 79, .45); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; }
+    .about-link:hover { color: #24473e; text-decoration-color: #24473e; }
+
+    /* ── Secure Tips page only ── */
+    /* A block in the reading column that is not running prose. */
+    .tips-content { margin-top: 1rem; max-width: 42rem; }
+    @media (min-width: 768px) { .tips-content { margin-top: 1.25rem; } }
+    @media (min-width: 1024px) { .about-split > .tips-content { margin-top: .25rem; } }
+    /* On a phone the notice and the contact methods sit closer together, so
+       the Signal username comes sooner. */
+    @media (max-width: 767.98px) {
+      .about-section.tips-before { padding-bottom: 1.5rem; }
+      .about-section.tips-reach { padding-top: 1.5rem; }
     }
 
-    .section-rule {
-      border: none;
-      border-top: 1px solid rgba(212,175,55,0.12);
-    }
+    /* Source-protection notice: the first thing on the reading surface. A
+       green rule and a light tint set it apart without alarm. */
+    .tips-notice { border-left: 3px solid #24473e; background: rgba(36, 71, 62, .07); padding: .875rem 1rem; }
+    .about-prose.tips-notice p { color: #161616; }
 
-    @media (min-width: 900px) {
-      .secure-section-shell {
-        max-width: 1040px;
-      }
-      .secure-contact-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .secure-rule {
-        max-width: 1040px;
-      }
-      .secure-text-col,
-      .secure-prose > * {
-        max-width: 740px;
-      }
-    }
+    /* Contact methods: two plain panels, one under the other. Signal, the
+       preferred channel, carries the green rule; email does not. */
+    .tips-methods { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .tips-method { background: #fff; border: 1px solid #d9d4c7; border-radius: .25rem; padding: 1rem 1rem 1.125rem; }
+    .tips-method-preferred { border-color: #24473e; border-left-width: 3px; padding-left: calc(1rem - 2px); }
+    .tips-method h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; color: #24473e; }
+    .tips-method-label { margin-top: .125rem; font-size: .875rem; line-height: 1.4; font-weight: 600; color: #475569; }
+    .tips-method-preferred .tips-method-label { color: #2d5c4f; }
+    .tips-method .about-prose { margin-top: .625rem; }
+    .tips-id-row + .about-prose { margin-top: .875rem; }
+    .tips-method-label + .tips-id-label { margin-top: .75rem; }
+    .tips-method .about-prose p + p { margin-top: .75rem; }
+    .tips-id-label { margin-top: 1rem; font-size: .875rem; line-height: 1.4; font-weight: 600; color: #475569; }
+    .tips-id-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: .375rem; min-height: 2.75rem; }
+    /* The identifiers: real text in the page's monospace face, selectable by
+       hand with or without JavaScript, never truncated. The address may break
+       after its first full stop on a narrow screen. */
+    .tips-id { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.0625rem; line-height: 1.45; font-weight: 700; color: #161616; background: #f4f1ea; border: 1px solid #d9d4c7; border-radius: .25rem; padding: .4375rem .75rem; max-width: 100%; overflow-wrap: anywhere; }
+    code.tips-id { -webkit-user-select: all; user-select: all; }
+    a.tips-id { font-size: .875rem; color: #24473e; text-decoration: underline; text-decoration-color: rgba(36, 71, 62, .45); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a.tips-id:hover { text-decoration-color: #24473e; }
+    /* Copy controls: shown by the page script, which is the only thing that
+       can make them work; without it the row is the identifier alone. */
+    .tips-copy { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem .875rem; border: 1px solid #24473e; border-radius: .25rem; background: transparent; color: #24473e; font-size: .875rem; line-height: 1.2; font-weight: 600; cursor: pointer; transition: background-color .15s, color .15s; }
+    .tips-copy[hidden] { display: none; }
+    .tips-copy:hover { background: #24473e; color: #F6F7F8; }
+    .tips-copy-status { font-size: .875rem; line-height: 1.4; color: #334155; }
+    .tips-copy-status:empty { display: none; }
+    .tips-note { margin-top: 1rem; font-size: .9375rem; line-height: 1.6; color: #334155; }
 
-    @media print { .nav-bar, .mobile-menu { display: none !important; } }
+    /* Verification and safety lists: a bold label over one or two sentences,
+       separated by hairlines. */
+    .tips-list { border-bottom: 1px solid #d9d4c7; }
+    .tips-list > div { border-top: 1px solid #d9d4c7; padding: .8125rem 0; }
+    .tips-list dt { font-size: 1rem; line-height: 1.4; font-weight: 700; color: #161616; }
+    .tips-list dd { margin-top: .25rem; font-size: 1rem; line-height: 1.6; color: #334155; }
+    @media (min-width: 768px) { .tips-list dt, .tips-list dd { font-size: 1.0625rem; } }
+
+    /* Example message: a plain panel, set in the monospace face so the
+       bracketed blanks read as blanks. */
+    .tips-template { margin: 1.125rem 0; background: #fff; border: 1px solid #d9d4c7; border-radius: .25rem; padding: .875rem 1rem; }
+    .about-prose .tips-template p { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .875rem; line-height: 1.6; color: #161616; }
+    .about-prose .tips-template p + p { margin-top: .375rem; }
+    .about-prose p.tips-updated { margin-top: 2rem; font-size: .8125rem; line-height: 1.4; color: #475569; }
+
+    /* Footer: the bottom row keeps this page's three utility links beside
+       the copyright line. */
+    .tips-footer-bar { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: .75rem; }
+    .tips-footer-bar ul { display: flex; align-items: center; gap: 1rem; }
+    @media (min-width: 768px) { .tips-footer-bar { flex-direction: row; } }
+    .tips-footer-id { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+
+    /* Share feedback for the header share controls: a short status line that
+       is always in the accessibility tree and only visible while it has text. */
+    .share-toast { position: fixed; left: 50%; bottom: 1.25rem; z-index: 60; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 6rem); padding: .625rem 1rem; border-radius: .5rem; background: #24473e; color: #F6F7F8; font-size: .875rem; line-height: 1.4; text-align: center; box-shadow: 0 4px 16px rgba(0, 0, 0, .2); transition: opacity .2s; }
+    .share-toast:empty { opacity: 0; padding: 0; box-shadow: none; pointer-events: none; }
+
+    /* Back to top: the shared control, without its gold arrow and border. */
+    .back-to-top { color: #F6F7F8; border-color: rgba(246, 247, 248, .35); }
+    .back-to-top:hover { border-color: #F6F7F8; }
+
+    /* Keyboard focus: the site-wide gold ring stays in the header; it is too
+       faint on warm paper, and near-white reads best on green. */
+    main :focus-visible, .back-to-top:focus-visible { outline: 2px solid #24473e; outline-offset: 3px; }
+    main .on-green :focus-visible, footer :focus-visible { outline: 2px solid #F6F7F8; outline-offset: 3px; }
+
+    /* When neither the share sheet nor the clipboard is available, the status
+       line shows the page's canonical address for copying by hand. One tap
+       selects all of it, and it wraps instead of overflowing. */
+    .share-toast .tips-share-url { display: block; margin-top: .25rem; font-weight: 600; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+    @media print { .nav-bar, .mobile-menu, .back-to-top, .share-toast, .tips-copy { display: none !important; } }
   </style>
 
   <meta name="twitter:url" content="https://restoring-democracy.org/secure-tips/" />
   <script src="/assets/js/actions.js" defer></script>
 </head>
 
-<body class="font-sans antialiased">
-  <!-- ══ NAVIGATION ══ -->
+<body class="bg-brand-cream text-brand-offblack font-sans antialiased">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header: the homepage's header, reproduced control for control. The only
+       differences are the wordmark (one home link here; a shutter button plus
+       a lettering link on the homepage), the homepage-relative Standards link
+       (/#standards), aria-current on Secure Tips, and a closed mobile menu
+       that is inert. scripts/test_secure_tips_page.js compares the two. -->
   <nav class="nav-bar fixed top-0 left-0 right-0 z-50 bg-brand-green-dark"
        role="navigation" aria-label="Main navigation">
     <div class="max-w-7xl mx-auto px-4 lg:px-6">
       <div class="flex items-center justify-between h-16 lg:h-[68px]">
 
-        <a href="/" class="flex items-center gap-3 flex-shrink-0 group">
-          <img id="main-logo" width="40" height="40" src="/assets/Square_logo_transparent.png"
-               alt="Restoring Democracy's Promise home"
-               class="h-9 w-9 lg:h-10 lg:w-10 drop-shadow-md">
-          <span class="text-brand-gold font-serif font-bold text-base lg:text-lg tracking-tight group-hover:text-brand-orange transition-colors leading-tight">RDP</span>
+        <!-- Official horizontal wordmark as a single home link: a tap anywhere
+             on the mark, shutter or lettering, goes to the homepage. -->
+        <a href="/" class="site-brand flex items-center flex-shrink-0 drop-shadow-md">
+          <picture>
+            <source type="image/webp"
+                    srcset="/assets/rdp-wordmark-gold-header-240.webp 240w, /assets/rdp-wordmark-gold-header-360.webp 360w"
+                    sizes="(min-width:1180px) 132px, 120px">
+            <img src="/assets/rdp-wordmark-gold-header-240.png"
+                 alt="Restoring Democracy's Promise home"
+                 width="240" height="80" decoding="async" class="site-wordmark">
+          </picture>
         </a>
 
-        <div class="hidden lg:flex items-center gap-6">
-          <a href="/#investigations" class="nav-link text-brand-sand text-sm">Investigations</a>
-          <a href="/analytics/"      class="nav-link text-brand-sand text-sm">Analytics</a>
-          <a href="/about/"          class="nav-link text-brand-sand text-sm">About</a>
-          <a href="/team/"           class="nav-link text-brand-sand text-sm">Team</a>
-          <a href="/#standards"      class="nav-link text-brand-sand text-sm">Standards</a>
-          <a href="https://investigations.restoring-democracy.org" target="_blank" rel="noopener noreferrer"
-             class="nav-link text-brand-sand text-sm whitespace-nowrap">Browse Investigations</a>
-          <a href="/secure-tips/" class="nav-link text-brand-gold text-sm">Secure Tips</a>
-          <button data-action="shareThisPage" title="Share"
-                  class="p-2 rounded-md text-brand-sand/70 hover:text-brand-gold transition-colors"
+        <div class="home-nav hidden lg:flex items-center gap-6">
+          <a href="/journalism/"       class="nav-link text-brand-sand text-sm">Key Investigations</a>
+          <a href="/analytics/"       class="nav-link text-brand-sand text-sm">Analytics</a>
+          <a href="/about/"           class="nav-link text-brand-sand text-sm">About</a>
+          <a href="/team/"            class="nav-link text-brand-sand text-sm">Team</a>
+          <a href="/#standards"       class="nav-link text-brand-sand text-sm">Standards</a>
+          <a href="https://investigations.restoring-democracy.org"
+             class="nav-link text-brand-gold text-sm font-semibold inline-flex items-center gap-1">
+            Browse Investigations
+            <svg width="11" height="11" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a href="https://investigations.restoring-democracy.org/feed"
+             aria-label="RSS feed" title="RSS feed"
+             class="p-1.5 rounded text-brand-sand/80 hover:text-brand-orange transition-colors">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.18 17.82a2.18 2.18 0 1 0 0-4.36 2.18 2.18 0 0 0 0 4.36ZM4 11.06A8.94 8.94 0 0 1 12.94 20h-2.4A6.54 6.54 0 0 0 4 13.46v-2.4Zm0-4.06A13 13 0 0 1 17 20h-2.4A10.6 10.6 0 0 0 4 9.4V7Z"/></svg>
+          </a>
+          <a href="/secure-tips/"    class="nav-link text-brand-sand text-sm" aria-current="page">Secure Tips</a>
+          <button data-action="shareThisPage" title="Share this page"
+                  class="p-2 rounded-md text-brand-sand/80 hover:text-brand-gold transition-colors"
                   aria-label="Share this page">
-            <svg width="17" height="17" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-            </svg>
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           </button>
           <a href="https://investigations.restoring-democracy.org/subscribe"
              class="ml-1 bg-brand-gold text-brand-offblack text-xs font-bold py-2 px-4 rounded-full
@@ -197,32 +294,34 @@
           </a>
         </div>
 
-        <button id="mobile-toggle" class="lg:hidden p-2 text-brand-sand hover:text-brand-gold transition"
+        <button id="mobile-toggle"
+                class="lg:hidden p-2 text-brand-sand hover:text-brand-gold transition"
                 aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-6 h-6" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
       </div>
     </div>
 
-    <div id="mobile-menu" class="mobile-menu lg:hidden bg-brand-green-dark border-t border-brand-gold/10">
+    <div id="mobile-menu" inert aria-hidden="true"
+         class="mobile-menu lg:hidden bg-brand-green-dark border-t border-brand-gold/10">
       <div class="max-w-7xl mx-auto px-4 py-3 space-y-0.5">
-        <a href="/"                class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Home</a>
-        <a href="/#investigations" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Investigations</a>
-        <a href="/analytics/"      class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Analytics</a>
-        <a href="/about/"          class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">About</a>
-        <a href="/team/"           class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Team</a>
-        <a href="/#standards"      class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Standards</a>
-        <a href="https://investigations.restoring-democracy.org" target="_blank" rel="noopener noreferrer"
-           class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Browse Investigations ↗</a>
-        <a href="/secure-tips/" class="block py-2.5 px-3 text-brand-gold text-sm font-semibold rounded">Secure Tips</a>
+        <a href="/journalism/"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Key Investigations</a>
+        <a href="/analytics/"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Analytics</a>
+        <a href="/about/"         class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">About</a>
+        <a href="/team/"          class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Team</a>
+        <a href="/#standards"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Standards</a>
+        <a href="https://investigations.restoring-democracy.org"
+           class="block py-2.5 px-3 text-brand-gold hover:text-brand-sand text-sm font-semibold rounded transition">Browse Investigations &#8599;</a>
+        <a href="/secure-tips/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition" aria-current="page">Secure Tips</a>
         <button data-action="shareThisPage"
                 class="w-full text-left py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">
           Share This Page
         </button>
         <div class="pt-2 pb-1">
-          <a href="https://investigations.restoring-democracy.org/subscribe" class="block text-center bg-brand-gold text-brand-offblack text-sm font-bold py-2.5 px-5 rounded-full">
+          <a href="https://investigations.restoring-democracy.org/subscribe"
+             class="block text-center bg-brand-gold text-brand-offblack text-sm font-bold py-2.5 px-5 rounded-full">
             Subscribe
           </a>
         </div>
@@ -231,233 +330,205 @@
   </nav>
   <div class="h-16 lg:h-[68px]" aria-hidden="true"></div>
 
-  <!-- ══ HERO ══ -->
-  <header class="relative z-10 text-center pt-10 pb-8 md:pt-12 md:pb-10 px-4">
-    <div class="max-w-md mx-auto w-full secure-section-shell secure-text-col">
-
-      <h1 class="font-serif text-4xl sm:text-5xl font-bold text-brand-gold tracking-tight leading-tight">
-        Secure Tips
-      </h1>
-
-      <div class="w-12 h-px bg-brand-gold mx-auto mt-4 mb-4 opacity-50"></div>
-
-      <p class="text-brand-sand text-base leading-relaxed">
-        If you have documents, first-hand information, or context relevant to our reporting,
-        you can reach RDP here. You do not need the whole story. We verify information independently.
-      </p>
-
-      <p class="mt-3 text-brand-sand/80 text-xs">Last updated October 6, 2026</p>
-
-      <div class="alert-box mt-6 px-4 py-3 text-left mx-auto">
-        <p class="text-brand-sand text-sm leading-relaxed">
-          <span class="text-brand-gold font-semibold">Before you contact us:</span>
-          If this concerns your employer or agency, avoid work phones, computers, accounts and networks,
-          as well as ordinary email, calls or text messages. Use Signal for anything sensitive.
-          No contact method is risk-free.
-        </p>
-      </div>
-
+  <!-- Masthead: text only, on the homepage's solid green. -->
+  <header class="home-masthead bg-brand-green-dark px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-sand tracking-tight leading-tight">Secure Tips</h1>
+      <p class="text-base md:text-lg text-brand-white max-w-2xl mx-auto">Have documents, firsthand information or context that could inform an investigation? We welcome tips from the public. You don’t need the whole story. We verify information independently.</p>
     </div>
   </header>
 
-  <main class="relative z-10">
-
-    <!-- §1 Contact Methods -->
-    <section class="px-4 pb-10" aria-labelledby="reach-us">
-      <div class="max-w-md mx-auto w-full secure-section-shell">
-
-        <h2 id="reach-us" class="font-serif text-2xl font-bold text-brand-gold mb-5">How to reach us</h2>
-
-        <div class="secure-contact-grid">
-
-          <div class="method-card best p-5">
-            <p class="method-label text-brand-gold mb-2">Preferred for sensitive tips</p>
-            <h3 class="font-serif text-xl font-bold text-brand-white mb-2">Signal</h3>
-            <p class="text-brand-sand text-sm leading-relaxed mb-4">
-              Messages and files sent through Signal are end-to-end encrypted. If being identified
-              could put you at risk, say so before sending files so we can discuss the safest practical
-              way to proceed.
-            </p>
-            <p class="text-brand-sand/80 text-xs uppercase tracking-wider font-bold mb-1.5">Signal ID</p>
-            <div class="signal-id">restoredemocracy.01</div>
-          </div>
-
-          <div class="method-card p-5">
-            <p class="method-label text-brand-sand/80 mb-2">For low-risk tips</p>
-            <h3 class="font-serif text-xl font-bold text-brand-white mb-2">Email</h3>
-            <p class="text-brand-sand text-sm leading-relaxed mb-4">
-              Use email for tips that would not put you at risk if exposed, or to arrange another way
-              to reach us. Standard email is not end-to-end encrypted, so do not use it, or a work account,
-              for sensitive material.
-            </p>
-            <p class="text-brand-sand/80 text-xs uppercase tracking-wider font-bold mb-1.5">Tip Email</p>
-            <div class="bg-black/30 border border-brand-gold/20 rounded-lg px-3 py-2.5">
-              <a href="mailto:restoringdemocracyspromise.scoop255@passmail.net"
-                 class="text-brand-orange hover:text-brand-gold transition text-xs font-medium break-all leading-relaxed">
-                restoringdemocracyspromise.scoop255@passmail.net
-              </a>
-            </div>
-          </div>
-
+  <!-- This page is deliberately free of analytics, third-party requests,
+       forms, cookies and browser storage (see scripts/audit_analytics.py and
+       scripts/test_secure_tips_page.js). Do not add any here. -->
+  <main id="main-content" tabindex="-1">
+    <section class="about-section about-first tips-before bg-brand-cream" aria-labelledby="before-you-contact-us">
+      <div class="max-w-6xl mx-auto px-4 about-split">
+        <h2 id="before-you-contact-us" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">Before You Contact Us</h2>
+        <div class="about-prose tips-notice">
+          <p>If your tip concerns your employer or agency, avoid work devices, accounts and networks. Use Signal for sensitive information. Avoid ordinary calls, texts and email for sensitive matters. No communication method is risk-free.</p>
         </div>
-
-        <p class="mt-5 text-brand-sand text-sm leading-relaxed">
-          This tip line is not monitored continuously.
-        </p>
       </div>
     </section>
 
-    <hr class="section-rule max-w-md mx-auto mx-4 secure-rule">
+    <section class="about-section about-rule tips-reach bg-brand-cream" aria-labelledby="reach-us">
+      <div class="max-w-6xl mx-auto px-4 about-split">
+        <h2 id="reach-us" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">How to Reach Us</h2>
+        <div class="tips-content">
+          <div class="tips-methods">
+            <article class="tips-method tips-method-preferred" aria-labelledby="signal-heading">
+              <h3 id="signal-heading" class="font-serif">Signal</h3>
+              <p class="tips-method-label">Preferred for Sensitive Tips</p>
+              <p class="tips-id-label" id="signal-username-label">Signal Username:</p>
+              <div class="tips-id-row">
+                <code id="signal-username" class="tips-id">restoredemocracy.01</code>
+                <button type="button" class="tips-copy" data-copy-target="signal-username" data-copy-status="signal-copy-status" data-copy-name="Username" hidden>Copy Username</button>
+                <span id="signal-copy-status" class="tips-copy-status" role="status" aria-live="polite"></span>
+              </div>
+              <div class="about-prose">
+                <p>Signal messages and files are end-to-end encrypted. If identifying yourself could put you at risk, contact us before sending documents or sensitive details so we can discuss how to proceed.</p>
+                <p>If anonymity is important, review your Signal profile and phone number privacy settings before contacting us.</p>
+              </div>
+            </article>
 
-    <!-- §2 Confidentiality -->
-    <section class="px-4 py-10">
-      <div class="max-w-md mx-auto w-full secure-section-shell secure-prose">
-        <h2 class="font-serif text-2xl font-bold text-brand-gold mb-4">Confidentiality and anonymity</h2>
-        <p class="text-brand-sand text-base leading-relaxed">
-          If you want confidentiality or anonymity, or want to speak on background or off the record,
-          tell us before you share sensitive details. Those terms can mean different things, so we agree
-          on them explicitly rather than assume them.
-        </p>
-      </div>
-    </section>
-
-    <hr class="section-rule max-w-md mx-auto mx-4 secure-rule">
-
-    <!-- §3 Verification -->
-    <section class="px-4 py-10">
-      <div class="max-w-md mx-auto w-full secure-section-shell secure-prose">
-        <h2 class="font-serif text-2xl font-bold text-brand-gold mb-5">What helps us verify a tip</h2>
-        <ul class="secure-list text-brand-sand text-base leading-relaxed">
-          <li><span class="text-brand-white font-semibold">Documents or records:</span> original files, emails, memos, contracts, filings, meeting minutes or links to public records.</li>
-          <li><span class="text-brand-white font-semibold">What happened:</span> a plain description of the event, decision, practice or discrepancy you think matters.</li>
-          <li><span class="text-brand-white font-semibold">Who can confirm it:</span> names, agencies, offices, vendors or records that can independently confirm the information.</li>
-          <li><span class="text-brand-white font-semibold">Timeline:</span> key dates and what changed, especially if records were revised or an action is ongoing.</li>
-        </ul>
-      </div>
-    </section>
-
-    <hr class="section-rule max-w-md mx-auto mx-4 secure-rule">
-
-    <!-- §4 Risk -->
-    <section class="px-4 py-10">
-      <div class="max-w-md mx-auto w-full secure-section-shell secure-prose">
-        <h2 class="font-serif text-2xl font-bold text-brand-gold mb-5">Reducing your risk</h2>
-        <ul class="secure-list text-brand-sand text-base leading-relaxed">
-          <li><span class="text-brand-white font-semibold">Avoid workplace systems.</span> Do not store or send the material through work devices, accounts, cloud storage or networks when practical.</li>
-          <li><span class="text-brand-white font-semibold">Share only what is needed at first.</span> You can begin with a short description. If exposure is a concern, do not send identifying details until we have discussed how to proceed.</li>
-          <li><span class="text-brand-white font-semibold">Preserve originals.</span> Original files and metadata can matter as evidence. Do not alter them just to contact us. If a file itself could identify you, contact us first and we can discuss transfer.</li>
-          <li><span class="text-brand-white font-semibold">If timing matters.</span> Use Signal and explain the deadline or timing issue in your first message.</li>
-        </ul>
-      </div>
-    </section>
-
-    <hr class="section-rule max-w-md mx-auto mx-4 secure-rule">
-
-    <!-- §5 Template -->
-    <section class="px-4 py-10">
-      <div class="max-w-md mx-auto w-full secure-section-shell secure-prose">
-        <h2 class="font-serif text-2xl font-bold text-brand-gold mb-2">A first message</h2>
-        <p class="text-brand-sand text-base mb-5">Copy this into Signal or email and fill in what you can.</p>
-        <div class="template-block">
-I have information about [topic/agency].<br>
-What happened: [one or two sentences].<br>
-What I can provide: [documents / records / first-hand account].<br>
-Timeframe: [dates].<br>
-Risk if identified: [low / medium / high / unsure].<br>
-Can RDP identify me as a source? [No / Only after we discuss it / Yes]
+            <article class="tips-method" aria-labelledby="email-heading">
+              <h3 id="email-heading" class="font-serif">Email</h3>
+              <p class="tips-method-label">For Low-Risk Tips</p>
+              <div class="about-prose">
+                <p>Use email for nonsensitive information or to arrange another way to communicate. Standard email is not end-to-end encrypted.</p>
+              </div>
+              <p class="tips-id-label" id="tip-email-label">Tip Email:</p>
+              <div class="tips-id-row">
+                <!-- email_off: tells Cloudflare's email obfuscation to leave
+                     this address as written, so it reads correctly and the
+                     mailto link works without JavaScript. -->
+                <!--email_off--><a id="tip-email" class="tips-id" href="mailto:restoringdemocracyspromise.scoop255@passmail.net">restoringdemocracyspromise.<wbr>scoop255@passmail.net</a><!--/email_off-->
+                <button type="button" class="tips-copy" data-copy-target="tip-email" data-copy-status="email-copy-status" data-copy-name="Email" hidden>Copy Email</button>
+                <span id="email-copy-status" class="tips-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </article>
+          </div>
+          <p class="tips-note">This tip line is not monitored continuously.</p>
         </div>
-        <p class="mt-4 text-brand-sand text-sm leading-relaxed">
-          We can ask follow-up questions after we establish a safe way to communicate.
-        </p>
       </div>
     </section>
 
-    <!-- Published reporting -->
-    <section class="px-4 pb-14">
-      <div class="max-w-md mx-auto w-full secure-section-shell secure-prose">
-        <p class="pt-6 border-t border-brand-gold/15 text-brand-sand text-sm leading-relaxed">
-          Read our published reporting at the
-          <a href="https://investigations.restoring-democracy.org" target="_blank" rel="noopener noreferrer"
-             class="text-brand-gold underline underline-offset-2 hover:text-brand-orange">Investigations Desk</a>,
-          or
-          <a href="https://investigations.restoring-democracy.org/subscribe" target="_blank" rel="noopener noreferrer"
-             class="text-brand-gold underline underline-offset-2 hover:text-brand-orange whitespace-nowrap">subscribe by email &rarr;</a>
-        </p>
+    <section class="about-section about-rule bg-brand-cream" aria-labelledby="confidentiality">
+      <div class="max-w-6xl mx-auto px-4 about-split">
+        <h2 id="confidentiality" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">Confidentiality and Anonymity</h2>
+        <div class="about-prose">
+          <p>If you wish to remain anonymous, speak off the record or provide information on background, tell us before sharing sensitive details. We will agree on those terms before proceeding.</p>
+        </div>
       </div>
     </section>
 
+    <section class="about-section about-rule bg-brand-cream" aria-labelledby="verify">
+      <div class="max-w-6xl mx-auto px-4 about-split">
+        <h2 id="verify" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">What Helps Us Verify a Tip</h2>
+        <dl class="tips-content tips-list">
+          <div>
+            <dt>Documents and Records</dt>
+            <dd>Original files, correspondence, contracts, filings, meeting minutes or public records.</dd>
+          </div>
+          <div>
+            <dt>What Happened</dt>
+            <dd>A brief description of the event, decision or practice.</dd>
+          </div>
+          <div>
+            <dt>Independent Verification</dt>
+            <dd>People, agencies or records that could corroborate the information.</dd>
+          </div>
+          <div>
+            <dt>Timeline</dt>
+            <dd>Relevant dates, changes or ongoing developments.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="about-section about-rule bg-brand-cream" aria-labelledby="protecting-yourself">
+      <div class="max-w-6xl mx-auto px-4 about-split">
+        <h2 id="protecting-yourself" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">Protecting Yourself</h2>
+        <dl class="tips-content tips-list">
+          <div>
+            <dt>Avoid Workplace Systems</dt>
+            <dd>Use personal devices, accounts and networks when practical. Avoid workplace cloud storage for sensitive material.</dd>
+          </div>
+          <div>
+            <dt>Start With a Brief Description</dt>
+            <dd>Limit identifying details until we discuss how to proceed.</dd>
+          </div>
+          <div>
+            <dt>Preserve Original Documents</dt>
+            <dd>Files and metadata may be important evidence and may also identify you. Do not alter original files just to contact us. Contact us before transferring sensitive material.</dd>
+          </div>
+          <div>
+            <dt>Mention Deadlines</dt>
+            <dd>If timing matters, include that information in your first Signal message.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="about-section about-rule bg-brand-cream" aria-labelledby="first-message">
+      <div class="max-w-6xl mx-auto px-4 about-split">
+        <h2 id="first-message" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">Your First Message</h2>
+        <div class="about-prose">
+          <p>If you’re unsure how to begin, use this example. Include only what you can safely share.</p>
+          <div class="tips-template" role="group" aria-label="Example first message">
+            <p>I have information about [subject or agency].</p>
+            <p>What happened: [brief description].</p>
+            <p>Available evidence: [documents, records or firsthand knowledge].</p>
+            <p>Relevant dates: [timeframe].</p>
+            <p>Confidentiality concerns: [if applicable].</p>
+          </div>
+          <p>Share only what you are comfortable providing initially. We can ask follow-up questions.</p>
+          <p class="tips-updated">Last updated <time datetime="2026-12-12">December 12, 2026</time></p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- ══ FOOTER ══ -->
-  <footer class="relative z-10 bg-brand-green-dark border-t border-brand-gold/10
-                 text-brand-sand py-10 px-4" role="contentinfo">
-    <div class="max-w-4xl mx-auto">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-7">
+  <p id="share-status" class="share-toast" role="status" aria-live="polite"></p>
 
-        <div class="col-span-2 md:col-span-1">
-          <img src="/assets/Square_logo_transparent.png" class="h-8 w-auto mb-2" alt="RDP logo">
-          <p class="font-serif text-xs italic text-brand-gold">Quantifying the Truth</p>
-          <p class="text-xs text-brand-sand/80 mt-0.5">Engineering Precision Journalism</p>
-          <p class="mt-2 text-xs text-brand-sand/80">Independent &middot; Evidence-driven &middot; Document-first</p>
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>
+  </button>
+
+  <footer class="bg-brand-green-dark text-brand-white home-footer border-t py-12 px-4" role="contentinfo">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="sr-only">Site information</h2>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div class="md:col-span-1">
+          <picture>
+            <source srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_320.webp" type="image/webp">
+            <img src="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.png" loading="lazy" decoding="async" class="h-9 w-auto mb-3" alt="Restoring Democracy's Promise logo" width="1536" height="857">
+          </picture>
+          <p class="font-serif text-xs italic footer-muted">Quantifying the Truth</p>
+          <p class="text-xs footer-muted mt-0.5">Engineering Precision Journalism</p>
+          <p class="text-xs footer-muted mt-2">Independent &middot; Evidence-driven &middot; Document-first</p>
         </div>
-
         <div>
-          <h4 class="text-xs uppercase tracking-wider font-bold text-brand-sand/80 mb-2">Investigations</h4>
-          <ul class="space-y-1 text-xs">
-            <li><a href="/journalism/" class="text-brand-sand/80 hover:text-brand-gold transition font-semibold">Key Investigations</a></li>
-            <li><a href="/dream_machine/"               class="text-brand-sand/80 hover:text-brand-gold transition">The Dream Machine</a></li>
-            <li><a href="/iowa-doge-pension-privatize/" class="text-brand-sand/80 hover:text-brand-gold transition">Pension Privatization</a></li>
-            <li><a href="/the-god-machine/"             class="text-brand-sand/80 hover:text-brand-gold transition">The God Machine</a></li>
-            <li><a href="/pincer-dataviz/"             class="text-brand-sand/80 hover:text-brand-gold transition">Pincer Movement</a></li>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Investigations</h3>
+          <ul class="space-y-1.5 text-sm">
+            <li><a href="/journalism/" class="text-brand-white hover:underline underline-offset-4 transition font-semibold">Key Investigations</a></li>
+            <li><a href="/dream_machine/" class="footer-muted footer-hover">The Dream Machine</a></li>
+            <li><a href="/iowa-doge-pension-privatize/" class="footer-muted footer-hover">Pension Privatization</a></li>
+            <li><a href="/the-god-machine/" class="footer-muted footer-hover">The God Machine</a></li>
+            <li><a href="/pincer-dataviz/" class="footer-muted footer-hover">Pincer Movement</a></li>
           </ul>
         </div>
-
         <div>
-          <h4 class="text-xs uppercase tracking-wider font-bold text-brand-sand/80 mb-2">Organization</h4>
-          <ul class="space-y-1 text-xs">
-            <li><a href="/about/"             class="text-brand-sand/80 hover:text-brand-gold transition">About RDP</a></li>
-            <li><a href="/analytics/"         class="text-brand-sand/80 hover:text-brand-gold transition">RDP Analytics</a></li>
-            <li><a href="/#standards"         class="text-brand-sand/80 hover:text-brand-gold transition">Standards</a></li>
-            <li><a href="/privacy-policy/" class="text-brand-sand/80 hover:text-brand-gold transition">Privacy Policy</a></li>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Organization</h3>
+          <ul class="space-y-1.5 text-sm">
+            <li><a href="/about/" class="footer-muted footer-hover">About RDP</a></li>
+            <li><a href="/analytics/" class="footer-muted footer-hover">RDP Analytics</a></li>
+            <li><a href="/#standards" class="footer-muted footer-hover">Standards</a></li>
+            <li><a href="/privacy-policy/" class="footer-muted footer-hover">Privacy Policy</a></li>
           </ul>
         </div>
-
         <div>
-          <h4 class="text-xs uppercase tracking-wider font-bold text-brand-sand/80 mb-2">Contact</h4>
-          <ul class="space-y-1.5 text-xs">
-            <li>
-              <span class="text-brand-sand/80 block">General</span>
-              <a href="mailto:webmaster@restoring-democracy.org"
-                 class="text-brand-orange hover:text-brand-gold transition break-all">
-                webmaster@restoring-democracy.org
-              </a>
-            </li>
-            <li class="pt-1">
-              <span class="text-brand-sand/80 block">Signal</span>
-              <span class="font-mono text-brand-sand/80 text-xs">restoredemocracy.01</span>
-            </li>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Contact</h3>
+          <ul class="space-y-2 text-sm">
+            <li><span class="footer-muted text-xs block">General</span><!--email_off--><a href="mailto:webmaster@restoring-democracy.org" class="text-brand-white footer-contact-link">webmaster@restoring-democracy.org</a><!--/email_off--></li>
+            <li class="pt-1"><span class="footer-muted text-xs block">Signal</span><span class="tips-footer-id text-brand-white">restoredemocracy.01</span></li>
           </ul>
         </div>
-
       </div>
-
-      <div class="border-t border-white/6 pt-5 flex flex-col sm:flex-row items-center
-                  justify-between gap-2 text-xs text-brand-sand/80">
+      <div class="footer-rule pt-6 tips-footer-bar">
         <div class="footer-tooltip">
-          <span>&copy; 2023&ndash;2026 Restoring Democracy's Promise. All rights reserved.</span>
+          <p class="text-xs footer-muted">&copy; 2023&ndash;2026 Restoring Democracy's Promise. All rights reserved.</p>
           <span class="tooltip-text">This project is powered by receipts.</span>
         </div>
-        <div class="flex items-center gap-3">
-          <a href="https://investigations.restoring-democracy.org" target="_blank" rel="noopener noreferrer"
-             class="hover:text-brand-gold transition">Browse Investigations &uarr;</a>
-          <a href="https://www.ire.org/" target="_blank" rel="noopener noreferrer"
-             class="hover:text-brand-gold transition">IRE Member</a>
-          <a href="/privacy-policy/" class="hover:text-brand-gold transition">Privacy</a>
-        </div>
+        <ul class="text-xs">
+          <li><a href="https://investigations.restoring-democracy.org" target="_blank" rel="noopener noreferrer" class="footer-muted footer-hover">Browse Investigations &#8599;</a></li>
+          <li><a href="https://www.ire.org/" target="_blank" rel="noopener noreferrer" class="footer-muted footer-hover">IRE Member</a></li>
+          <li><a href="/privacy-policy/" class="footer-muted footer-hover">Privacy</a></li>
+        </ul>
       </div>
     </div>
   </footer>
 
-  <script src="/assets/js/pages/secure-tips.js"></script>
+  <script src="/assets/js/pages/secure-tips-v2.js"></script>
 </body>
 </html>
