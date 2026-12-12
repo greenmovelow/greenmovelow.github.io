@@ -33,6 +33,10 @@ on:
       - scripts/test_secure_tips_page.js
       - assets/js/pages/secure-tips-v2.js
       - secure-tips/index.html
+      - scripts/test_privacy_policy_page.js
+      - assets/js/pages/privacy-policy.js
+      - assets/js/pages/privacy-policy-v2.js
+      - privacy-policy/index.html
       - scripts/audit_analytics.py
       - latest-investigations.json
   push:
@@ -68,6 +72,10 @@ on:
       - scripts/test_secure_tips_page.js
       - assets/js/pages/secure-tips-v2.js
       - secure-tips/index.html
+      - scripts/test_privacy_policy_page.js
+      - assets/js/pages/privacy-policy.js
+      - assets/js/pages/privacy-policy-v2.js
+      - privacy-policy/index.html
       - scripts/audit_analytics.py
       - latest-investigations.json
 
@@ -94,3 +102,4 @@ jobs:
       - run: npm run test:team
       - run: npm run test:analytics
       - run: npm run test:tips
+      - run: npm run test:privacy
