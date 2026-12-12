@@ -153,8 +153,8 @@
     /* On a phone the notice and the contact methods sit closer together, so
        the Signal username comes sooner. */
     @media (max-width: 767.98px) {
-      .about-section.tips-before { padding-bottom: 1.75rem; }
-      .about-section.tips-reach { padding-top: 1.75rem; }
+      .about-section.tips-before { padding-bottom: 1.5rem; }
+      .about-section.tips-reach { padding-top: 1.5rem; }
     }
 
     /* Source-protection notice: the first thing on the reading surface. A
@@ -171,6 +171,8 @@
     .tips-method-label { margin-top: .125rem; font-size: .875rem; line-height: 1.4; font-weight: 600; color: #475569; }
     .tips-method-preferred .tips-method-label { color: #2d5c4f; }
     .tips-method .about-prose { margin-top: .625rem; }
+    .tips-id-row + .about-prose { margin-top: .875rem; }
+    .tips-method-label + .tips-id-label { margin-top: .75rem; }
     .tips-method .about-prose p + p { margin-top: .75rem; }
     .tips-id-label { margin-top: 1rem; font-size: .875rem; line-height: 1.4; font-weight: 600; color: #475569; }
     .tips-id-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: .375rem; min-height: 2.75rem; }
@@ -226,6 +228,10 @@
     main :focus-visible, .back-to-top:focus-visible { outline: 2px solid #24473e; outline-offset: 3px; }
     main .on-green :focus-visible, footer :focus-visible { outline: 2px solid #F6F7F8; outline-offset: 3px; }
 
+    /* When neither the share sheet nor the clipboard is available, the status
+       line shows the page's canonical address for copying by hand. One tap
+       selects all of it, and it wraps instead of overflowing. */
+    .share-toast .tips-share-url { display: block; margin-top: .25rem; font-weight: 600; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
     @media print { .nav-bar, .mobile-menu, .back-to-top, .share-toast, .tips-copy { display: none !important; } }
   </style>
 
@@ -340,7 +346,7 @@
       <div class="max-w-6xl mx-auto px-4 about-split">
         <h2 id="before-you-contact-us" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">Before You Contact Us</h2>
         <div class="about-prose tips-notice">
-          <p>If your tip concerns your employer or agency, avoid using work devices, accounts or networks. Use Signal for sensitive information. No method of communication is risk-free.</p>
+          <p>If your tip concerns your employer or agency, avoid work devices, accounts and networks. Use Signal for sensitive information. Avoid ordinary calls, texts and email for sensitive matters. No communication method is risk-free.</p>
         </div>
       </div>
     </section>
@@ -353,15 +359,15 @@
             <article class="tips-method tips-method-preferred" aria-labelledby="signal-heading">
               <h3 id="signal-heading" class="font-serif">Signal</h3>
               <p class="tips-method-label">Preferred for Sensitive Tips</p>
-              <div class="about-prose">
-                <p>Signal messages and files are end-to-end encrypted. If identifying yourself could put you at risk, contact us before sending documents or sensitive details so we can discuss how to proceed.</p>
-                <p>If anonymity is important, review your Signal profile and phone number privacy settings before contacting us.</p>
-              </div>
               <p class="tips-id-label" id="signal-username-label">Signal Username:</p>
               <div class="tips-id-row">
                 <code id="signal-username" class="tips-id">restoredemocracy.01</code>
                 <button type="button" class="tips-copy" data-copy-target="signal-username" data-copy-status="signal-copy-status" data-copy-name="Username" hidden>Copy Username</button>
                 <span id="signal-copy-status" class="tips-copy-status" role="status" aria-live="polite"></span>
+              </div>
+              <div class="about-prose">
+                <p>Signal messages and files are end-to-end encrypted. If identifying yourself could put you at risk, contact us before sending documents or sensitive details so we can discuss how to proceed.</p>
+                <p>If anonymity is important, review your Signal profile and phone number privacy settings before contacting us.</p>
               </div>
             </article>
 

@@ -382,7 +382,7 @@ const tests = {
     assert.equal(first.getAttribute('aria-labelledby'), 'before-you-contact-us');
     const notice = first.querySelector('.tips-notice');
     assert.deepEqual([...first.querySelectorAll('p')].map(text), [
-      'If your tip concerns your employer or agency, avoid using work devices, accounts or networks. Use Signal for sensitive information. No method of communication is risk-free.',
+      'If your tip concerns your employer or agency, avoid work devices, accounts and networks. Use Signal for sensitive information. Avoid ordinary calls, texts and email for sensitive matters. No communication method is risk-free.',
     ]);
     assert.ok(notice.contains(first.querySelector('p')));
     // It precedes both contact identifiers in the document.
@@ -400,12 +400,26 @@ const tests = {
     assert.deepEqual([...signal.querySelectorAll('h3, p')].map(text), [
       'Signal',
       'Preferred for Sensitive Tips',
+      'Signal Username:',
       'Signal messages and files are end-to-end encrypted. If identifying yourself could put you at risk, contact us before sending documents or sensitive details so we can discuss how to proceed.',
       'If anonymity is important, review your Signal profile and phone number privacy settings before contacting us.',
-      'Signal Username:',
     ]);
     const id = page.getElementById('signal-username');
     assert.ok(signal.contains(id));
+    // The username and its copy control come straight after the "Preferred"
+    // label and ahead of the explanatory paragraphs, so a reader on a phone
+    // meets the username without scrolling through the guidance first.
+    const label = signal.querySelector('.tips-method-label');
+    const idLabel = page.getElementById('signal-username-label');
+    const row = id.parentElement;
+    const prose = signal.querySelector('.about-prose');
+    assert.ok(label.nextElementSibling === idLabel, 'the username label follows the Preferred label directly');
+    assert.ok(idLabel.nextElementSibling === row, 'then the username row');
+    assert.deepEqual([...row.children].map(el => el.tagName.toLowerCase()), ['code', 'button', 'span'], 'username, Copy Username, status');
+    assert.equal(text(row.querySelector('button')), 'Copy Username');
+    assert.ok(row.nextElementSibling === prose, 'then the explanatory paragraphs');
+    assert.ok(prose.nextElementSibling === null, 'and nothing after them');
+    assert.equal(prose.querySelectorAll('p').length, 2);
     assert.equal(id.textContent, SIGNAL_USERNAME, 'exactly the username, with no surrounding whitespace');
     assert.equal(id.children.length, 0);
   },
@@ -459,7 +473,8 @@ const tests = {
     ]);
     const guidance = text(main);
     for (const qualification of [
-      'No method of communication is risk-free.',
+      'No communication method is risk-free.',
+      'Avoid ordinary calls, texts and email for sensitive matters.',
       'Standard email is not end-to-end encrypted.',
       'This tip line is not monitored continuously.',
       'may also identify you',
@@ -790,18 +805,80 @@ const tests = {
     assert.deepEqual(copied, []);
   },
 
-  async 'share falls back to the clipboard, then to a message, without a blocking prompt'() {
+  async 'share falls back to the clipboard, then to the canonical link for manual copying'() {
     const copied = [];
     const t = load({ share: async () => { throw new Error('not allowed'); }, clipboard: async url => { copied.push(url); } });
     await t.context.shareThisPage();
     assert.deepEqual(copied, [PAGE_URL]);
     assert.equal(t.status(), 'Link copied to clipboard.');
-    for (const clipboard of [undefined, async () => { throw new Error('denied'); }]) {
-      const f = load({ clipboard });
-      await f.context.shareThisPage();
-      assert.equal(f.status(), 'Unable to share right now. You can copy the URL from your browser bar.');
-      assert.equal(f.prompts.length, 0);
+    // Neither the share sheet nor the clipboard: the status line gives the
+    // canonical address itself, whatever the address bar holds.
+    const ARRIVED = [PAGE_URL, `${PAGE_URL}?ref=newsletter&id=42#reach-us`, 'https://deploy-preview-1--example.netlify.app/secure-tips/?x=1#reach-us'];
+    for (const href of ARRIVED) {
+      for (const clipboard of [undefined, async () => { throw new Error('denied'); }]) {
+        const f = load({ href, clipboard });
+        await f.context.shareThisPage();
+        assert.equal(f.status(), `Sharing is not available here. Copy this link: ${PAGE_URL}`, href);
+        const region = f.document.getElementById('share-status');
+        assert.doesNotMatch(region.innerHTML, /[?#]|newsletter|netlify|ref=|reach-us/, 'no query, fragment or other host is shown');
+        const link = region.querySelector('.tips-share-url');
+        assert.equal(link.textContent, PAGE_URL);
+        assert.equal(link.tagName.toLowerCase(), 'span', 'plain selectable text, not a link that could be followed with a referrer');
+        assert.equal(f.selected.length, 1, 'the address is selected for the reader');
+        assert.ok(f.selected[0] === link, 'and it is the canonical address that is selected');
+        assert.equal(f.prompts.length, 0, 'no blocking prompt');
+        assert.deepEqual(f.reads, []);
+      }
     }
+    assert.doesNotMatch(pageJs, /browser bar|address bar's URL|copy the URL from/i, 'the reader is never sent to the address bar');
+    assert.doesNotMatch(pageJs, /location\.(?:href|search|hash|pathname)|document\.URL|documentURI|baseURI/, 'the script never reads the current address');
+  },
+
+  async 'the link for manual copying stays until the reader dismisses it'() {
+    const open = async () => { const t = load(); await t.context.shareThisPage(); return t; };
+    const shown = `Sharing is not available here. Copy this link: ${PAGE_URL}`;
+    // It does not time out: a reader needs as long as it takes to copy it.
+    let t = await open();
+    t.pause(); t.pause();
+    assert.equal(t.status(), shown);
+    // A press on the message keeps it open and selects the address again.
+    const link = t.document.querySelector('#share-status .tips-share-url');
+    t.click(link);
+    assert.equal(t.status(), shown);
+    assert.equal(t.selected.length, 2);
+    assert.ok(t.selected[1] === link, 'the canonical address is selected again');
+    t.click(t.document.getElementById('share-status'));
+    assert.equal(t.status(), shown);
+    assert.ok(t.selected[2] === link);
+    // A click elsewhere closes it.
+    t.click(t.document.querySelector('main'));
+    assert.equal(t.status(), '');
+    // The press that opened it does not close it in the same breath.
+    t = await open();
+    t.click(t.document.querySelector('[data-action="shareThisPage"]'));
+    assert.equal(t.status(), shown);
+    // Escape closes it.
+    t = await open();
+    t.pause();
+    t.key('Escape');
+    assert.equal(t.status(), '');
+    // Sharing again replaces it with the new outcome.
+    const copied = [];
+    t = load({ clipboard: async url => { if (!copied.length && !t.allow) throw new Error('denied'); copied.push(url); } });
+    await t.context.shareThisPage();
+    assert.equal(t.status(), shown);
+    t.allow = true;
+    await t.context.shareThisPage();
+    assert.equal(t.status(), 'Link copied to clipboard.');
+    assert.deepEqual(copied, [PAGE_URL]);
+    assert.equal(t.document.querySelectorAll('#share-status .tips-share-url').length, 0);
+    // The new outcome is an ordinary status message again: a click elsewhere
+    // does not wipe it, and a click on it selects nothing.
+    const before = t.selected.length;
+    t.click(t.document.querySelector('main'));
+    t.click(t.document.getElementById('share-status'));
+    assert.equal(t.status(), 'Link copied to clipboard.');
+    assert.equal(t.selected.length, before);
   },
 
   'the page loads only the versioned script, never the legacy path'() {
