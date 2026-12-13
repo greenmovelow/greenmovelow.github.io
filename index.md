@@ -8,9 +8,24 @@ canonical: "https://restoring-democracy.org/"
 
 Independent investigative journalism based in Iowa, examining surveillance, immigration, education, elections, public money, and the institutions shaping democratic life.
 
-## Latest reporting
+## Latest Investigations
 
-[Browse Investigations](https://investigations.restoring-democracy.org/archive).
+Category: Surveillance & Technology
+
+### [Police Found a Des Moines Teen Safe. How Much Plate-Reader History Did They Need?](https://investigations.restoring-democracy.org/p/des-moines-teen-plate-reader-history)
+
+Dec. 3, 2026
+
+Police say plate readers and cellphone analysis helped identify a vehicle within hours. The teen was found safe that night. How far back investigators searched remains unclear.
+
+### More recent reporting
+
+-   [Nov. 30 — “Accountability” on Air. Silence on Veritas.](https://investigations.restoring-democracy.org/p/they-called-for-accountability-their)
+-   [Nov. 23 — Army’s Nearly $10 Million Iowa Lead-Azide Contract Leaves Cleanup Questions](https://investigations.restoring-democracy.org/p/armys-nearly-10-million-iowa-lead)
+-   [Nov. 16 — Beyond the Blue Wave: What Iowa’s Ballots Reveal](https://investigations.restoring-democracy.org/p/iowa-2026-election-willems-bird-split-ticket-voting)
+-   [Oct. 29 — Four of Every Five Dollars in Bird’s 2026 AG Campaign Come From RAGA](https://investigations.restoring-democracy.org/p/four-of-every-five-dollars-in-birds)
+
+[Browse all investigations →](https://investigations.restoring-democracy.org/archive)
 
 ## Signature Investigations
 
