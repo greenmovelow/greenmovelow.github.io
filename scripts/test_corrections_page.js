@@ -57,6 +57,7 @@ const actionsJs = read('assets', 'js', 'actions.js');
 
 const SIGNAL_USERNAME = 'restoredemocracy.01';
 const COMPLIANCE = 'compliance@restoring-democracy.org';
+const DESCRIPTION = 'How Restoring Democracy’s Promise corrects factual errors, clarifies reporting, documents data revisions, and maintains a public corrections log.';
 const SECTIONS = [
   ['purpose', 'Purpose'],
   ['definitions', 'Corrections, Clarifications, and Updates'],
@@ -246,6 +247,10 @@ const tests = {
     assert.equal(text(page.querySelector('title')), PAGE_TITLE);
     assert.equal(page.querySelector('link[rel="canonical"]').getAttribute('href'), PAGE_URL);
     assert.equal(meta('meta[property="og:url"]'), PAGE_URL);
+    for (const sel of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+      assert.equal(meta(sel), DESCRIPTION, sel);
+    }
+    assert.doesNotMatch(pageHtml, /stealth edits/i, 'the old slogan is gone from the metadata too');
     assert.equal(page.querySelector('link[rel="alternate"][type="text/markdown"]').getAttribute('href'), '/corrections/index.md');
     const data = [...page.querySelectorAll('script[type="application/ld+json"]')].map(s => JSON.parse(s.textContent));
     const org = data.find(d => d['@type'] === 'NewsMediaOrganization');
@@ -264,10 +269,8 @@ const tests = {
     assert.equal(h1.getAttribute('class'), privacy.querySelector('header.home-masthead h1').getAttribute('class'));
     const paras = [...masthead.querySelectorAll('p')];
     assert.equal(text(paras[0]), 'How we correct errors, clarify reporting, and document significant revisions.');
-    assert.match(text(paras[1]), /^Effective Date: February 10, 2026 · Policy Updated: [A-Z][a-z]+ \d{1,2}, 2026$/);
-    const [effective, updated] = [...paras[1].querySelectorAll('time')].map(t => t.getAttribute('datetime'));
-    assert.equal(effective, '2026-02-10');
-    assert.ok(updated >= '2026-12-12', 'the revision date is this revision\'s');
+    assert.equal(text(paras[1]), 'Effective Date: February 10, 2026 · Policy Updated: December 13, 2026');
+    assert.deepEqual([...paras[1].querySelectorAll('time')].map(t => t.getAttribute('datetime')), ['2026-02-10', '2026-12-13']);
     assert.equal(paras[1].getAttribute('class'), 'policy-dates');
     assert.doesNotMatch(text(masthead), /October 28|Last Updated/, 'the log date is not presented as the policy date');
   },
@@ -492,6 +495,8 @@ const tests = {
     }
     assert.ok(markdown.includes('It is not yet a complete inventory of earlier corrections.'));
     assert.ok(markdown.includes('For sensitive information, use Signal.'));
+    assert.ok(markdown.includes(`description: "${DESCRIPTION}"`));
+    assert.ok(markdown.includes('Policy Updated: December 13, 2026'));
     assert.doesNotMatch(markdown, /Skip to main content|Share this page|Back to top|Browse Investigations|Subscribe/i);
   },
 };

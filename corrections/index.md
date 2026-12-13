@@ -1,6 +1,6 @@
 ---
 title: "Corrections & Updates | Restoring Democracy's Promise"
-description: "How Restoring Democracy's Promise handles corrections, clarifications, updates, and data revisions. We don’t do stealth edits. We publish clear editor’s notes and protect source confidentiality."
+description: "How Restoring Democracy’s Promise corrects factual errors, clarifies reporting, documents data revisions, and maintains a public corrections log."
 canonical: "https://restoring-democracy.org/corrections/"
 ---
 
@@ -8,7 +8,7 @@ canonical: "https://restoring-democracy.org/corrections/"
 
 How we correct errors, clarify reporting, and document significant revisions.
 
-Effective Date: February 10, 2026  ·  Policy Updated: December 12, 2026
+Effective Date: February 10, 2026  ·  Policy Updated: December 13, 2026
 
 ## Our Commitment to Accuracy
 
