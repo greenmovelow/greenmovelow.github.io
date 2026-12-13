@@ -14,6 +14,10 @@ ROOT = Path(__file__).resolve().parent.parent
 # routes here before publishing them.
 EXCLUDED_PREFIXES: dict[str, str] = {
     "secure-tips/": "source-contact and source-intake pages",
+    # The security policy is read by researchers who may be reporting a
+    # live vulnerability; like Secure Tips, it carries no readership
+    # analytics (approved December 2026).
+    "security-policy/": "security-reporting page; analytics deliberately excluded",
     "resources/reference/records/status/": "restricted-status pages with script-src 'none'",
     "go/": "redirect-only and forwarding pages",
     "_handoff/": "editorial handoff prototypes; source material, not published routes",

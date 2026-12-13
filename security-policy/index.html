@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+  <!-- Reader privacy, as on Secure Tips: no request or navigation that
+       starts on this page carries a Referer header, so no other site learns
+       that a reader came from the security policy. -->
+  <meta name="referrer" content="no-referrer">
   <link rel="preload" href="/assets/fonts/inter-v20-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/lora-v37-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -30,16 +34,17 @@
   <meta name="theme-color" content="#24473e">
 
   <title>Security &amp; Vulnerability Disclosure Policy | Restoring Democracy's Promise</title>
-  <meta name="description" content="How to report a security vulnerability to Restoring Democracy's Promise. Our coordinated disclosure policy: scope, safe harbor, researcher guidelines, and what to expect.">
+  <meta name="description" content="How to report security vulnerabilities to Restoring Democracy’s Promise, including research guidelines, scope, safe harbor and coordinated disclosure.">
 
   <link rel="canonical" href="https://restoring-democracy.org/security-policy/" />
+  <link rel="alternate" type="text/markdown" href="/security-policy/index.md" title="Markdown version" />
   <meta name="robots" content="index,follow">
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Restoring Democracy's Promise" />
   <meta property="og:url" content="https://restoring-democracy.org/security-policy/" />
   <meta property="og:title" content="Security &amp; Vulnerability Disclosure Policy | Restoring Democracy's Promise" />
-  <meta property="og:description" content="How to report a security vulnerability to Restoring Democracy's Promise: scope, safe harbor, researcher guidelines, and what to expect." />
+  <meta property="og:description" content="How to report security vulnerabilities to Restoring Democracy’s Promise, including research guidelines, scope, safe harbor and coordinated disclosure." />
   <meta property="og:image" content="https://restoring-democracy.org/assets/og/Banner_RDP_Gen3_Gold_Aperture_1536.png" />
   <meta property="og:image:width" content="1536">
   <meta property="og:image:height" content="857">
@@ -49,7 +54,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://restoring-democracy.org/security-policy/" />
   <meta name="twitter:title" content="Security &amp; Vulnerability Disclosure Policy | Restoring Democracy's Promise" />
-  <meta name="twitter:description" content="How to report a security vulnerability to Restoring Democracy's Promise: scope, safe harbor, researcher guidelines, and what to expect." />
+  <meta name="twitter:description" content="How to report security vulnerabilities to Restoring Democracy’s Promise, including research guidelines, scope, safe harbor and coordinated disclosure." />
   <meta name="twitter:image" content="https://restoring-democracy.org/assets/og/Banner_RDP_Gen3_Gold_Aperture_1536.png" />
   <meta name="twitter:image:alt" content="Restoring Democracy's Promise preview card on a green background">
 
@@ -59,9 +64,12 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "Security & Vulnerability Disclosure Policy | Restoring Democracy's Promise",
+        "name": "Security & Vulnerability Disclosure",
+        "headline": "Security & Vulnerability Disclosure",
         "url": "https://restoring-democracy.org/security-policy/",
-        "description": "Coordinated vulnerability disclosure policy for Restoring Democracy's Promise: how to report, scope, safe harbor, and researcher guidelines.",
+        "description": "How to report security vulnerabilities to Restoring Democracy’s Promise, including research guidelines, scope, safe harbor and coordinated disclosure.",
+        "datePublished": "2026-06-14",
+        "dateModified": "2026-12-13",
         "isPartOf": {
           "@type": "WebSite",
           "name": "Restoring Democracy's Promise",
@@ -94,308 +102,432 @@
 
   <link rel="stylesheet" href="/assets/css/styles.css">
 
-
   <style>
-    .badge {
-      display: inline-block; font-size: 0.65rem; letter-spacing: 0.1em;
-      text-transform: uppercase; font-weight: 700; padding: 0.3rem 0.65rem; border-radius: 999px;
+    /* Security Policy page styles. /assets/css/styles.css is left untouched:
+       HTML and CSS are cached separately, so everything this markup needs
+       beyond the stylesheet already deployed is defined here and travels
+       with the page. The header, masthead, footer and reading-surface rules
+       are the AI Use and Privacy Policy pages' own (same class names, same
+       values); scripts/test_security_policy_page.js fails if they drift. */
+
+    /* ── Shared with the homepage: header ── */
+    /* Header: the official gold wordmark (shutter and RDP lettering in one
+       image, 3:1), cropped from /assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png
+       and drawn at the homepage's size: 120x40, and 132x44 from 1180px. Here
+       the whole mark is one link to the homepage. The homepage alone splits
+       it into a shutter button and a lettering link. */
+    .site-wordmark { display: block; height: 2.5rem; width: auto; max-width: none; }
+    @media (min-width: 1180px) { .site-wordmark { height: 2.75rem; } }
+    /* Desktop nav: labels never wrap. From 1024px to 1179px the full nav only
+       just fits beside the wordmark, so it runs slightly tighter there. */
+    .home-nav > * { white-space: nowrap; flex-shrink: 0; }
+    @media (min-width: 1024px) and (max-width: 1179.98px) {
+      .home-nav { gap: .75rem; }
+      .home-nav .nav-link { font-size: .8125rem; }
     }
-    .policy-list { margin: 0; padding: 0; list-style: none; }
-    .policy-list li { position: relative; padding-left: 1.6rem; margin-bottom: 0.85rem; line-height: 1.6; }
-    .policy-list li::before {
-      content: ''; position: absolute; left: 0; top: 0.55rem; width: 0.5rem; height: 0.5rem;
-      border-radius: 999px; background: #D4AF37;
+
+    /* ── Shared with the homepage: masthead ── */
+    /* Masthead: the publication name sits directly under the header bar. */
+    .home-masthead { padding-top: 1.25rem; padding-bottom: 1.75rem; }
+    .home-masthead h1 { text-wrap: balance; }
+    .home-masthead p { margin-top: .75rem; line-height: 1.375; }
+    @media (min-width: 768px) {
+      .home-masthead { padding-top: 2.25rem; padding-bottom: 2.5rem; }
+      .home-masthead p { margin-top: 1rem; line-height: 1.625; }
     }
-    .policy-list.dark li { color: #e4d5b9; }
-    .mono-label { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* ── Shared with the homepage: footer ── */
+    .home-footer { border-color: rgba(255, 255, 255, .1); }
+    .footer-rule { border-top: 1px solid rgba(255, 255, 255, .1); }
+    .footer-muted { color: rgba(246, 247, 248, .8); }
+    .footer-hover { transition: color .15s; }
+    .footer-hover:hover { color: #F6F7F8; text-decoration: underline; text-underline-offset: 4px; }
+    .footer-contact-link { text-decoration: underline; text-decoration-color: rgba(246, 247, 248, .5); text-underline-offset: 4px; transition: text-decoration-color .15s; }
+    .footer-contact-link:hover { text-decoration-color: #F6F7F8; }
+
+    /* ── Reading surface: the Privacy Policy's rules ── */
+    /* Masthead: the two policy dates, small, under the introduction. */
+    .home-masthead p.policy-dates { margin-top: .625rem; font-size: .8125rem; line-height: 1.5; color: rgba(246, 247, 248, .85); }
+    @media (min-width: 768px) { .home-masthead p.policy-dates { margin-top: .75rem; font-size: .875rem; } }
+    .policy-dates span { white-space: nowrap; }
+
+    /* Reading column: one long-form column of about 70 to 80 characters,
+       on warm paper, with hairlines between the numbered sections. */
+    .policy-body { padding-bottom: 3rem; }
+    .policy-col { max-width: 42rem; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
+    .policy-body h2 { font-family: 'Lora', Georgia, Cambria, 'Times New Roman', serif; font-weight: 700; font-size: 1.375rem; line-height: 1.3; color: #24473e; text-wrap: balance; }
+    .policy-body h3 { font-family: 'Lora', Georgia, Cambria, 'Times New Roman', serif; font-weight: 700; font-size: 1.125rem; line-height: 1.35; color: #24473e; margin-top: 1.75rem; }
+    .policy-body h4 { font-size: 1rem; line-height: 1.4; font-weight: 700; color: #161616; margin-top: 1.5rem; }
+    .policy-body p, .policy-body li, .policy-body dd { font-size: 1rem; line-height: 1.7; color: #334155; overflow-wrap: break-word; }
+    .policy-body p { margin-top: 1rem; }
+    .policy-body h2 + p, .policy-body h3 + p, .policy-body h4 + p { margin-top: .75rem; }
+    .policy-body ul { list-style: disc; margin-top: .875rem; padding-left: 1.25rem; }
+    .policy-body h3 + ul, .policy-body h4 + ul { margin-top: .625rem; }
+    .policy-body li + li { margin-top: .625rem; }
+    .policy-body li::marker { color: #5b6b66; }
+    .policy-body strong { color: #161616; font-weight: 600; }
+    .policy-body code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .875em; background: #f1ede4; border-radius: .1875rem; padding: .0625rem .3125rem; overflow-wrap: anywhere; }
+    .policy-body a { color: #2d5c4f; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(45, 92, 79, .45); text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; transition: color .15s, text-decoration-color .15s; }
+    .policy-body a:hover { color: #24473e; text-decoration-color: #24473e; }
+    @media (min-width: 768px) {
+      .policy-body { padding-bottom: 4rem; }
+      .policy-body h2 { font-size: 1.625rem; }
+      .policy-body p, .policy-body li, .policy-body dd { font-size: 1.0625rem; }
+    }
+    /* Headings reached from the contents or a shared link stop just below
+       the fixed header: the stylesheet's 68px scroll padding clears the
+       header, and this adds a little air. */
+    .policy-body [id] { scroll-margin-top: 1.25rem; }
+    .policy-section { border-top: 1px solid #d9d4c7; padding-top: 2rem; margin-top: 2rem; }
+    @media (min-width: 768px) { .policy-section { padding-top: 2.5rem; margin-top: 2.5rem; } }
+
+    /* Source-protection commitment: the Secure Tips callout, a green rule
+       and a light tint on the reading surface. */
+    .policy-callout { margin-top: 1.75rem; border-left: 3px solid #24473e; background: rgba(36, 71, 62, .07); padding: 1rem 1rem 1.125rem; }
+    .policy-callout h2 { font-size: 1.25rem; }
+    .policy-callout h3 { margin-top: 1.25rem; font-size: 1.0625rem; }
+    .policy-callout p { color: #161616; }
+    @media (min-width: 768px) {
+      .policy-callout { margin-top: 2.5rem; padding: 1.25rem 1.5rem 1.375rem; }
+      .policy-callout h2 { font-size: 1.375rem; }
+    }
+
+    /* Contents: a plain numbered list, two columns from 768px. */
+    .policy-toc { margin-top: 2rem; }
+    .policy-toc h2 { font-size: 1.125rem; }
+    .policy-toc ol { list-style: decimal; margin-top: .75rem; padding-left: 1.75rem; }
+    .policy-toc li { font-size: .9375rem; line-height: 1.45; padding: .25rem 0; break-inside: avoid; }
+    .policy-toc li::marker { color: #5b6b66; font-variant-numeric: tabular-nums; }
+    .policy-toc a { font-weight: 500; text-decoration-color: rgba(45, 92, 79, .3); }
+    @media (min-width: 768px) {
+      .policy-toc { margin-top: 2.5rem; }
+      .policy-toc ol { columns: 2; column-gap: 2.5rem; }
+      .policy-toc li { font-size: 1rem; }
+    }
+
+
+    /* ── Security Policy page only ── */
+    /* Security at a glance: the summary list inside the callout. */
+    .policy-callout ul { margin-top: .75rem; }
+    .policy-callout li { color: #161616; }
+
+    /* News tips go elsewhere: a plain bordered note under the summary, set
+       apart from it by its own label and border rather than by colour. */
+    .policy-notice { margin-top: 1rem; border: 1px solid #d9d4c7; background: #fff; padding: .875rem 1rem 1rem; }
+    .policy-notice p { margin-top: .25rem; }
+    .policy-notice p:first-child { margin-top: 0; }
+    @media (min-width: 768px) { .policy-notice { padding: 1rem 1.5rem 1.125rem; } }
+
+    /* In scope and out of scope: two labelled lists, told apart by their
+       headings rather than by colour. */
+    .policy-scope { margin-top: 1.5rem; padding-left: 1rem; border-left: 1px solid #d9d4c7; }
+    .policy-scope h3 { margin-top: 0; }
+    .policy-scope + .policy-scope { margin-top: 1.75rem; }
+
+    /* Closing note on revisions, with the related resources. */
+    .policy-related { margin-top: 2.5rem; border-top: 1px solid #d9d4c7; padding-top: 1.5rem; }
+    .policy-related h2 { font-size: 1.125rem; }
+
+    /* Share feedback for the header share controls: a short status line that
+       is always in the accessibility tree and only visible while it has text. */
+    .share-toast { position: fixed; left: 50%; bottom: 1.25rem; z-index: 60; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 6rem); padding: .625rem 1rem; border-radius: .5rem; background: #24473e; color: #F6F7F8; font-size: .875rem; line-height: 1.4; text-align: center; box-shadow: 0 4px 16px rgba(0, 0, 0, .2); transition: opacity .2s; }
+    .share-toast:empty { opacity: 0; padding: 0; box-shadow: none; pointer-events: none; }
+
+    /* Back to top: the shared control, without its gold arrow and border. */
+    .back-to-top { color: #F6F7F8; border-color: rgba(246, 247, 248, .35); }
+    .back-to-top:hover { border-color: #F6F7F8; }
+
+    /* Keyboard focus: the site-wide gold ring stays in the header; it is too
+       faint on warm paper, and near-white reads best on green. */
+    main :focus-visible, .back-to-top:focus-visible { outline: 2px solid #24473e; outline-offset: 3px; }
+    main .on-green :focus-visible, footer :focus-visible { outline: 2px solid #F6F7F8; outline-offset: 3px; }
+    /* The share fallback's canonical address: one tap selects all of it. */
+    .share-toast .share-url { display: block; margin-top: .25rem; font-weight: 600; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+    @media print {
+      .nav-bar, .mobile-menu, .back-to-top, .share-toast { display: none !important; }
+      .policy-body a { color: #161616; }
+    }
   </style>
 
+  <script src="/assets/js/actions.js" defer></script>
 </head>
 <body class="bg-brand-cream text-brand-offblack font-sans antialiased">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <nav class="nav-bar fixed top-0 left-0 right-0 z-50 bg-brand-green-dark" role="navigation" aria-label="Main navigation">
+  <!-- Header: the AI Use and Privacy Policy pages' header (the homepage's
+       header with the wordmark as one home link and an inert closed mobile
+       menu). scripts/test_security_policy_page.js compares them. -->
+  <nav class="nav-bar fixed top-0 left-0 right-0 z-50 bg-brand-green-dark"
+       role="navigation" aria-label="Main navigation">
     <div class="max-w-7xl mx-auto px-4 lg:px-6">
       <div class="flex items-center justify-between h-16 lg:h-[68px]">
-        <a href="/" class="flex items-center gap-3 flex-shrink-0 group">
-          <img id="main-logo" width="40" height="40" src="/assets/Square_logo_transparent.png" alt="Restoring Democracy's Promise home" class="h-9 w-9 lg:h-10 lg:w-10 drop-shadow-md">
-          <span class="text-brand-gold font-serif font-bold text-base lg:text-lg tracking-tight group-hover:text-brand-orange transition-colors leading-tight">RDP</span>
+
+        <!-- Official horizontal wordmark as a single home link: a tap anywhere
+             on the mark, shutter or lettering, goes to the homepage. -->
+        <a href="/" class="site-brand flex items-center flex-shrink-0 drop-shadow-md">
+          <picture>
+            <source type="image/webp"
+                    srcset="/assets/rdp-wordmark-gold-header-240.webp 240w, /assets/rdp-wordmark-gold-header-360.webp 360w"
+                    sizes="(min-width:1180px) 132px, 120px">
+            <img src="/assets/rdp-wordmark-gold-header-240.png"
+                 alt="Restoring Democracy's Promise home"
+                 width="240" height="80" decoding="async" class="site-wordmark">
+          </picture>
         </a>
-        <div class="hidden lg:flex items-center gap-5">
-          <a href="/#investigations" class="nav-link text-brand-sand text-sm">Investigations</a>
-          <a href="/analytics/" class="nav-link text-brand-sand text-sm">Analytics</a>
-          <a href="/about/" class="nav-link text-brand-sand text-sm">About</a>
-          <a href="/team/" class="nav-link text-brand-sand text-sm">Team</a>
-          <a href="/#standards" class="nav-link text-brand-sand text-sm">Standards</a>
-          <a href="https://investigations.restoring-democracy.org" target="_blank" rel="noopener noreferrer" class="nav-link text-brand-sand text-sm whitespace-nowrap">Browse Investigations</a>
-          <a href="/secure-tips/" class="nav-link text-brand-sand text-sm">Secure Tips</a>
-          <a href="https://investigations.restoring-democracy.org/subscribe" class="ml-2 bg-brand-gold text-brand-offblack text-sm font-bold py-2 px-5 rounded-full hover:bg-brand-orange transition-all duration-200 shadow-md">Subscribe</a>
+
+        <div class="home-nav hidden lg:flex items-center gap-6">
+          <a href="/journalism/"       class="nav-link text-brand-sand text-sm">Key Investigations</a>
+          <a href="/analytics/"       class="nav-link text-brand-sand text-sm">Analytics</a>
+          <a href="/about/"           class="nav-link text-brand-sand text-sm">About</a>
+          <a href="/team/"            class="nav-link text-brand-sand text-sm">Team</a>
+          <a href="/#standards"       class="nav-link text-brand-sand text-sm">Standards</a>
+          <a href="https://investigations.restoring-democracy.org"
+             class="nav-link text-brand-gold text-sm font-semibold inline-flex items-center gap-1">
+            Browse Investigations
+            <svg width="11" height="11" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a href="https://investigations.restoring-democracy.org/feed"
+             aria-label="RSS feed" title="RSS feed"
+             class="p-1.5 rounded text-brand-sand/80 hover:text-brand-orange transition-colors">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.18 17.82a2.18 2.18 0 1 0 0-4.36 2.18 2.18 0 0 0 0 4.36ZM4 11.06A8.94 8.94 0 0 1 12.94 20h-2.4A6.54 6.54 0 0 0 4 13.46v-2.4Zm0-4.06A13 13 0 0 1 17 20h-2.4A10.6 10.6 0 0 0 4 9.4V7Z"/></svg>
+          </a>
+          <a href="/secure-tips/"    class="nav-link text-brand-sand text-sm">Secure Tips</a>
+          <button data-action="shareThisPage" title="Share this page"
+                  class="p-2 rounded-md text-brand-sand/80 hover:text-brand-gold transition-colors"
+                  aria-label="Share this page">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+          <a href="https://investigations.restoring-democracy.org/subscribe"
+             class="ml-1 bg-brand-gold text-brand-offblack text-xs font-bold py-2 px-4 rounded-full
+                    hover:bg-brand-orange transition-all duration-200 shadow-md tracking-wide uppercase">
+            Subscribe
+          </a>
         </div>
-        <button id="mobile-toggle" class="lg:hidden p-2 text-brand-sand hover:text-brand-gold transition" aria-label="Toggle menu" aria-expanded="false">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+
+        <button id="mobile-toggle"
+                class="lg:hidden p-2 text-brand-sand hover:text-brand-gold transition"
+                aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="w-6 h-6" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
         </button>
       </div>
     </div>
-    <div id="mobile-menu" class="mobile-menu lg:hidden bg-brand-green-dark border-t border-brand-gold/10">
-      <div class="max-w-7xl mx-auto px-4 py-3 space-y-1">
-        <a href="/#investigations" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Investigations</a>
-        <a href="/analytics/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Analytics</a>
-        <a href="/about/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">About</a>
-        <a href="/team/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Team</a>
-        <a href="/#standards" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Standards</a>
-        <a href="https://investigations.restoring-democracy.org" target="_blank" rel="noopener noreferrer" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Browse Investigations ↗</a>
+
+    <div id="mobile-menu" inert aria-hidden="true"
+         class="mobile-menu lg:hidden bg-brand-green-dark border-t border-brand-gold/10">
+      <div class="max-w-7xl mx-auto px-4 py-3 space-y-0.5">
+        <a href="/journalism/"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Key Investigations</a>
+        <a href="/analytics/"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Analytics</a>
+        <a href="/about/"         class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">About</a>
+        <a href="/team/"          class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Team</a>
+        <a href="/#standards"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Standards</a>
+        <a href="https://investigations.restoring-democracy.org"
+           class="block py-2.5 px-3 text-brand-gold hover:text-brand-sand text-sm font-semibold rounded transition">Browse Investigations &#8599;</a>
         <a href="/secure-tips/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Secure Tips</a>
-        <div class="pt-2 pb-1"><a href="https://investigations.restoring-democracy.org/subscribe" class="block text-center bg-brand-gold text-brand-offblack text-sm font-bold py-2.5 px-5 rounded-full">Subscribe</a></div>
+        <button data-action="shareThisPage"
+                class="w-full text-left py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">
+          Share This Page
+        </button>
+        <div class="pt-2 pb-1">
+          <a href="https://investigations.restoring-democracy.org/subscribe"
+             class="block text-center bg-brand-gold text-brand-offblack text-sm font-bold py-2.5 px-5 rounded-full">
+            Subscribe
+          </a>
+        </div>
       </div>
     </div>
   </nav>
-  <div class="h-16 lg:h-[68px]"></div>
+  <div class="h-16 lg:h-[68px]" aria-hidden="true"></div>
 
-  <header class="hero-section text-center pt-16 pb-24 md:pt-24 md:pb-32 lg:pt-28 lg:pb-36 px-4">
-    <div class="hero-grain"></div>
-    <div class="relative max-w-4xl mx-auto z-10">
-      <picture>
-        <source srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.webp" type="image/webp">
-        <img src="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png" width="1536" height="857" decoding="async" alt="Restoring Democracy's Promise logo" class="mx-auto mb-6 h-20 md:h-24 w-auto drop-shadow-2xl hero-enter hero-d1">
-      </picture>
-      <p class="mono-label text-brand-gold/80 text-xs md:text-sm tracking-[0.2em] uppercase hero-enter hero-d1">Responsible Disclosure</p>
-      <h1 class="mt-3 font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-brand-gold tracking-tight leading-[1.1] hero-enter hero-d2">Security &amp; Vulnerability Disclosure Policy</h1>
-      <div class="rule-gold max-w-24 mx-auto mt-6 mb-5 hero-enter hero-d2"></div>
-      <p class="text-xl md:text-2xl text-brand-orange italic font-semibold hero-enter hero-d3">Coordinated disclosure for security researchers acting in good faith.</p>
-      <p class="mt-5 text-base md:text-lg text-brand-sand leading-relaxed max-w-3xl mx-auto hero-enter hero-d3">If you believe you have found a security vulnerability in our systems, we want to hear from you. This policy explains how to report it, what is in scope, and the protections we extend to researchers who follow it.</p>
-      <div class="mt-10 hero-enter hero-d4" aria-live="polite">
-        <button id="share-policy" type="button" class="inline-flex items-center gap-2 rounded-full border border-brand-gold/40 bg-brand-green-dark/55 px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-brand-sand hover:border-brand-gold hover:text-brand-gold transition-colors duration-200">
-          <span aria-hidden="true">🔗</span>
-          Share this page
-        </button>
-        <p id="share-status" class="mt-2 min-h-[1.25rem] text-xs text-brand-sand/80"></p>
-      </div>
+  <!-- Masthead: text only, on the homepage's solid green. -->
+  <header class="home-masthead bg-brand-green-dark px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-sand tracking-tight leading-tight">Security &amp; Vulnerability Disclosure</h1>
+      <p class="text-base md:text-lg text-brand-white max-w-2xl mx-auto">How to report security vulnerabilities affecting Restoring Democracy’s Promise and coordinate their disclosure.</p>
+      <p class="policy-dates"><span>Effective Date: <time datetime="2026-06-14">June 14, 2026</time></span> &nbsp;·&nbsp; <span>Last Updated: <time datetime="2026-12-13">December 13, 2026</time></span></p>
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1" class="policy-body">
+    <div class="policy-col">
+      <section class="policy-callout" aria-labelledby="at-a-glance">
+        <h2 id="at-a-glance">Security at a Glance</h2>
+        <p>Restoring Democracy’s Promise welcomes good-faith security research that helps protect our readers, sources and systems.</p>
+        <ul>
+          <li>Report vulnerabilities to <!--email_off--><a href="mailto:security@restoring-democracy.org">security@restoring-democracy.org</a><!--/email_off-->.</li>
+          <li>Research must remain within the <a href="#scope">scope</a> of this policy.</li>
+          <li>We typically acknowledge credible reports within a few business days.</li>
+          <li>Stop immediately if you encounter confidential or personal information.</li>
+          <li>We do not operate a paid bug-bounty program.</li>
+        </ul>
+      </section>
 
-    <!-- Commitment -->
-    <section class="py-16 md:py-20 bg-brand-green-dark">
-      <div class="max-w-4xl mx-auto px-4 reveal">
-        <div class="mission-card rounded-xl p-7 md:p-10">
-          <span class="badge bg-brand-orange text-brand-offblack mb-4">Our Commitment</span>
-          <p class="text-brand-sand text-base md:text-lg leading-relaxed">Restoring Democracy's Promise depends on the integrity of its systems and the trust of its readers and sources. We welcome good-faith security research and treat every credible report seriously. This page explains how to report a security vulnerability in our systems, what you can expect from us in return, and the protections we extend to researchers who act in good faith.</p>
-          <div class="mt-6 rounded-lg border border-brand-gold/30 bg-brand-green-darker/50 p-5">
-            <p class="text-brand-sand text-sm md:text-base leading-relaxed"><span class="font-bold text-brand-gold">This channel is for security vulnerabilities only.</span> If you have confidential information or documents for an investigation, do <em>not</em> use this page. Please use our <a href="/secure-tips/" class="text-brand-orange hover:text-brand-gold underline decoration-dotted underline-offset-2 transition">Secure Tips</a> channel, which is designed to protect sources.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+      <aside class="policy-notice" aria-labelledby="news-tips">
+        <p id="news-tips"><strong>Reporting a confidential news tip?</strong></p>
+        <p>For documents, firsthand information or confidential material related to an investigation, use our <a href="/secure-tips/">Secure Tips</a> page.</p>
+      </aside>
 
-    <!-- How to report -->
-    <section class="py-16 md:py-20 bg-brand-cream">
-      <div class="max-w-4xl mx-auto px-4">
-        <div class="mb-9 reveal">
-          <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-green-dark">How to Report</h2>
-          <p class="mt-3 text-base md:text-lg text-slate-600 leading-relaxed">Send security reports by email to <a href="mailto:security@restoring-democracy.org" class="text-brand-green font-semibold hover:text-brand-green-dark underline decoration-dotted underline-offset-2">security@restoring-democracy.org</a>. The authoritative, machine-readable list of contacts is published in our <a href="/.well-known/security.txt" class="text-brand-green font-semibold hover:text-brand-green-dark underline decoration-dotted underline-offset-2">security.txt</a>.</p>
-        </div>
-        <div class="section-card p-7 md:p-8 reveal">
-          <p class="text-slate-700 text-base leading-relaxed mb-4">To help us validate and resolve the issue quickly, please include where you can:</p>
-          <ul class="policy-list text-slate-700 text-base">
-            <li>The affected URL, page, or component.</li>
-            <li>A clear description of the issue and its potential impact.</li>
-            <li>Step-by-step instructions to reproduce it.</li>
-            <li>A proof of concept, screenshots, or relevant request/response details.</li>
-            <li>How you would like to be credited, or whether you prefer to remain anonymous.</li>
-          </ul>
-          <p class="mt-5 text-slate-600 text-sm leading-relaxed">Please report promptly after discovery and give us a reasonable opportunity to respond before any public disclosure. If your report contains sensitive details and you require encryption, say so in a first contact and we will arrange a secure channel.</p>
-        </div>
-      </div>
-    </section>
+      <nav class="policy-toc" aria-labelledby="toc-heading">
+        <h2 id="toc-heading">Table of Contents</h2>
+        <ol>
+          <li><a href="#how-to-report">How to Report a Vulnerability</a></li>
+          <li><a href="#scope">Scope</a></li>
+          <li><a href="#safe-harbor">Safe Harbor</a></li>
+          <li><a href="#guidelines">Guidelines for Researchers</a></li>
+          <li><a href="#source-protection">Protecting Sources and Confidential Information</a></li>
+          <li><a href="#what-to-expect">What to Expect From Us</a></li>
+          <li><a href="#non-qualifying">Reports That Usually Do Not Qualify</a></li>
+        </ol>
+      </nav>
 
-    <!-- Scope -->
-    <section class="py-16 md:py-20 bg-brand-cream border-t border-slate-200/80">
-      <div class="max-w-5xl mx-auto px-4">
-        <div class="text-center mb-10 reveal">
-          <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-green-dark">Scope</h2>
-          <p class="mt-3 text-base md:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">This policy covers the systems we operate directly. Services we rely on but do not control are handled by their own providers.</p>
-        </div>
-        <div class="grid gap-5 md:grid-cols-2 reveal">
-          <div class="section-card p-6 md:p-7 border-2 border-brand-green/20">
-            <span class="badge bg-brand-green text-brand-white mb-3">In Scope</span>
-            <ul class="policy-list text-slate-700 text-sm md:text-base">
-              <li>The public website at <span class="font-semibold">restoring-democracy.org</span>, including its exhibits and infographics.</li>
-              <li>Our published static assets and configuration served from that domain.</li>
-            </ul>
-          </div>
-          <div class="section-card p-6 md:p-7">
-            <span class="badge bg-brand-orange text-brand-offblack mb-3">Out of Scope</span>
-            <ul class="policy-list text-slate-700 text-sm md:text-base">
-              <li><span class="font-semibold">investigations.restoring-democracy.org</span> — our newsletter and articles are hosted by Substack; report issues there to Substack.</li>
-              <li><span class="font-semibold">Third-party platforms</span> we rely on — including Cloudflare, Netlify, Substack, Zoho Mail, Tally, and GitHub. Report vulnerabilities in those services to the respective provider.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+      <section class="policy-section" aria-labelledby="how-to-report">
+        <h2 id="how-to-report">How to Report a Vulnerability</h2>
+        <p>Email security reports to <!--email_off--><a href="mailto:security@restoring-democracy.org">security@restoring-democracy.org</a><!--/email_off-->. Our <a href="/.well-known/security.txt">security.txt</a> file is the authoritative, machine-readable list of contacts.</p>
+        <p>To help us validate and resolve the issue, include where you can:</p>
+        <ul>
+          <li>The affected URL, page or component.</li>
+          <li>A clear description of the issue and its potential impact.</li>
+          <li>Step-by-step instructions to reproduce it.</li>
+          <li>A proof of concept, screenshots or relevant request and response details.</li>
+          <li>How you would like to be credited, or whether you prefer to remain anonymous.</li>
+        </ul>
+        <p>Report promptly after discovery, and give us a reasonable opportunity to respond before any public disclosure. If your report contains sensitive details and you require encryption, say so in your first message and we will arrange a secure channel.</p>
+      </section>
 
-    <!-- Safe harbor -->
-    <section class="py-16 md:py-20 bg-brand-green">
-      <div class="max-w-4xl mx-auto px-4 reveal">
-        <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-gold text-center mb-10">Safe Harbor</h2>
-        <div class="mission-card rounded-xl p-7 md:p-10">
-          <p class="text-brand-sand text-base md:text-lg leading-relaxed">We will not pursue or support legal action against researchers who, in good faith, discover and report vulnerabilities in accordance with this policy. We consider security research conducted consistent with these guidelines to be authorized, and we will work with you to understand and resolve the issue promptly.</p>
-          <p class="mt-5 text-brand-sand text-base md:text-lg leading-relaxed">If a third party initiates legal action against you for activity carried out in good-faith compliance with this policy, we will make it known that your conduct was authorized. If you are ever unsure whether a specific action is permitted, ask us first.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Guidelines -->
-    <section class="py-16 md:py-20 bg-brand-cream">
-      <div class="max-w-5xl mx-auto px-4">
-        <div class="text-center mb-10 reveal">
-          <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-green-dark">Guidelines for Researchers</h2>
-          <p class="mt-3 text-base md:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">Good-faith research protects our readers and sources as much as our systems. We ask that you follow these rules of engagement.</p>
-        </div>
-        <div class="grid gap-5 md:grid-cols-3 reveal">
-          <div class="approach-card p-6">
-            <h3 class="font-serif text-lg font-bold text-brand-green-dark">Do no harm</h3>
-            <p class="mt-3 text-slate-700 text-sm leading-relaxed">Avoid privacy violations, data loss, and service disruption. Access only data that belongs to you or to test accounts you control — never access, modify, or destroy anyone else's data.</p>
-          </div>
-          <div class="approach-card p-6">
-            <h3 class="font-serif text-lg font-bold text-brand-green-dark">No disruptive testing</h3>
-            <p class="mt-3 text-slate-700 text-sm leading-relaxed">Do not run denial-of-service tests, high-volume automated scanning, brute-force attacks, spam, social engineering of our staff or readers, or any attempt at physical access to our infrastructure.</p>
-          </div>
-          <div class="approach-card p-6">
-            <h3 class="font-serif text-lg font-bold text-brand-green-dark">Coordinate disclosure</h3>
-            <p class="mt-3 text-slate-700 text-sm leading-relaxed">Give us a reasonable opportunity to remediate before disclosing publicly, coordinate timing with us, and comply with all applicable laws throughout your research.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- What to expect -->
-    <section class="py-16 md:py-20 bg-white border-y border-slate-200">
-      <div class="max-w-4xl mx-auto px-4 reveal">
-        <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-green-dark text-center mb-3">What to Expect From Us</h2>
-        <p class="text-center text-slate-600 text-base md:text-lg max-w-2xl mx-auto mb-9 leading-relaxed">We are an independent newsroom, not a large security team — but we take disclosure seriously and will engage with you directly.</p>
-        <div class="section-card p-7 md:p-8">
-          <ul class="policy-list text-slate-700 text-base">
-            <li>We will acknowledge credible reports as promptly as we can, typically within a few business days.</li>
-            <li>We will keep you reasonably informed as we validate the issue and work toward a fix.</li>
-            <li>With your permission, we are glad to credit your contribution publicly; if you prefer to stay anonymous, we will respect that.</li>
-            <li>We do not operate a paid bug-bounty program, but we genuinely value and acknowledge responsible disclosure.</li>
+      <section class="policy-section" aria-labelledby="scope">
+        <h2 id="scope">Scope</h2>
+        <p>This policy covers the systems we operate directly. Services we rely on but do not control are handled by their own providers.</p>
+        <div class="policy-scope">
+          <h3>In Scope</h3>
+          <ul>
+            <li>The public website at <strong>restoring-democracy.org</strong>, including its exhibits and infographics.</li>
+            <li>Our published static assets and configuration served from that domain.</li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <!-- Non-qualifying -->
-    <section class="py-16 md:py-20 bg-brand-cream">
-      <div class="max-w-4xl mx-auto px-4 reveal">
-        <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">Reports That Usually Do Not Qualify</h2>
-        <p class="mt-3 text-slate-600 text-base leading-relaxed mb-6">We operate a static, document-first website. The following generally are not treated as actionable on their own, absent a demonstrated, exploitable impact:</p>
-        <div class="section-card p-7 md:p-8">
-          <ul class="policy-list text-slate-700 text-base">
-            <li>Findings from automated scanners without a working proof of concept.</li>
-            <li>Missing or misconfigured security headers, or other best-practice recommendations, without a concrete exploit.</li>
-            <li>Rate-limiting or brute-force observations without demonstrated impact.</li>
-            <li>Clickjacking on pages without sensitive actions; self-XSS; or issues requiring unlikely user interaction or end-of-life browsers.</li>
-            <li>Social engineering, physical attacks, and denial-of-service.</li>
-            <li>Vulnerabilities in third-party platforms (see <span class="font-semibold">Scope</span>).</li>
+        <div class="policy-scope">
+          <h3>Out of Scope</h3>
+          <ul>
+            <li><strong>investigations.restoring-democracy.org</strong>: our newsletter and articles are hosted by Substack. Report issues there to Substack.</li>
+            <li><strong>Third-party platforms</strong> we rely on, including Cloudflare, Netlify, Substack, Zoho Mail, Tally and GitHub. Report vulnerabilities in those services to the respective provider.</li>
           </ul>
-          <p class="mt-5 text-slate-600 text-sm leading-relaxed">If you are unsure whether something qualifies, report it anyway and let us assess it. We would rather hear about a borderline issue than miss a real one.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Source protection -->
-    <section class="py-16 md:py-20 bg-brand-green-dark">
-      <div class="max-w-4xl mx-auto px-4 reveal">
-        <div class="mission-card rounded-xl p-7 md:p-10">
-          <span class="badge bg-brand-gold text-brand-offblack mb-4">Source Protection</span>
-          <p class="text-brand-sand text-base md:text-lg leading-relaxed">We are a newsroom. If, in the course of your research, you encounter anything that appears to be confidential source material, unpublished reporting, or personal data, stop immediately. Do not access, copy, or retain it, and notify us at once. Protecting sources is paramount, and we will treat that discretion as a core part of good-faith conduct.</p>
-        </div>
-      </div>
-    </section>
+      <section class="policy-section" aria-labelledby="safe-harbor">
+        <h2 id="safe-harbor">Safe Harbor</h2>
+        <p>We will not pursue or support legal action against researchers who, in good faith, discover and report vulnerabilities in accordance with this policy. We consider security research conducted consistent with these guidelines to be authorized, and we will work with you to understand and resolve the issue promptly.</p>
+        <p>If a third party initiates legal action against you for activity carried out in good-faith compliance with this policy, we will make it known that your conduct was authorized. If you are ever unsure whether a specific action is permitted, ask us first.</p>
+      </section>
 
-    <!-- Effective date / housekeeping -->
-    <section class="py-12 md:py-16 bg-white border-t border-slate-200">
-      <div class="max-w-4xl mx-auto px-4">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5 text-center md:text-left">
-          <div>
-            <p class="mono-label text-xs uppercase tracking-[0.14em] text-slate-400">Effective</p>
-            <p class="mt-1 text-slate-700 text-sm">June 14, 2026 &middot; We may revise this policy; the current version governs.</p>
-          </div>
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <a href="/.well-known/security.txt" class="inline-flex items-center gap-2 rounded-full border border-brand-green/30 px-5 py-2.5 text-sm font-semibold text-brand-green hover:bg-brand-green hover:text-white transition">security.txt</a>
-            <a href="/secure-tips/" class="inline-flex items-center gap-2 rounded-full bg-brand-green px-5 py-2.5 text-sm font-bold text-white shadow-md hover:bg-brand-green-dark transition">Secure Tips for Sources <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
+      <section class="policy-section" aria-labelledby="guidelines">
+        <h2 id="guidelines">Guidelines for Researchers</h2>
+        <p>Follow these rules when conducting research under this policy.</p>
+        <h3>Do No Harm</h3>
+        <p>Avoid privacy violations, data loss and service disruption. Access only data that belongs to you or to test accounts you control. Never access, modify or destroy anyone else’s data.</p>
+        <h3>No Disruptive Testing</h3>
+        <p>Do not run denial-of-service tests, high-volume automated scanning, brute-force attacks or spam. Do not attempt social engineering of our staff or readers, or any physical access to our infrastructure.</p>
+        <h3>Coordinate Disclosure</h3>
+        <p>Give us a reasonable opportunity to remediate before disclosing publicly, and coordinate timing with us. Comply with all applicable laws throughout your research.</p>
+      </section>
 
+      <section class="policy-section" aria-labelledby="source-protection">
+        <h2 id="source-protection">Protecting Sources and Confidential Information</h2>
+        <p>If you encounter confidential source material, unpublished reporting or personal information during your research, stop immediately. Do not access, copy, modify or retain the material. Notify us promptly without including sensitive information in your initial report.</p>
+        <p>Respecting these safeguards is an essential condition of good-faith research under this policy.</p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="what-to-expect">
+        <h2 id="what-to-expect">What to Expect From Us</h2>
+        <ul>
+          <li>We will acknowledge credible reports as promptly as we can, typically within a few business days.</li>
+          <li>We will keep you reasonably informed as we validate the issue and work toward a fix.</li>
+          <li>With your permission, we are glad to credit your contribution publicly. If you prefer to remain anonymous, we will respect that.</li>
+          <li>We do not operate a paid bug-bounty program, but we value and acknowledge responsible disclosure.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="non-qualifying">
+        <h2 id="non-qualifying">Reports That Usually Do Not Qualify</h2>
+        <p>Our website is static and document-first. The following are generally not treated as actionable on their own, absent a demonstrated, exploitable impact:</p>
+        <ul>
+          <li>Findings from automated scanners without a working proof of concept.</li>
+          <li>Missing or misconfigured security headers, or other best-practice recommendations, without a concrete exploit.</li>
+          <li>Rate-limiting or brute-force observations without demonstrated impact.</li>
+          <li>Clickjacking on pages without sensitive actions, self-XSS, or issues requiring unlikely user interaction or end-of-life browsers.</li>
+          <li>Social engineering, physical attacks and denial-of-service.</li>
+          <li>Vulnerabilities in third-party platforms (see <a href="#scope">Scope</a>).</li>
+        </ul>
+        <p>If you are unsure whether something qualifies, report it anyway and let us assess it. We would rather hear about a borderline issue than miss a real one.</p>
+      </section>
+
+      <aside class="policy-related" aria-labelledby="policy-updates">
+        <h2 id="policy-updates">Policy Updates</h2>
+        <p>We may revise this policy; the current version governs.</p>
+      </aside>
+    </div>
   </main>
 
+  <p id="share-status" class="share-toast" role="status" aria-live="polite"></p>
+
   <button id="back-to-top" class="back-to-top" aria-label="Back to top">
-    <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>
   </button>
 
-  <footer class="bg-brand-green-dark text-brand-sand border-t border-brand-gold/15 py-10 px-4">
+  <footer class="bg-brand-green-dark text-brand-white home-footer border-t py-12 px-4" role="contentinfo">
     <div class="max-w-6xl mx-auto">
+      <h2 class="sr-only">Site information</h2>
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
         <div class="md:col-span-1">
           <picture>
-            <source srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.webp" type="image/webp">
-            <img src="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png" width="1536" height="857" loading="lazy" decoding="async" class="h-10 w-auto mb-3" alt="Restoring Democracy's Promise logo">
+            <source srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_320.webp" type="image/webp">
+            <img src="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.png" loading="lazy" decoding="async" class="h-9 w-auto mb-3" alt="Restoring Democracy's Promise logo" width="1536" height="857">
           </picture>
-          <p class="font-serif text-sm italic text-brand-gold">Quantifying the Truth</p>
-          <p class="text-xs text-brand-sand/50 mt-0.5">Engineering Precision Journalism</p>
-          <p class="mt-3 text-xs text-brand-sand/40">Independent · Evidence-driven · Document-first</p>
+          <p class="font-serif text-xs italic footer-muted">Quantifying the Truth</p>
+          <p class="text-xs footer-muted mt-0.5">Engineering Precision Journalism</p>
         </div>
         <div>
-          <h4 class="text-xs uppercase tracking-wider font-bold text-brand-sand/70 mb-3">Investigations</h4>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Investigations</h3>
           <ul class="space-y-1.5 text-sm">
-            <li><a href="/journalism/" class="text-brand-sand/80 hover:text-brand-gold transition font-semibold">Key Investigations</a></li>
-            <li><a href="/dream_machine/" class="text-brand-sand/80 hover:text-brand-gold transition">The Dream Machine</a></li>
-            <li><a href="/iowa-doge-pension-privatize/" class="text-brand-sand/80 hover:text-brand-gold transition">Pension Privatization</a></li>
-            <li><a href="/the-god-machine/" class="text-brand-sand/80 hover:text-brand-gold transition">The God Machine</a></li>
-            <li><a href="/pincer-dataviz/" class="text-brand-sand/80 hover:text-brand-gold transition">Pincer Movement</a></li>
-            <li><a href="/pincer-financial/" class="text-brand-sand/80 hover:text-brand-gold transition">Financial Superhighway</a></li>
+            <li><a href="/journalism/" class="text-brand-white hover:underline underline-offset-4 transition font-semibold">Key Investigations</a></li>
+            <li><a href="/dream_machine/" class="footer-muted footer-hover">The Dream Machine</a></li>
+            <li><a href="/iowa-doge-pension-privatize/" class="footer-muted footer-hover">Pension Privatization</a></li>
+            <li><a href="/the-god-machine/" class="footer-muted footer-hover">The God Machine</a></li>
+            <li><a href="/pincer-dataviz/" class="footer-muted footer-hover">Pincer Movement</a></li>
+            <li><a href="/pincer-financial/" class="footer-muted footer-hover">Financial Superhighway</a></li>
           </ul>
         </div>
         <div>
-          <h4 class="text-xs uppercase tracking-wider font-bold text-brand-sand/70 mb-3">Organization</h4>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Organization</h3>
           <ul class="space-y-1.5 text-sm">
-            <li><a href="/about/" class="text-brand-sand/80 hover:text-brand-gold transition">About Restoring Democracy's Promise</a></li>
-            <li><a href="/team/" class="text-brand-sand/80 hover:text-brand-gold transition">Team</a></li>
-            <li><a href="/#standards" class="text-brand-sand/80 hover:text-brand-gold transition">Standards &amp; Corrections</a></li>
-            <li><a href="/ai-use/" class="text-brand-sand/80 hover:text-brand-gold transition">AI Use &amp; Editorial Principles</a></li>
-            <li><a href="/privacy-policy/" class="text-brand-sand/80 hover:text-brand-gold transition">Privacy Policy</a></li>
-            <li><a href="/security-policy/" class="text-brand-sand/80 hover:text-brand-gold transition">Security Policy</a></li>
-            <li><a href="/secure-tips/" class="text-brand-sand/80 hover:text-brand-gold transition">Secure Tips</a></li>
+            <li><a href="/about/" class="footer-muted footer-hover">About Restoring Democracy's Promise</a></li>
+            <li><a href="/team/" class="footer-muted footer-hover">Team</a></li>
+            <li><a href="/#standards" class="footer-muted footer-hover">Standards &amp; Corrections</a></li>
+            <li><a href="/ai-use/" class="footer-muted footer-hover">AI Use &amp; Editorial Principles</a></li>
+            <li><a href="/privacy-policy/" class="footer-muted footer-hover">Privacy Policy</a></li>
+            <li><a href="/security-policy/" aria-current="page" class="footer-muted footer-hover">Security Policy</a></li>
+            <li><a href="/secure-tips/" class="footer-muted footer-hover">Secure Tips</a></li>
           </ul>
         </div>
         <div>
-          <h4 class="text-xs uppercase tracking-wider font-bold text-brand-sand/70 mb-3">Contact</h4>
-          <p class="text-sm text-brand-sand/80">Webmaster &amp; General Inquiries</p>
-          <a href="mailto:webmaster@restoring-democracy.org" class="mt-2 inline-block text-brand-orange hover:text-brand-gold transition">webmaster@restoring-democracy.org</a>
-          <p class="mt-4 text-sm text-brand-sand/80">Security Reports</p>
-          <a href="mailto:security@restoring-democracy.org" class="mt-1 inline-block text-brand-orange hover:text-brand-gold transition">security@restoring-democracy.org</a>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Contact</h3>
+          <p class="text-sm footer-muted">Webmaster &amp; General Inquiries</p>
+          <!--email_off--><a href="mailto:webmaster@restoring-democracy.org" class="mt-2 inline-block text-sm text-brand-white footer-contact-link">webmaster@restoring-democracy.org</a><!--/email_off-->
+          <p class="mt-4 text-sm footer-muted">Security Reports</p>
+          <!--email_off--><a href="mailto:security@restoring-democracy.org" class="mt-1 inline-block text-sm text-brand-white footer-contact-link">security@restoring-democracy.org</a><!--/email_off-->
         </div>
       </div>
-      <div class="border-t border-brand-sand/10 pt-6 text-center">
+      <div class="footer-rule pt-6 text-center">
         <div class="footer-tooltip inline-block">
-          <p class="text-xs text-brand-sand/50">&copy; 2023–2026 Restoring Democracy's Promise. All rights reserved.</p>
+          <p class="text-xs footer-muted">&copy; 2023–2026 Restoring Democracy's Promise. All rights reserved.</p>
           <span class="tooltip-text">This project is powered by receipts.</span>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="/assets/js/pages/security-policy.js"></script>
-  <!-- Privacy-conscious aggregate analytics. Disabled on sensitive and non-content routes. -->
-  <script
-    data-goatcounter="https://restoring-democracy.goatcounter.com/count"
-    async
-    src="https://gc.zgo.at/count.js">
-  </script>
+  <script src="/assets/js/pages/security-policy-v2.js"></script>
+  <!-- No readership analytics on this page: it is excluded in
+       scripts/audit_analytics.py, as Secure Tips is. -->
 </body>
 </html>
-

@@ -178,6 +178,18 @@ page's structured data; `npm run test:ai-use` checks they agree. Its script
 is `assets/js/pages/ai-use-v2.js`; `assets/js/pages/ai-use.js` is the
 previous page's script, kept byte-for-byte.
 
+The Security & Vulnerability Disclosure page uses the same layout, with its
+effective and updated dates in the masthead and in the page's structured data.
+Like Secure Tips, it is deliberately free of readership analytics: it is on the
+exclusion list in `scripts/audit_analytics.py`, sets
+`<meta name="referrer" content="no-referrer">`, and keeps its email addresses
+inside `<!--email_off-->` comments so they stay readable without JavaScript.
+Its two Safe Harbor paragraphs are pinned word for word by
+`npm run test:security`. Its script is
+`assets/js/pages/security-policy-v2.js`;
+`assets/js/pages/security-policy.js` is the previous page's script, kept
+byte-for-byte. `/.well-known/security.txt` is maintained separately.
+
 The five-activation shortcut on the header shutter belongs to the homepage
 only (`assets/js/pages/home.js`). On every other page the header logo is a
 plain link to `/` wherever it is tapped; `npm run test:home` fails if any
@@ -200,14 +212,15 @@ npm run test:tips   # Secure Tips: approved guidance, exact Signal username and 
 npm run test:privacy  # Privacy Policy: shared header and footer, 16 sections and anchors, approved wording, GoatCounter kept, versioned script
 npm run test:corrections  # Corrections: Privacy Policy header and rules, ten sections, approved wording, corrections log unchanged, versioned script
 npm run test:ai-use  # AI Use: Privacy Policy header and rules, twelve sections, version and dates, permitted and prohibited uses, versioned script
+npm run test:security  # Security Policy: AI Use header and rules, seven sections, Safe Harbor unchanged, no analytics, no-referrer, email fences, versioned script
 python scripts/build_latest_investigations.py
 ```
 
 ### Markdown companions
 
-The homepage, About, Corrections, Analytics, Team, and AI Use pages have generated
+The homepage, About, Corrections, Analytics, Team, AI Use, and Security Policy pages have generated
 Markdown companions at `/index.md`, `/about/index.md`, `/corrections/index.md`,
-`/analytics/index.md`, `/team/index.md`, and `/ai-use/index.md`. They are derived from the public HTML source, carry
+`/analytics/index.md`, `/team/index.md`, `/ai-use/index.md`, and `/security-policy/index.md`. They are derived from the public HTML source, carry
 canonical links back to the HTML pages, and are advertised through
 `rel="alternate"` links. The homepage companion links to the live archive in
 place of the frequently changing latest-feed list.
