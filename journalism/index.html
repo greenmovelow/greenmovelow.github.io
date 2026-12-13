@@ -79,6 +79,9 @@
     /* Masthead: the publication name sits directly under the header bar. */
     .home-masthead { padding-top: 1.25rem; padding-bottom: 1.75rem; }
     .home-masthead h1 { text-wrap: balance; }
+    /* Back to top sends keyboard focus to the page title; a ring only for keyboard users. */
+    #page-title:focus { outline: none; }
+    #page-title:focus-visible { outline: 2px solid #E4D5B9; outline-offset: 4px; border-radius: 2px; }
     .home-masthead p { margin-top: .75rem; line-height: 1.375; }
     @media (min-width: 768px) {
       .home-masthead { padding-top: 2.25rem; padding-bottom: 2.5rem; }
@@ -359,7 +362,7 @@
   <!-- Masthead: text only, on the homepage's solid green. -->
   <header class="home-masthead bg-brand-green-dark px-4 text-center">
     <div class="max-w-3xl mx-auto">
-      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-sand tracking-tight leading-tight">Key Investigations</h1>
+      <h1 id="page-title" tabindex="-1" class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-sand tracking-tight leading-tight">Key Investigations</h1>
       <p class="text-base md:text-lg text-brand-white max-w-2xl mx-auto">Evidence-driven reporting on democracy, surveillance, state power, and the machinery behind public decisions.</p>
     </div>
   </header>
@@ -411,7 +414,7 @@
 
           <article class="flagship">
             <h3>The ALPR Leviathan</h3>
-            <p class="inv-desc">Public records, contracts, policies, and data flows behind Iowa’s rapidly expanding automated license-plate surveillance network.</p>
+            <p class="inv-desc">Public records, contracts, policies, and data flows behind Iowa’s expanding automated license-plate surveillance network.</p>
             <ul class="inv-links">
               <li><a href="/alpr-trap/" class="inv-link">Open the interactive exhibit <span aria-hidden="true">&rarr;</span></a></li>
               <li><a href="/iowa-alpr-reform/" class="inv-link">Read the bill analysis <span aria-hidden="true">&rarr;</span></a></li>
@@ -519,7 +522,7 @@
           <!-- journalism-feed:end -->
         </ol>
         <p class="inv-archive">
-          <a href="https://investigations.restoring-democracy.org/" class="archive-link">Browse all investigations <span aria-hidden="true">&rarr;</span></a>
+          <a href="https://investigations.restoring-democracy.org/archive" class="archive-link">Browse all investigations <span aria-hidden="true">&rarr;</span></a>
         </p>
       </section>
 
@@ -602,7 +605,7 @@
           <article class="vault">
             <p class="inv-kicker">Data Visualization</p>
             <h3>The National Grid</h3>
-            <p class="inv-desc">Query volumes, jurisdiction status, and interstate data flow in a live-style exhibit.</p>
+            <p class="inv-desc">Query volumes, jurisdiction status, and interstate data flow in an interactive exhibit.</p>
             <ul class="inv-links"><li><a href="/leviathan-grid/" class="inv-link">Open the exhibit <span aria-hidden="true">&rarr;</span></a></li></ul>
           </article>
 
@@ -651,7 +654,7 @@
 
   <p id="share-status" class="share-toast" role="status" aria-live="polite"></p>
 
-  <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top" inert>
     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>
   </button>
 
@@ -676,7 +679,7 @@
             <li><a href="/the-god-machine/" class="footer-muted footer-hover">The God Machine</a></li>
             <li><a href="/pincer-dataviz/" class="footer-muted footer-hover">Pincer Movement</a></li>
             <li><a href="/pincer-financial/" class="footer-muted footer-hover">Financial Superhighway</a></li>
-            <li><a href="https://investigations.restoring-democracy.org/" class="footer-muted footer-hover">Browse all investigations</a></li>
+            <li><a href="https://investigations.restoring-democracy.org/archive" class="footer-muted footer-hover">Browse all investigations</a></li>
             <li><a href="https://investigations.restoring-democracy.org/subscribe" class="footer-muted footer-hover">Subscribe</a></li>
           </ul>
         </div>

@@ -74,13 +74,16 @@ const SECTIONS = [
 ];
 // Every entry as it stood before the redesign (taken from the previous
 // journalism/index.html): title, description and [destination, link text].
+// Two descriptions carry publisher-approved revisions from the PR #267
+// review: The ALPR Leviathan ("rapidly expanding" became "expanding") and
+// The National Grid ("a live-style exhibit" became "an interactive exhibit").
 const ORIGINAL = {
   flagship: [
     ["The God Machine","How model legislation, dark-money networks, faith-based credentialing, and a tax-exempt nonprofit created a pipeline for placing religious chaplains in public schools.",[["/the-god-machine/","Read the investigation"],["/credentialing-gap/","Explore the evidence"]]],
     ["The Pincer Movement","A systems-level investigation mapping the ideological, financial, and organizational architecture behind coordinated attacks on democratic institutions.",[["/pincer-dataviz/","Open the interactive dossier"],["/pincer-financial/","Follow the money"],["https://investigations.restoring-democracy.org/p/exclusive-the-pincer-movement","Read the original investigation"]]],
     ["The Cross and the Capitol","A multipart investigation into the pipeline connecting churches, advocacy networks, model legislation, and state political power.",[["/cross-and-capitol/","Open the series hub"]]],
     ["SAVE and the National Identity Layer","How an immigration-status verification system expanded into licensing, voter screening, identity resolution, and cross-agency governance.",[["/save_america_act/","Read the investigation"],["/save_iowa/","Open the Iowa case study"]]],
-    ["The ALPR Leviathan","Public records, contracts, policies, and data flows behind Iowa’s rapidly expanding automated license-plate surveillance network.",[["/alpr-trap/","Open the interactive exhibit"],["/iowa-alpr-reform/","Read the bill analysis"]]],
+    ["The ALPR Leviathan","Public records, contracts, policies, and data flows behind Iowa’s expanding automated license-plate surveillance network.",[["/alpr-trap/","Open the interactive exhibit"],["/iowa-alpr-reform/","Read the bill analysis"]]],
     ["IPERS and Pension Privatization","Investigations into conflicts of interest, private-market fees, governance failures, and efforts to redirect public retirement assets.",[["/iowa-doge-pension-privatize/","Launch the interactive investigation"],["/ipers-wiggins/","Read the court-filing exhibit"]]],
     ["The DEI Hoax","A statistical and documentary examination of Iowa’s six-hour investigation announcement—and the silence that followed.",[["https://investigations.restoring-democracy.org/p/the-dei-hoax-iowas-attorney-general","Read the investigation"]]],
   ],
@@ -103,7 +106,7 @@ const ORIGINAL = {
     ["Document Collection","SAVE Source Records","The four-state settlement and the court’s memorandum opinion, with source PDFs.",[["/infographics/save-four-state-settlement/","Open the records"]]],
     ["Data Visualization","Who Funds the Identity Backbone","The vendor stack and money flows underwriting national identity infrastructure.",[["/funding_flow/","Follow the money"]]],
     ["Evidence Vault","The Dream Machine","Five exhibits on retroactive authorization, the shadow database, and the golden record.",[["/dream_machine/","Enter the vault"]]],
-    ["Data Visualization","The National Grid","Query volumes, jurisdiction status, and interstate data flow in a live-style exhibit.",[["/leviathan-grid/","Open the exhibit"]]],
+    ["Data Visualization","The National Grid","Query volumes, jurisdiction status, and interstate data flow in an interactive exhibit.",[["/leviathan-grid/","Open the exhibit"]]],
     ["Document Collection","Wiggins v. Iowa Filing","The amended Polk County petition on IPERS risk reporting, benchmarking, and fees.",[["/ipers-wiggins/","Read the filing exhibit"]]],
     ["Data Visualization","The $25,000 Question","IPERS chief investment officer performance pay, drawn from an open-records response.",[["/infographics/ipers-cio-performance-pay/","View the infographic"]]],
     ["Data Visualization","Bird and the RAGA Money Trail","Campaign-finance records tracing out-of-state money into an Iowa attorney general race.",[["/infographics/bird-raga-money-trail/","View the infographic"]]],
@@ -179,7 +182,7 @@ function inlineRules(html) {
 
 // ── Running the page script ─────────────────────────────────────────────────
 // json: the /latest-investigations.json response (undefined: fetch absent).
-function load({ page = pageHtml, code = pageJs, share, clipboard, href = PAGE_URL, json, status = 200, reducedMotion = false } = {}) {
+function load({ page = pageHtml, code = pageJs, share, clipboard, href = PAGE_URL, json, status = 200, reducedMotion = false, scrollY = 0 } = {}) {
   const { document, Event } = parseHTML(page);
   const timers = [];
   const location = { href };
@@ -188,7 +191,7 @@ function load({ page = pageHtml, code = pageJs, share, clipboard, href = PAGE_UR
   const selected = [];
   const window = {
     addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
-    scrollY: 0,
+    scrollY,
     scrollTo(options) { scrolls.push(options); },
     location,
     matchMedia: query => ({ matches: reducedMotion && query === '(prefers-reduced-motion: reduce)' }),
@@ -215,6 +218,8 @@ function load({ page = pageHtml, code = pageJs, share, clipboard, href = PAGE_UR
   const state = { focused: null };
   const toggle = document.getElementById('mobile-toggle');
   toggle.focus = () => { state.focused = toggle; };
+  const pageTitle = document.getElementById('page-title');
+  if (pageTitle) pageTitle.focus = options => { state.focused = pageTitle; state.focusOptions = options; };
   const list = document.getElementById('journalism-feed');
   const before = list ? [...list.children] : [];
   vm.runInNewContext(code, context);
@@ -493,7 +498,7 @@ const tests = {
     });
     assert.doesNotMatch(text(list), /Jul 19|Trump’s 278,000 Claim/, 'the July fallback rows are gone');
     const archive = section('latest-desk').querySelector('a.archive-link');
-    assert.equal(archive.getAttribute('href'), 'https://investigations.restoring-democracy.org/');
+    assert.equal(archive.getAttribute('href'), 'https://investigations.restoring-democracy.org/archive', 'the archive, as on the homepage');
     assert.ok(!list.contains(archive), 'the archive link sits outside the generated list');
     assert.ok(page.getElementById('feed-status').getAttribute('role') === 'status');
   },
@@ -651,7 +656,10 @@ const tests = {
 
   'back to top: the AI Use control, shown past 600px, and straight to the top for reduced motion'() {
     assert.equal(page.querySelectorAll('.back-to-top').length, 1, 'one back-to-top control');
-    assert.deepEqual(shape(page.getElementById('back-to-top')), shape(aiUse.getElementById('back-to-top')));
+    const mine = page.getElementById('back-to-top').cloneNode(true);
+    assert.ok(mine.hasAttribute('inert'), 'inert in the HTML, before any script runs');
+    mine.removeAttribute('inert');
+    assert.deepEqual(shape(mine), shape(aiUse.getElementById('back-to-top')), 'otherwise the AI Use control');
     const btt = t => t.document.getElementById('back-to-top');
     let t = load();
     t.scroll(600);
@@ -663,6 +671,32 @@ const tests = {
     t = load({ reducedMotion: true });
     t.click(btt(t));
     assert.deepEqual(JSON.parse(JSON.stringify(t.scrolls.at(-1))), { top: 0, behavior: 'auto' });
+  },
+
+  'back to top: hidden means inert; activating it moves focus to the page title'() {
+    const title = page.getElementById('page-title');
+    assert.ok(title === page.querySelector('header.home-masthead h1'), 'the focus target is the masthead H1');
+    assert.equal(title.getAttribute('tabindex'), '-1', 'focusable by script, not a tab stop');
+    assert.match(pageHtml, /#page-title:focus \{ outline: none; \}/);
+    assert.match(pageHtml, /#page-title:focus-visible \{ outline: 2px solid #E4D5B9;/, 'keyboard users see where focus went');
+    const t = load();
+    const btn = t.document.getElementById('back-to-top');
+    assert.ok(btn.hasAttribute('inert'), 'inert at the top of the page');
+    t.scroll(601);
+    assert.ok(!btn.hasAttribute('inert'), 'operable once shown');
+    t.scroll(600);
+    assert.ok(btn.hasAttribute('inert'), 'inert again once hidden');
+    t.scroll(5000);
+    t.click(btn);
+    assert.ok(t.state.focused === t.document.getElementById('page-title'), 'focus moves to the page title');
+    assert.equal(t.state.focusOptions.preventScroll, true, 'without jumping ahead of the smooth scroll');
+    assert.deepEqual(JSON.parse(JSON.stringify(t.scrolls.at(-1))), { top: 0, behavior: 'smooth' });
+    t.scroll(0);
+    assert.ok(btn.hasAttribute('inert'), 'the button leaves the tab order once the page is back at the top');
+    // A page that opens already scrolled (reload, or a link to a section) shows the control at once.
+    const deep = load({ scrollY: 2400 });
+    const deepBtn = deep.document.getElementById('back-to-top');
+    assert.ok(deepBtn.classList.contains('show') && !deepBtn.hasAttribute('inert'));
   },
 
   async 'sharing passes on the canonical address only'() {
@@ -693,7 +727,7 @@ const tests = {
   'without JavaScript: every destination is a plain link, and the footer reaches the institutional pages'() {
     const footerLinks = [...page.querySelectorAll('footer a')].map(a => a.getAttribute('href'));
     for (const href of ['/about/', '/team/', '/analytics/', '/corrections/', '/ai-use/', '/privacy-policy/', '/security-policy/', '/secure-tips/', '/#standards',
-      'https://investigations.restoring-democracy.org/', 'https://investigations.restoring-democracy.org/subscribe', 'mailto:webmaster@restoring-democracy.org']) {
+      'https://investigations.restoring-democracy.org/archive', 'https://investigations.restoring-democracy.org/subscribe', 'mailto:webmaster@restoring-democracy.org']) {
       assert.ok(footerLinks.includes(href), `footer links ${href}`);
     }
     const current = page.querySelectorAll('footer [aria-current]');
@@ -724,7 +758,7 @@ const tests = {
     }
     for (const [href, subject, title] of ORIGINAL.subjects) assert.ok(markdown.includes(`[${subject}: ${title}](${new URL(href, PAGE_URL).href})`), title);
     for (const item of feedJson.items.slice(0, 6)) assert.ok(markdown.includes(`[${apDate(item.date)} — ${item.title}](${item.link})`), item.title);
-    assert.ok(markdown.includes('[Browse all investigations](https://investigations.restoring-democracy.org/)'));
+    assert.ok(markdown.includes('[Browse all investigations](https://investigations.restoring-democracy.org/archive)'));
     assert.doesNotMatch(markdown, /\]\(\//, 'no relative links');
     assert.doesNotMatch(markdown, /Skip to main content|Share this page|Back to top|Subscribe|Quantifying the Truth|webmaster@|→|↗/i);
     assert.match(read('scripts', 'build_markdown.js'), /'\/journalism\/', '\/security-policy\/'\]/, 'the builder lists this page');

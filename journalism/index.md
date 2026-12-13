@@ -42,7 +42,7 @@ How an immigration-status verification system expanded into licensing, voter scr
 
 ### The ALPR Leviathan
 
-Public records, contracts, policies, and data flows behind Iowa’s rapidly expanding automated license-plate surveillance network.
+Public records, contracts, policies, and data flows behind Iowa’s expanding automated license-plate surveillance network.
 
 -   [Open the interactive exhibit](https://restoring-democracy.org/alpr-trap/)
 -   [Read the bill analysis](https://restoring-democracy.org/iowa-alpr-reform/)
@@ -107,7 +107,7 @@ New reporting, document-driven investigations, and continuing accountability cov
 5.  [Oct. 29, 2026 — Four of Every Five Dollars in Bird’s 2026 AG Campaign Come From RAGA](https://investigations.restoring-democracy.org/p/four-of-every-five-dollars-in-birds)
 6.  [Oct. 15, 2026 — Justice Department Voter Data Reached ICE Before a Judge Ruled the Program Unlawful](https://investigations.restoring-democracy.org/p/justice-department-voter-data-reached)
 
-[Browse all investigations](https://investigations.restoring-democracy.org/)
+[Browse all investigations](https://investigations.restoring-democracy.org/archive)
 
 ## Evidence Vaults and Exhibits
 
@@ -197,7 +197,7 @@ Data Visualization
 
 ### The National Grid
 
-Query volumes, jurisdiction status, and interstate data flow in a live-style exhibit.
+Query volumes, jurisdiction status, and interstate data flow in an interactive exhibit.
 
 -   [Open the exhibit](https://restoring-democracy.org/leviathan-grid/)
 

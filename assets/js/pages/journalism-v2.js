@@ -36,11 +36,24 @@
         toggle.focus();
       }
     });
+    /* Back to top appears past 600px. While hidden it is inert, so it is
+       neither a tab stop nor announced. Activating it moves keyboard focus
+       to the page title, so the next Tab continues from the top of the
+       page rather than from the footer. */
     const btt = document.getElementById('back-to-top');
-    window.addEventListener('scroll', () => { btt.classList.toggle('show', window.scrollY > 600); }, { passive: true });
+    const pageTitle = document.getElementById('page-title');
+    function syncBackToTop() {
+      const shown = window.scrollY > 600;
+      btt.classList.toggle('show', shown);
+      if (shown) btt.removeAttribute('inert');
+      else btt.setAttribute('inert', '');
+    }
+    window.addEventListener('scroll', syncBackToTop, { passive: true });
+    syncBackToTop();
     /* Readers who ask for reduced motion go straight to the top. */
     const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     btt.addEventListener('click', () => {
+      if (pageTitle && typeof pageTitle.focus === 'function') pageTitle.focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: reduceMotion && reduceMotion.matches ? 'auto' : 'smooth' });
     });
     /* A short message in a polite live region, cleared after five seconds. */
