@@ -34,7 +34,7 @@
   <meta name="theme-color" content="#24473e">
 
   <title>Security &amp; Vulnerability Disclosure Policy | Restoring Democracy's Promise</title>
-  <meta name="description" content="How to report security vulnerabilities to Restoring Democracy’s Promise, including research guidelines, scope, safe harbor and coordinated disclosure.">
+  <meta name="description" content="How to report security vulnerabilities to Restoring Democracy’s Promise, including research guidelines, scope, safe harbor, and coordinated disclosure.">
 
   <link rel="canonical" href="https://restoring-democracy.org/security-policy/" />
   <link rel="alternate" type="text/markdown" href="/security-policy/index.md" title="Markdown version" />
@@ -44,7 +44,7 @@
   <meta property="og:site_name" content="Restoring Democracy's Promise" />
   <meta property="og:url" content="https://restoring-democracy.org/security-policy/" />
   <meta property="og:title" content="Security &amp; Vulnerability Disclosure Policy | Restoring Democracy's Promise" />
-  <meta property="og:description" content="How to report security vulnerabilities to Restoring Democracy’s Promise, including research guidelines, scope, safe harbor and coordinated disclosure." />
+  <meta property="og:description" content="How to report security vulnerabilities to Restoring Democracy’s Promise, including research guidelines, scope, safe harbor, and coordinated disclosure." />
   <meta property="og:image" content="https://restoring-democracy.org/assets/og/Banner_RDP_Gen3_Gold_Aperture_1536.png" />
   <meta property="og:image:width" content="1536">
   <meta property="og:image:height" content="857">
@@ -54,7 +54,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://restoring-democracy.org/security-policy/" />
   <meta name="twitter:title" content="Security &amp; Vulnerability Disclosure Policy | Restoring Democracy's Promise" />
-  <meta name="twitter:description" content="How to report security vulnerabilities to Restoring Democracy’s Promise, including research guidelines, scope, safe harbor and coordinated disclosure." />
+  <meta name="twitter:description" content="How to report security vulnerabilities to Restoring Democracy’s Promise, including research guidelines, scope, safe harbor, and coordinated disclosure." />
   <meta name="twitter:image" content="https://restoring-democracy.org/assets/og/Banner_RDP_Gen3_Gold_Aperture_1536.png" />
   <meta name="twitter:image:alt" content="Restoring Democracy's Promise preview card on a green background">
 
@@ -67,7 +67,7 @@
         "name": "Security & Vulnerability Disclosure",
         "headline": "Security & Vulnerability Disclosure",
         "url": "https://restoring-democracy.org/security-policy/",
-        "description": "How to report security vulnerabilities to Restoring Democracy’s Promise, including research guidelines, scope, safe harbor and coordinated disclosure.",
+        "description": "How to report security vulnerabilities to Restoring Democracy’s Promise, including research guidelines, scope, safe harbor, and coordinated disclosure.",
         "datePublished": "2026-06-14",
         "dateModified": "2026-12-13",
         "isPartOf": {
@@ -87,7 +87,9 @@
         "url": "https://restoring-democracy.org/",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://restoring-democracy.org/assets/og/Banner_RDP_Color.png"
+          "url": "https://restoring-democracy.org/assets/Square_logo_green.png",
+          "width": 1024,
+          "height": 1024
         },
         "foundingDate": "2023",
         "memberOf": {
@@ -353,7 +355,7 @@
     <div class="policy-col">
       <section class="policy-callout" aria-labelledby="at-a-glance">
         <h2 id="at-a-glance">Security at a Glance</h2>
-        <p>Restoring Democracy’s Promise welcomes good-faith security research that helps protect our readers, sources and systems.</p>
+        <p>Restoring Democracy’s Promise welcomes good-faith security research that helps protect our readers, sources, and systems.</p>
         <ul>
           <li>Report vulnerabilities to <!--email_off--><a href="mailto:security@restoring-democracy.org">security@restoring-democracy.org</a><!--/email_off-->.</li>
           <li>Research must remain within the <a href="#scope">scope</a> of this policy.</li>
@@ -365,7 +367,7 @@
 
       <aside class="policy-notice" aria-labelledby="news-tips">
         <p id="news-tips"><strong>Reporting a confidential news tip?</strong></p>
-        <p>For documents, firsthand information or confidential material related to an investigation, use our <a href="/secure-tips/">Secure Tips</a> page.</p>
+        <p>For documents, firsthand information, or confidential material related to an investigation, use our <a href="/secure-tips/">Secure Tips</a> page.</p>
       </aside>
 
       <nav class="policy-toc" aria-labelledby="toc-heading">
@@ -386,10 +388,10 @@
         <p>Email security reports to <!--email_off--><a href="mailto:security@restoring-democracy.org">security@restoring-democracy.org</a><!--/email_off-->. Our <a href="/.well-known/security.txt">security.txt</a> file is the authoritative, machine-readable list of contacts.</p>
         <p>To help us validate and resolve the issue, include where you can:</p>
         <ul>
-          <li>The affected URL, page or component.</li>
+          <li>The affected URL, page, or component.</li>
           <li>A clear description of the issue and its potential impact.</li>
           <li>Step-by-step instructions to reproduce it.</li>
-          <li>A proof of concept, screenshots or relevant request and response details.</li>
+          <li>A proof of concept, screenshots, or relevant request and response details.</li>
           <li>How you would like to be credited, or whether you prefer to remain anonymous.</li>
         </ul>
         <p>Report promptly after discovery, and give us a reasonable opportunity to respond before any public disclosure. If your report contains sensitive details and you require encryption, say so in your first message and we will arrange a secure channel.</p>
@@ -409,7 +411,7 @@
           <h3>Out of Scope</h3>
           <ul>
             <li><strong>investigations.restoring-democracy.org</strong>: our newsletter and articles are hosted by Substack. Report issues there to Substack.</li>
-            <li><strong>Third-party platforms</strong> we rely on, including Cloudflare, Netlify, Substack, Zoho Mail, Tally and GitHub. Report vulnerabilities in those services to the respective provider.</li>
+            <li><strong>Third-party platforms</strong> we rely on, including Cloudflare, Netlify, Substack, Zoho Mail, Tally, and GitHub. Report vulnerabilities in those services to the respective provider.</li>
           </ul>
         </div>
       </section>
@@ -424,16 +426,16 @@
         <h2 id="guidelines">Guidelines for Researchers</h2>
         <p>Follow these rules when conducting research under this policy.</p>
         <h3>Do No Harm</h3>
-        <p>Avoid privacy violations, data loss and service disruption. Access only data that belongs to you or to test accounts you control. Never access, modify or destroy anyone else’s data.</p>
+        <p>Avoid privacy violations, data loss, and service disruption. Access only data that belongs to you or to test accounts you control. Never access, modify, or destroy anyone else’s data.</p>
         <h3>No Disruptive Testing</h3>
-        <p>Do not run denial-of-service tests, high-volume automated scanning, brute-force attacks or spam. Do not attempt social engineering of our staff or readers, or any physical access to our infrastructure.</p>
+        <p>Do not run denial-of-service tests, high-volume automated scanning, brute-force attacks, or spam. Do not attempt social engineering of our staff or readers, or any physical access to our infrastructure.</p>
         <h3>Coordinate Disclosure</h3>
         <p>Give us a reasonable opportunity to remediate before disclosing publicly, and coordinate timing with us. Comply with all applicable laws throughout your research.</p>
       </section>
 
       <section class="policy-section" aria-labelledby="source-protection">
         <h2 id="source-protection">Protecting Sources and Confidential Information</h2>
-        <p>If you encounter confidential source material, unpublished reporting or personal information during your research, stop immediately. Do not access, copy, modify or retain the material. Notify us promptly without including sensitive information in your initial report.</p>
+        <p>If you encounter confidential source material, unpublished reporting, or personal information during your research, stop immediately. Do not access, copy, modify, or retain the material. Notify us promptly without including sensitive information in your initial report.</p>
         <p>Respecting these safeguards is an essential condition of good-faith research under this policy.</p>
       </section>
 
@@ -455,7 +457,7 @@
           <li>Missing or misconfigured security headers, or other best-practice recommendations, without a concrete exploit.</li>
           <li>Rate-limiting or brute-force observations without demonstrated impact.</li>
           <li>Clickjacking on pages without sensitive actions, self-XSS, or issues requiring unlikely user interaction or end-of-life browsers.</li>
-          <li>Social engineering, physical attacks and denial-of-service.</li>
+          <li>Social engineering, physical attacks, and denial-of-service.</li>
           <li>Vulnerabilities in third-party platforms (see <a href="#scope">Scope</a>).</li>
         </ul>
         <p>If you are unsure whether something qualifies, report it anyway and let us assess it. We would rather hear about a borderline issue than miss a real one.</p>

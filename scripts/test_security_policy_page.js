@@ -54,7 +54,7 @@ const LEGACY_SHA256 = '89d5883a944be9f8f5288ace3490712c780618654216e90f85e311a3a
 const legacyJs = read('assets', 'js', 'pages', 'security-policy.js');
 const actionsJs = read('assets', 'js', 'actions.js');
 
-const DESCRIPTION = 'How to report security vulnerabilities to Restoring Democracy’s Promise, including research guidelines, scope, safe harbor and coordinated disclosure.';
+const DESCRIPTION = 'How to report security vulnerabilities to Restoring Democracy’s Promise, including research guidelines, scope, safe harbor, and coordinated disclosure.';
 const EMAIL = 'security@restoring-democracy.org';
 const SECTIONS = [
   ['how-to-report', 'How to Report a Vulnerability'],
@@ -78,10 +78,10 @@ const GLANCE = [
   'We do not operate a paid bug-bounty program.',
 ];
 const REPORT_ITEMS = [
-  'The affected URL, page or component.',
+  'The affected URL, page, or component.',
   'A clear description of the issue and its potential impact.',
   'Step-by-step instructions to reproduce it.',
-  'A proof of concept, screenshots or relevant request and response details.',
+  'A proof of concept, screenshots, or relevant request and response details.',
   'How you would like to be credited, or whether you prefer to remain anonymous.',
 ];
 const IN_SCOPE = [
@@ -90,7 +90,7 @@ const IN_SCOPE = [
 ];
 const OUT_OF_SCOPE = [
   'investigations.restoring-democracy.org: our newsletter and articles are hosted by Substack. Report issues there to Substack.',
-  'Third-party platforms we rely on, including Cloudflare, Netlify, Substack, Zoho Mail, Tally and GitHub. Report vulnerabilities in those services to the respective provider.',
+  'Third-party platforms we rely on, including Cloudflare, Netlify, Substack, Zoho Mail, Tally, and GitHub. Report vulnerabilities in those services to the respective provider.',
 ];
 const EXPECT = [
   'We will acknowledge credible reports as promptly as we can, typically within a few business days.',
@@ -103,11 +103,11 @@ const NON_QUALIFYING = [
   'Missing or misconfigured security headers, or other best-practice recommendations, without a concrete exploit.',
   'Rate-limiting or brute-force observations without demonstrated impact.',
   'Clickjacking on pages without sensitive actions, self-XSS, or issues requiring unlikely user interaction or end-of-life browsers.',
-  'Social engineering, physical attacks and denial-of-service.',
+  'Social engineering, physical attacks, and denial-of-service.',
   'Vulnerabilities in third-party platforms (see Scope).',
 ];
 const SOURCE_PROTECTION = [
-  'If you encounter confidential source material, unpublished reporting or personal information during your research, stop immediately. Do not access, copy, modify or retain the material. Notify us promptly without including sensitive information in your initial report.',
+  'If you encounter confidential source material, unpublished reporting, or personal information during your research, stop immediately. Do not access, copy, modify, or retain the material. Notify us promptly without including sensitive information in your initial report.',
   'Respecting these safeguards is an essential condition of good-faith research under this policy.',
 ];
 
@@ -319,6 +319,8 @@ const tests = {
       .map(s => JSON.parse(s.textContent)).flatMap(d => d['@graph'] || [d]).find(d => d['@id'] === org['@id']);
     assert.ok(homeOrg, 'the publisher is the homepage organization entity');
     for (const key of ['@type', 'name', 'url']) assert.equal(org[key], homeOrg[key], key);
+    assert.deepEqual(org.logo, homeOrg.logo, 'the logo matches the homepage organization');
+    assert.deepEqual(org.logo, { '@type': 'ImageObject', url: 'https://restoring-democracy.org/assets/Square_logo_green.png', width: 1024, height: 1024 });
   },
 
   'the masthead is text only, with the effective and updated dates'() {
@@ -375,13 +377,13 @@ const tests = {
     const callout = main.querySelector('section.policy-callout');
     assert.ok(callout === main.querySelector('.policy-col').firstElementChild, 'the summary comes first');
     assert.equal(text(callout.querySelector('h2')), 'Security at a Glance');
-    assert.equal(text(callout.querySelector('p')), 'Restoring Democracy’s Promise welcomes good-faith security research that helps protect our readers, sources and systems.');
+    assert.equal(text(callout.querySelector('p')), 'Restoring Democracy’s Promise welcomes good-faith security research that helps protect our readers, sources, and systems.');
     assert.deepEqual([...callout.querySelectorAll('li')].map(text), GLANCE);
     assert.ok(callout.querySelector(`a[href="mailto:${EMAIL}"]`), 'the reporting address is a link in the summary');
     const notice = callout.nextElementSibling;
     assert.ok(notice.matches('aside.policy-notice'));
     assert.equal(notice.getAttribute('aria-labelledby'), 'news-tips');
-    assert.equal(text(notice), 'Reporting a confidential news tip? For documents, firsthand information or confidential material related to an investigation, use our Secure Tips page.');
+    assert.equal(text(notice), 'Reporting a confidential news tip? For documents, firsthand information, or confidential material related to an investigation, use our Secure Tips page.');
     assert.equal(notice.querySelector('a').getAttribute('href'), '/secure-tips/');
     assert.ok(notice.nextElementSibling === main.querySelector('nav.policy-toc'));
     assert.doesNotMatch(pageHtml, /Our Commitment<\/span>|This channel is for security vulnerabilities only/);
@@ -411,8 +413,8 @@ const tests = {
     assert.match(sectionText('scope'), /This policy covers the systems we operate directly\. Services we rely on but do not control are handled by their own providers\./);
     for (const provider of ['Cloudflare', 'Netlify', 'Substack', 'Zoho Mail', 'Tally', 'GitHub']) assert.ok(sectionText('scope').includes(provider), provider);
     const g = sectionText('guidelines');
-    for (const phrase of ['Avoid privacy violations, data loss and service disruption.', 'Access only data that belongs to you or to test accounts you control.',
-      'Never access, modify or destroy anyone else’s data.', 'denial-of-service tests, high-volume automated scanning, brute-force attacks or spam',
+    for (const phrase of ['Avoid privacy violations, data loss, and service disruption.', 'Access only data that belongs to you or to test accounts you control.',
+      'Never access, modify, or destroy anyone else’s data.', 'denial-of-service tests, high-volume automated scanning, brute-force attacks, or spam',
       'social engineering of our staff or readers, or any physical access to our infrastructure', 'Give us a reasonable opportunity to remediate before disclosing publicly, and coordinate timing with us.',
       'Comply with all applicable laws throughout your research.']) assert.ok(g.includes(phrase), phrase);
     assert.deepEqual([...sectionOf('guidelines').querySelectorAll('h3')].map(text), ['Do No Harm', 'No Disruptive Testing', 'Coordinate Disclosure']);
