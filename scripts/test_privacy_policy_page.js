@@ -6,7 +6,7 @@
 // stylesheet is cached separately from the HTML, so the page ships what it
 // needs). These tests compare the committed privacy-policy/index.html with
 // the committed index.html and team/index.html, and run the real
-// /assets/js/pages/privacy-policy-v2.js against the page:
+// /assets/js/pages/privacy-policy-v3.js against the page:
 //   1. The header markup matches the homepage's, control for control. The
 //      only differences allowed are the wordmark (one home link), the
 //      homepage-relative Standards link (/#standards) and a closed mobile
@@ -28,7 +28,7 @@
 //      and returns focus to the toggle, and while closed it is inert.
 //  10. Sharing passes on the canonical address only.
 //  11. Mixed caches: the page loads its script from a versioned path
-//      (privacy-policy-v2.js) and the previous script stays, frozen, at its
+//      (privacy-policy-v3.js) and the previous script stays, frozen, at its
 //      old path (privacy-policy.js).
 //
 // navigator.share and the clipboard are always mocks. Nothing here makes a
@@ -49,8 +49,13 @@ const homeHtml = read('index.html');
 const teamHtml = read('team', 'index.html');
 const PAGE_URL = 'https://restoring-democracy.org/privacy-policy/';
 const PAGE_TITLE = "Privacy Policy | Restoring Democracy's Promise";
-const PAGE_SCRIPT = '/assets/js/pages/privacy-policy-v2.js';
-const pageJs = read('assets', 'js', 'pages', 'privacy-policy-v2.js');
+const PAGE_SCRIPT = '/assets/js/pages/privacy-policy-v3.js';
+const pageJs = read('assets', 'js', 'pages', 'privacy-policy-v3.js');
+// The previous generation of this page's script (before the back-to-top accessibility
+// pass). Frozen, like the older ones: cached copies of the previous page still ask for it.
+const PREV_SCRIPT = '/assets/js/pages/privacy-policy-v2.js';
+const PREV_SHA256 = 'ecdecdf0d738d8c9b99b7061b4a7609bbde353af7237f8ecc9eb4612d9089392';
+const prevJs = read('assets', 'js', 'pages', 'privacy-policy-v2.js');
 // The previous page's script, frozen: cached copies of the previous page
 // still load it from this path. Change it only by adding a new versioned file.
 const LEGACY_SCRIPT = '/assets/js/pages/privacy-policy.js';
@@ -202,6 +207,13 @@ const SMALL_WORDS = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', '
 // two nodes tries to print the whole document and exhausts memory instead of
 // reporting the case.
 const tests = {
+  'the previous script generation is frozen and never loaded by this page'() {
+    assert.equal(page.querySelectorAll(`script[src="${PREV_SCRIPT}"]`).length, 0);
+    assert.ok(!pageHtml.includes(`${PREV_SCRIPT}"`), 'no reference to the previous script anywhere in the page');
+    assert.equal(crypto.createHash('sha256').update(prevJs).digest('hex'), PREV_SHA256,
+      `${PREV_SCRIPT} is frozen for cached copies of the previous page; put new behaviour in a new versioned file`);
+    assert.notEqual(prevJs, pageJs);
+  },
   'the header markup is the homepage header, control for control'() {
     const pageNav = page.querySelector('nav.nav-bar').cloneNode(true);
     const homeNav = home.querySelector('nav.nav-bar').cloneNode(true);

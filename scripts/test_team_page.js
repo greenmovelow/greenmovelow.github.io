@@ -6,7 +6,7 @@
 // stylesheet is cached separately from the HTML, so the page ships what it
 // needs). These tests compare the committed team/index.html with the committed
 // index.html and about/index.html, and run the real
-// /assets/js/pages/team-v3.js against the page:
+// /assets/js/pages/team-v4.js against the page:
 //   1. The header markup matches the homepage's, control for control. The
 //      only differences allowed are the wordmark (one home link here), the
 //      homepage-relative Standards link (/#standards) and aria-current on
@@ -24,7 +24,7 @@
 //   8. The header share controls work: native share, clipboard fallback,
 //      and a status message in a polite live region.
 //   9. Mixed caches: HTML and JavaScript are cached separately, so the page
-//      loads its script from a versioned path (team-v3.js) and the earlier
+//      loads its script from a versioned path (team-v4.js) and the earlier
 //      scripts stay, frozen, at their paths (team-v2.js, team.js) for cached
 //      copies of the earlier pages. Each page asks only for the script
 //      written for it.
@@ -47,8 +47,13 @@ const homeHtml = read('index.html');
 const aboutHtml = read('about', 'index.html');
 const PAGE_URL = 'https://restoring-democracy.org/team/';
 const PAGE_TITLE = "Team | Restoring Democracy's Promise";
-const PAGE_SCRIPT = '/assets/js/pages/team-v3.js';
-const teamJs = read('assets', 'js', 'pages', 'team-v3.js');
+const PAGE_SCRIPT = '/assets/js/pages/team-v4.js';
+const teamJs = read('assets', 'js', 'pages', 'team-v4.js');
+// The previous generation of this page's script (before the back-to-top accessibility
+// pass). Frozen, like the older ones: cached copies of the previous page still ask for it.
+const PREV_SCRIPT = '/assets/js/pages/team-v3.js';
+const PREV_SHA256 = 'd7667e7415bf8844362400944bb8c1af13009e2642b02abaa77eb38c44031634';
+const prevJs = read('assets', 'js', 'pages', 'team-v3.js');
 // The script of the Team page whose wordmark was two controls (a shutter
 // button with the five-activation shortcut, and a lettering link). Frozen,
 // like the legacy script below.
@@ -162,6 +167,13 @@ const text = el => el.textContent.replace(/\s+/g, ' ').trim();
 const main = team.querySelector('main');
 
 const tests = {
+  'the previous script generation is frozen and never loaded by this page'() {
+    assert.equal(team.querySelectorAll(`script[src="${PREV_SCRIPT}"]`).length, 0);
+    assert.ok(!teamHtml.includes(`${PREV_SCRIPT}"`), 'no reference to the previous script anywhere in the page');
+    assert.equal(crypto.createHash('sha256').update(prevJs).digest('hex'), PREV_SHA256,
+      `${PREV_SCRIPT} is frozen for cached copies of the previous page; put new behaviour in a new versioned file`);
+    assert.notEqual(prevJs, teamJs);
+  },
   'the header markup is the homepage header, control for control'() {
     const teamNav = team.querySelector('nav.nav-bar').cloneNode(true);
     const homeNav = home.querySelector('nav.nav-bar').cloneNode(true);
@@ -435,7 +447,7 @@ const tests = {
   async 'share uses the native share sheet, with the Team page title, text and URL'() {
     const shared = [];
     const t = load({ share: async data => { shared.push({ ...data }); } });
-    assert.equal(typeof t.context.shareThisPage, 'function', 'team-v3.js defines the action as a global');
+    assert.equal(typeof t.context.shareThisPage, 'function', 'team-v4.js defines the action as a global');
     await t.context.shareThisPage();
     assert.deepEqual(shared, [{
       title: PAGE_TITLE,

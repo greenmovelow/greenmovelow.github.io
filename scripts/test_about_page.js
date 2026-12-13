@@ -4,7 +4,7 @@
 // header rules in its own inline <style> (the stylesheet is cached separately
 // from the HTML, so the page ships what it needs). These tests compare the
 // committed about/index.html with the committed index.html, and run the real
-// /assets/js/pages/about-v3.js against the page:
+// /assets/js/pages/about-v4.js against the page:
 //   1. The header markup matches the homepage's, control for control. The
 //      only differences allowed are the wordmark (one home link here), the
 //      homepage-relative Standards link (/#standards) and aria-current on
@@ -18,7 +18,7 @@
 //   6. The header share controls work: native share, clipboard fallback,
 //      and a status message in a polite live region.
 //   7. Mixed caches: HTML and JavaScript are cached separately, so the page
-//      loads its script from a versioned path (about-v3.js) and the earlier
+//      loads its script from a versioned path (about-v4.js) and the earlier
 //      scripts stay, frozen, at their paths (about-v2.js, about.js) for
 //      cached copies of the earlier pages. Each page asks only for the
 //      script written for it.
@@ -38,8 +38,13 @@ const root = path.resolve(__dirname, '..');
 const read = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8');
 const aboutHtml = read('about', 'index.html');
 const homeHtml = read('index.html');
-const PAGE_SCRIPT = '/assets/js/pages/about-v3.js';
-const aboutJs = read('assets', 'js', 'pages', 'about-v3.js');
+const PAGE_SCRIPT = '/assets/js/pages/about-v4.js';
+const aboutJs = read('assets', 'js', 'pages', 'about-v4.js');
+// The previous generation of this page's script (before the back-to-top accessibility
+// pass). Frozen, like the older ones: cached copies of the previous page still ask for it.
+const PREV_SCRIPT = '/assets/js/pages/about-v3.js';
+const PREV_SHA256 = '2ecefc49096a0f59959bd98ed20ea5b9f2abb4b33654e7c2b948c9552c4334ed';
+const prevJs = read('assets', 'js', 'pages', 'about-v3.js');
 // The script of the About page whose wordmark was two controls (a shutter
 // button with the five-activation shortcut, and a lettering link). Frozen,
 // like the legacy script below.
@@ -154,6 +159,13 @@ const about = parseHTML(aboutHtml).document;
 const home = parseHTML(homeHtml).document;
 
 const tests = {
+  'the previous script generation is frozen and never loaded by this page'() {
+    assert.equal(about.querySelectorAll(`script[src="${PREV_SCRIPT}"]`).length, 0);
+    assert.ok(!aboutHtml.includes(`${PREV_SCRIPT}"`), 'no reference to the previous script anywhere in the page');
+    assert.equal(crypto.createHash('sha256').update(prevJs).digest('hex'), PREV_SHA256,
+      `${PREV_SCRIPT} is frozen for cached copies of the previous page; put new behaviour in a new versioned file`);
+    assert.notEqual(prevJs, aboutJs);
+  },
   'the header markup is the homepage header, control for control'() {
     const aboutNav = about.querySelector('nav.nav-bar').cloneNode(true);
     const homeNav = home.querySelector('nav.nav-bar').cloneNode(true);
@@ -310,7 +322,7 @@ const tests = {
   async 'share uses the native share sheet when there is one'() {
     const shared = [];
     const t = load({ share: async data => { shared.push({ ...data }); } });
-    assert.equal(typeof t.context.shareThisPage, 'function', 'about-v3.js defines the action as a global');
+    assert.equal(typeof t.context.shareThisPage, 'function', 'about-v4.js defines the action as a global');
     await t.context.shareThisPage();
     assert.deepEqual(shared, [{
       title: "About | Restoring Democracy's Promise",

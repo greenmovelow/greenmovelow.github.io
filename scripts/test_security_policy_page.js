@@ -45,8 +45,13 @@ const homeHtml = read('index.html');
 const markdown = read('security-policy', 'index.md');
 const PAGE_URL = 'https://restoring-democracy.org/security-policy/';
 const PAGE_TITLE = "Security & Vulnerability Disclosure Policy | Restoring Democracy's Promise";
-const PAGE_SCRIPT = '/assets/js/pages/security-policy-v2.js';
-const pageJs = read('assets', 'js', 'pages', 'security-policy-v2.js');
+const PAGE_SCRIPT = '/assets/js/pages/security-policy-v3.js';
+const pageJs = read('assets', 'js', 'pages', 'security-policy-v3.js');
+// The previous generation of this page's script (before the back-to-top accessibility
+// pass). Frozen, like the older ones: cached copies of the previous page still ask for it.
+const PREV_SCRIPT = '/assets/js/pages/security-policy-v2.js';
+const PREV_SHA256 = '113b27b549fda8c4cc48fdc657e263c6cfe690badea4d2d5f48efa12629b7345';
+const prevJs = read('assets', 'js', 'pages', 'security-policy-v2.js');
 // The previous page's script, frozen: cached copies of the previous page
 // still load it from this path. Change it only by adding a new versioned file.
 const LEGACY_SCRIPT = '/assets/js/pages/security-policy.js';
@@ -237,6 +242,13 @@ let previousHtml = null;
 try { previousHtml = git('show', 'bdf6073bd2f2f7fb0218deb6511ab3ffe226f913:security-policy/index.html'); } catch { /* see below */ }
 
 const tests = {
+  'the previous script generation is frozen and never loaded by this page'() {
+    assert.equal(page.querySelectorAll(`script[src="${PREV_SCRIPT}"]`).length, 0);
+    assert.ok(!pageHtml.includes(`${PREV_SCRIPT}"`), 'no reference to the previous script anywhere in the page');
+    assert.equal(crypto.createHash('sha256').update(prevJs).digest('hex'), PREV_SHA256,
+      `${PREV_SCRIPT} is frozen for cached copies of the previous page; put new behaviour in a new versioned file`);
+    assert.notEqual(prevJs, pageJs);
+  },
   'the header markup is the AI Use header, control for control'() {
     const mine = page.querySelector('nav.nav-bar');
     assert.equal(mine.querySelectorAll('[aria-current]').length, 0, 'the Security Policy is not a header item');
