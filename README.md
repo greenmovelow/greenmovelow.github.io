@@ -76,7 +76,8 @@ subscriber data are persisted.
 
 The same run renders the five newest items into the homepage's `#latest-feed` block in
 `index.html` (between the `latest-feed:start` / `latest-feed:end` markers) and
-commits both files together, so the lead and list are part of the initial HTML: they do
+regenerates the homepage's `index.md` from that HTML. It commits the feed, HTML, and
+Markdown together. The lead and list are part of the initial HTML: they do
 not shift the page when the page loads, and they are readable without JavaScript. In the
 browser, a small script (`/assets/js/latest-feed-v2.js`) refreshes the rows from
 `/latest-investigations.json` only when that file is newer than the cached HTML. "Newer" is decided by a feed
@@ -87,7 +88,8 @@ never moves backwards, and an older, equal, missing, or malformed revision never
 replaces the rows on the page, so a stale cached JSON cannot undo a newer
 homepage. Do not edit the generated
 block by hand; to re-render it from the committed JSON without network access,
-run `python scripts/build_latest_investigations.py --render-only`. If the
+run `python scripts/build_latest_investigations.py --render-only` followed by
+`npm run build:markdown -- --home`. If the
 markers are missing, the importer fails without changing either file.
 
 The browser renderer is a versioned asset. The homepage HTML and its scripts

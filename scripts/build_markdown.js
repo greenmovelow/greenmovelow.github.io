@@ -9,9 +9,10 @@ const root = path.resolve(__dirname, '..');
 const site = 'https://restoring-democracy.org';
 const pages = ['/', '/about/', '/corrections/', '/analytics/', '/team/', '/ai-use/', '/security-policy/'];
 const check = process.argv.includes('--check');
+const homeOnly = process.argv.includes('--home');
 let stale = false;
 
-for (const pathname of pages) {
+for (const pathname of homeOnly ? ['/'] : pages) {
   const directory = path.join(root, pathname);
   const html = fs.readFileSync(path.join(directory, 'index.html'), 'utf8');
   const { document } = parseHTML(html);
@@ -26,13 +27,9 @@ for (const pathname of pages) {
   // A keyboard skip link is useful in HTML but not in a linear document.
   if (pathname === '/ai-use/' || pathname === '/team/' || pathname === '/analytics/' || pathname === '/security-policy/' || pathname === '/corrections/') body.querySelector('.skip-link')?.remove();
   if (pathname === '/') {
-    // The browser replaces this old HTML fallback with a live JSON feed. A
-    // static Markdown copy would otherwise advertise months-old stories.
-    const liveFeed = body.querySelector('section[aria-label="Latest publications"]');
-    if (liveFeed) {
-      const replacement = document.createElement('section');
-      replacement.innerHTML = '<h2>Latest reporting</h2><p><a href="https://investigations.restoring-democracy.org/archive">Browse Investigations</a>.</p>';
-      liveFeed.replaceWith(replacement);
+    // The HTML uses CSS to separate each date from its headline.
+    for (const date of body.querySelectorAll('#latest-feed .recent-date')) {
+      date.after(document.createTextNode(' — '));
     }
   }
   for (const element of body.querySelectorAll('nav, footer, script, style, svg, button, form, noscript, template')) {
