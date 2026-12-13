@@ -23,6 +23,13 @@ HOMEPAGE_TEMPLATE = (
     "  <!-- latest-feed:end -->\n"
     "</div>\n"
 )
+JOURNALISM_TEMPLATE = (
+    "<ol id=\"journalism-feed\" class=\"desk-list\">\n"
+    "  <!-- journalism-feed:start generated -->\n"
+    "  <li>stale</li>\n"
+    "  <!-- journalism-feed:end -->\n"
+    "</ol>\n"
+)
 
 
 def rss(slugs=("supreme-court",), category="Brenna Bird"):
@@ -58,6 +65,12 @@ class FeedTests(unittest.TestCase):
         self.homepage_patch = patch.object(feed, "HOMEPAGE", self.homepage)
         self.homepage_patch.start()
         self.addCleanup(self.homepage_patch.stop)
+        # Nor the real Key Investigations page.
+        self.journalism = Path(self.temp.name) / "journalism.html"
+        self.journalism.write_text(JOURNALISM_TEMPLATE, encoding="utf-8")
+        self.journalism_patch = patch.object(feed, "JOURNALISM", self.journalism)
+        self.journalism_patch.start()
+        self.addCleanup(self.journalism_patch.stop)
 
     def previous(self, slug="supreme-court", category=SECTION_NAME, section=SECTION):
         return {
@@ -448,6 +461,60 @@ class FeedTests(unittest.TestCase):
         self.assertIsNone(data)
         self.assertEqual(self.homepage.read_text(encoding="utf-8"), page)
 
+    # Key Investigations: the same feed and revision, six dated headlines.
+
+    def test_build_renders_journalism_block_with_the_same_revision(self):
+        self.at("2026-11-14T03:00:00Z")
+        slugs = [f"story-{i}" for i in range(8)]
+        code, data, _ = self.run_build(raw=rss(slugs))
+        self.assertEqual(code, 0)
+        page = self.journalism.read_text(encoding="utf-8")
+        self.assertNotIn("<li>stale</li>", page)
+        self.assertIn(feed.render_journalism_html(data["items"]), page)
+        self.assertEqual(page.count('class="feed-link"'), feed.JOURNALISM_ITEMS)
+        self.assertIn("/p/story-5", page)
+        self.assertNotIn("/p/story-6", page)
+        self.assertIn('<time class="desk-date" datetime="2026-09-26">Sept. 26, 2026</time>', page)
+        self.assertIn('<ol id="journalism-feed" data-feed-revision="2026-11-14T03:00:00Z" class="desk-list">', page)
+        self.assertIn('data-feed-revision="2026-11-14T03:00:00Z"', self.page_revision())
+        self.assertTrue(page.endswith("  <!-- journalism-feed:end -->\n</ol>\n"))
+        before = self.journalism.stat().st_mtime_ns
+        self.at("2026-11-14T06:00:00Z")
+        self.run_build(raw=rss(slugs))
+        self.assertEqual(self.journalism.stat().st_mtime_ns, before)
+
+    def test_missing_journalism_markers_change_no_file(self):
+        for page in ("<ol id=\"journalism-feed\"></ol>\n", JOURNALISM_TEMPLATE * 2,
+                     JOURNALISM_TEMPLATE.replace('<ol id="journalism-feed"', '<ol id="other"')):
+            with self.subTest(page=page[:40]):
+                self.journalism.write_text(page, encoding="utf-8")
+                code, data, _ = self.run_build()
+                self.assertEqual(code, 1)
+                self.assertIsNone(data)
+                self.assertEqual(self.journalism.read_text(encoding="utf-8"), page)
+                self.assertEqual(self.homepage.read_text(encoding="utf-8"), HOMEPAGE_TEMPLATE)
+
+    def test_render_only_renders_both_pages(self):
+        self.seed([self.previous()], revision="2026-10-29T01:02:21Z")
+        self.assertEqual(self.render_only(), 0)
+        for path in (self.homepage, self.journalism):
+            page = path.read_text(encoding="utf-8")
+            self.assertIn("/p/supreme-court", page)
+            self.assertIn('data-feed-revision="2026-10-29T01:02:21Z"', page)
+
+    def test_journalism_render_limits_rows_escapes_and_falls_back(self):
+        many = [{"title": f"t{i}", "link": f"{feed.PUBLICATION_URL}/p/t{i}", "date": "2026-12-03"} for i in range(15)]
+        rendered = feed.render_journalism_html(many)
+        self.assertEqual(rendered.count('class="feed-link"'), 6)
+        self.assertIn(">Dec. 3, 2026</time>", rendered)
+        evil = [{"title": "<b>x</b>", "link": f'{feed.PUBLICATION_URL}/p/x"y', "date": "bad", "dateLabel": "Dec 3"}]
+        rendered = feed.render_journalism_html(evil)
+        self.assertNotIn("<b>", rendered)
+        self.assertIn('/p/x&quot;y"', rendered)
+        self.assertIn('datetime="bad">Dec 3</time>', rendered)
+        for empty in ([], None, [{"title": "x", "link": "https://example.com/p/x"}]):
+            self.assertEqual(feed.render_journalism_html(empty), feed.JOURNALISM_FALLBACK_HTML)
+
     def test_sync_rejects_malformed_revision(self):
         with self.assertRaises(ValueError):
             feed.sync_homepage([self.previous()], "not-a-revision")
@@ -464,6 +531,15 @@ class CommittedHomepageTests(unittest.TestCase):
         self.assertEqual(matches[0].group("body").strip(), feed.render_feed_html(data["items"]))
         self.assertIsNotNone(feed.parse_revision(data.get("revision")))
         self.assertIn(f'data-feed-revision="{data["revision"]}"', feed.FEED_LIST_RE.search(page).group(0))
+
+    def test_committed_journalism_block_matches_committed_json(self):
+        """journalism/index.html must show exactly the committed feed; regenerate with --render-only."""
+        data = json.loads((REPO / "latest-investigations.json").read_text(encoding="utf-8"))
+        page = (REPO / "journalism" / "index.html").read_text(encoding="utf-8")
+        matches = list(feed.JOURNALISM_BLOCK_RE.finditer(page))
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0].group("body").strip(), feed.render_journalism_html(data["items"]))
+        self.assertIn(f'data-feed-revision="{data["revision"]}"', feed.JOURNALISM_LIST_RE.search(page).group(0))
 
 
 if __name__ == "__main__":

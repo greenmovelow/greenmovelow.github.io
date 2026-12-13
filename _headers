@@ -37,6 +37,10 @@
   Content-Type: text/markdown; charset=utf-8
   Link: <https://restoring-democracy.org/ai-use/>; rel="canonical"
   Content-Signal: ai-train=no, search=yes, ai-input=yes
+/journalism/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://restoring-democracy.org/journalism/>; rel="canonical"
+  Content-Signal: ai-train=no, search=yes, ai-input=yes
 /security-policy/index.md
   Content-Type: text/markdown; charset=utf-8
   Link: <https://restoring-democracy.org/security-policy/>; rel="canonical"

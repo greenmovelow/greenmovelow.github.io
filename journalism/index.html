@@ -31,6 +31,7 @@
   <title>Key Investigations | Restoring Democracy's Promise</title>
   <meta name="description" content="Explore flagship investigations, evidence vaults, public records, and continuing accountability reporting from Restoring Democracy’s Promise.">
   <link rel="canonical" href="https://restoring-democracy.org/journalism/" />
+  <link rel="alternate" type="text/markdown" href="/journalism/index.md" title="Markdown version" />
   <meta name="robots" content="index,follow">
 
   <meta property="og:type" content="website" />
@@ -51,420 +52,665 @@
 
   <link rel="stylesheet" href="/assets/css/styles.css">
   <style>
-    /* Visible keyboard focus for every interactive element on this page. */
-    #main-content a:focus-visible,
-    .skip-link:focus-visible { outline: 2px solid #2d5c4f; outline-offset: 2px; border-radius: 3px; }
-    /* Latest-from-the-Desk rows: keep the CTA from wrapping awkwardly on narrow screens. */
-    .desk-row .desk-title { flex: 1 1 auto; }
-    .desk-row:hover .desk-title { color: #2d5c4f; }
+    /* Key Investigations page styles. /assets/css/styles.css is left
+       untouched: HTML and CSS are cached separately, so everything this markup
+       needs beyond the stylesheet already deployed is defined here and travels
+       with the page. The header, masthead, footer, share-status and
+       back-to-top rules are the AI Use page's own (same class names, same
+       values); scripts/test_journalism_page.js fails if they drift. */
+
+    /* ── Shared with the homepage: header ── */
+    /* Header: the official gold wordmark (shutter and RDP lettering in one
+       image, 3:1), cropped from /assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png
+       and drawn at the homepage's size: 120x40, and 132x44 from 1180px. Here
+       the whole mark is one link to the homepage. The homepage alone splits
+       it into a shutter button and a lettering link. */
+    .site-wordmark { display: block; height: 2.5rem; width: auto; max-width: none; }
+    @media (min-width: 1180px) { .site-wordmark { height: 2.75rem; } }
+    /* Desktop nav: labels never wrap. From 1024px to 1179px the full nav only
+       just fits beside the wordmark, so it runs slightly tighter there. */
+    .home-nav > * { white-space: nowrap; flex-shrink: 0; }
+    @media (min-width: 1024px) and (max-width: 1179.98px) {
+      .home-nav { gap: .75rem; }
+      .home-nav .nav-link { font-size: .8125rem; }
+    }
+
+    /* ── Shared with the homepage: masthead ── */
+    /* Masthead: the publication name sits directly under the header bar. */
+    .home-masthead { padding-top: 1.25rem; padding-bottom: 1.75rem; }
+    .home-masthead h1 { text-wrap: balance; }
+    .home-masthead p { margin-top: .75rem; line-height: 1.375; }
+    @media (min-width: 768px) {
+      .home-masthead { padding-top: 2.25rem; padding-bottom: 2.5rem; }
+      .home-masthead p { margin-top: 1rem; line-height: 1.625; }
+    }
+
+    /* ── Shared with the homepage: footer ── */
+    .home-footer { border-color: rgba(255, 255, 255, .1); }
+    .footer-rule { border-top: 1px solid rgba(255, 255, 255, .1); }
+    .footer-muted { color: rgba(246, 247, 248, .8); }
+    .footer-hover { transition: color .15s; }
+    .footer-hover:hover { color: #F6F7F8; text-decoration: underline; text-underline-offset: 4px; }
+    .footer-contact-link { text-decoration: underline; text-decoration-color: rgba(246, 247, 248, .5); text-underline-offset: 4px; transition: text-decoration-color .15s; }
+    .footer-contact-link:hover { text-decoration-color: #F6F7F8; }
+
+    /* ── Key Investigations: the directory on warm paper ── */
+    /* A wider column than the policy pages, for a directory: headings and
+       links run the width, introductions and descriptions stay at reading
+       length. Sections are separated by hairlines, as on the policy pages. */
+    .inv-body { padding-bottom: 3rem; }
+    .inv-wrap { max-width: 72rem; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
+    .inv-section { border-top: 1px solid #d9d4c7; padding-top: 2rem; margin-top: 2rem; }
+    .inv-section:first-child { border-top: 0; margin-top: 0; padding-top: 1.75rem; }
+    .inv-body h2 { font-family: 'Lora', Georgia, Cambria, 'Times New Roman', serif; font-weight: 700; font-size: 1.5rem; line-height: 1.25; color: #24473e; text-wrap: balance; }
+    .inv-body h3 { font-family: 'Lora', Georgia, Cambria, 'Times New Roman', serif; font-weight: 700; font-size: 1.1875rem; line-height: 1.3; color: #24473e; text-wrap: pretty; overflow-wrap: break-word; }
+    .inv-intro { margin-top: .5rem; max-width: 42rem; font-size: 1rem; line-height: 1.6; color: #334155; }
+    .inv-desc { margin-top: .5rem; max-width: 40rem; font-size: .9375rem; line-height: 1.6; color: #334155; overflow-wrap: break-word; }
+    /* Small plain label above an entry: the kind of exhibit or the subject. */
+    .inv-kicker { display: block; font-size: .75rem; line-height: 1.4; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #2d5c4f; }
+    /* Links to the reporting: green, semibold, an arrow after each. A
+       north-east arrow marks a link that opens the article on the
+       investigations site in a new tab. */
+    .inv-links { margin-top: .75rem; display: flex; flex-direction: column; gap: .375rem; list-style: none; padding: 0; }
+    .inv-body a.inv-link { font-size: .9375rem; line-height: 1.45; font-weight: 600; color: #2d5c4f; transition: color .15s; }
+    .inv-body a.inv-link:hover { color: #24473e; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .inv-body [id] { scroll-margin-top: 1.25rem; }
+    @media (min-width: 768px) {
+      .inv-body { padding-bottom: 4rem; }
+      .inv-section { padding-top: 2.5rem; margin-top: 2.5rem; }
+      .inv-section:first-child { padding-top: 2.5rem; }
+      .inv-body h2 { font-size: 1.875rem; }
+      .inv-intro { font-size: 1.0625rem; }
+    }
+
+    /* Flagship investigations: the first one leads at full width with a
+       larger headline; the other six follow in two, then three, columns. */
+    .flagship-grid { margin-top: 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2.5rem; }
+    .flagship { min-width: 0; border-top: 1px solid rgba(36, 71, 62, .14); padding: 1.25rem 0 1.375rem; }
+    .flagship-lead { border-top: 2px solid #24473e; padding-top: 1.25rem; }
+    .flagship-lead h3 { font-size: 1.625rem; line-height: 1.2; letter-spacing: -.01em; }
+    .flagship-lead .inv-desc { font-size: 1rem; }
+    @media (min-width: 768px) {
+      .flagship-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flagship-lead { grid-column: 1 / -1; padding-bottom: 1.75rem; }
+      .flagship-lead h3 { font-size: 2.125rem; }
+      .flagship-lead .inv-desc { font-size: 1.0625rem; max-width: 44rem; }
+      .flagship-lead .inv-links { flex-direction: row; flex-wrap: wrap; column-gap: 1.75rem; }
+    }
+    @media (min-width: 1024px) { .flagship-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    /* Investigative series: one ruled row each; the links sit to the right
+       from 768px. */
+    .series-list { margin-top: 1.25rem; }
+    .series-item { border-top: 1px solid rgba(36, 71, 62, .14); padding: 1rem 0; }
+    .series-item h3 { font-size: 1.0625rem; }
+    .series-item .inv-desc { margin-top: .25rem; }
+    .series-item .inv-links { margin-top: .5rem; }
+    @media (min-width: 768px) {
+      .series-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2.5rem; align-items: baseline; }
+      .series-item .inv-links { margin-top: 0; align-items: flex-end; text-align: right; }
+    }
+
+    /* Latest investigations: six dated headlines generated from the feed
+       (see the markers below and /assets/js/pages/journalism-v2.js), two
+       columns from 1024px, then the archive link. */
+    .desk-list { margin-top: 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2.5rem; }
+    .desk-list li { min-width: 0; border-top: 1px solid rgba(36, 71, 62, .14); }
+    .desk-list a { display: block; padding: .875rem 0; }
+    .desk-date { display: block; font-size: .8125rem; line-height: 1.4; color: #475569; font-variant-numeric: tabular-nums; }
+    .desk-title { display: block; margin-top: .25rem; font-size: 1.0625rem; line-height: 1.35; font-weight: 700; color: #24473e; overflow-wrap: break-word; text-wrap: pretty; }
+    .desk-list a:hover .desk-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .desk-empty { padding: .875rem 0; font-size: 1rem; line-height: 1.6; color: #334155; }
+    .inv-archive { margin-top: 1.5rem; }
+    .archive-link { border: 2px solid #24473e; color: #24473e; transition: background-color .15s, color .15s; display: inline-flex; align-items: center; gap: .375rem; border-radius: 9999px; padding: .625rem 1.25rem; font-size: .9375rem; line-height: 1.4; font-weight: 600; }
+    .archive-link:hover { background: #24473e; color: #F6F7F8; }
+    @media (min-width: 1024px) {
+      .desk-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .desk-title { font-size: 1.125rem; }
+    }
+
+    /* Evidence vaults and exhibits: a ruled directory, two then three
+       columns. */
+    .vault-grid { margin-top: 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2.5rem; }
+    .vault { min-width: 0; border-top: 1px solid rgba(36, 71, 62, .14); padding: 1rem 0 1.125rem; }
+    .vault h3 { margin-top: .25rem; font-size: 1.0625rem; }
+    .vault .inv-desc { margin-top: .25rem; }
+    .vault .inv-links { margin-top: .5rem; }
+    @media (min-width: 640px) { .vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .vault-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    /* Browse by subject: the subject, then the defining investigation. */
+    .subject-grid { margin-top: 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2.5rem; }
+    .subject-grid li { min-width: 0; border-top: 1px solid rgba(36, 71, 62, .14); }
+    .subject-grid a { display: block; padding: .875rem 0; }
+    .subject-title { display: block; margin-top: .25rem; font-family: 'Lora', Georgia, Cambria, 'Times New Roman', serif; font-size: 1.0625rem; line-height: 1.35; font-weight: 700; color: #24473e; }
+    .subject-grid a:hover .subject-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    @media (min-width: 640px) { .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .subject-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    /* Share feedback for the header share controls: a short status line that
+       is always in the accessibility tree and only visible while it has text. */
+    .share-toast { position: fixed; left: 50%; bottom: 1.25rem; z-index: 60; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 6rem); padding: .625rem 1rem; border-radius: .5rem; background: #24473e; color: #F6F7F8; font-size: .875rem; line-height: 1.4; text-align: center; box-shadow: 0 4px 16px rgba(0, 0, 0, .2); transition: opacity .2s; }
+    .share-toast:empty { opacity: 0; padding: 0; box-shadow: none; pointer-events: none; }
+
+    /* Back to top: the shared control, without its gold arrow and border. */
+    .back-to-top { color: #F6F7F8; border-color: rgba(246, 247, 248, .35); }
+    .back-to-top:hover { border-color: #F6F7F8; }
+    /* The control floats over the page's last lines; the footer keeps a
+       little extra room below its last line so nothing ends up under it. */
+    .inv-footer { padding-bottom: 4.5rem; }
+    @media (min-width: 768px) { .inv-footer { padding-bottom: 3rem; } }
+
+    /* Keyboard focus: the site-wide gold ring stays in the header; it is too
+       faint on warm paper, and near-white reads best on green. */
+    main :focus-visible, .back-to-top:focus-visible { outline: 2px solid #24473e; outline-offset: 3px; }
+    main .on-green :focus-visible, footer :focus-visible { outline: 2px solid #F6F7F8; outline-offset: 3px; }
+    /* The share fallback's canonical address: one tap selects all of it. */
+    .share-toast .share-url { display: block; margin-top: .25rem; font-weight: 600; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+
+    /* Reduced motion: no smooth scrolling, sliding menu or fading control. */
+    @media (prefers-reduced-motion: reduce) {
+      html.scroll-smooth { scroll-behavior: auto; }
+      .mobile-menu, .back-to-top, .share-toast { transition: none; }
+    }
+    @media print {
+      .nav-bar, .mobile-menu, .back-to-top, .share-toast { display: none !important; }
+      .inv-body a { color: #161616; }
+    }
   </style>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Key Investigations",
-  "url": "https://restoring-democracy.org/journalism/",
-  "description": "Flagship investigations, evidence vaults, public records, and continuing accountability reporting from Restoring Democracy's Promise.",
-  "isPartOf": { "@type": "WebSite", "name": "Restoring Democracy's Promise", "url": "https://restoring-democracy.org/" },
-  "publisher": { "@type": "NewsMediaOrganization", "name": "Restoring Democracy's Promise", "url": "https://restoring-democracy.org/" },
-  "mainEntity": {
-    "@type": "ItemList",
-    "name": "Flagship Investigations",
-    "itemListOrder": "https://schema.org/ItemListOrderAscending",
-    "numberOfItems": 7,
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "The God Machine", "url": "https://restoring-democracy.org/the-god-machine/" },
-      { "@type": "ListItem", "position": 2, "name": "The Pincer Movement", "url": "https://restoring-democracy.org/pincer-dataviz/" },
-      { "@type": "ListItem", "position": 3, "name": "The Cross and the Capitol", "url": "https://restoring-democracy.org/cross-and-capitol/" },
-      { "@type": "ListItem", "position": 4, "name": "SAVE and the National Identity Layer", "url": "https://restoring-democracy.org/save_america_act/" },
-      { "@type": "ListItem", "position": 5, "name": "The ALPR Leviathan", "url": "https://restoring-democracy.org/alpr-trap/" },
-      { "@type": "ListItem", "position": 6, "name": "IPERS and Pension Privatization", "url": "https://restoring-democracy.org/iowa-doge-pension-privatize/" },
-      { "@type": "ListItem", "position": 7, "name": "The DEI Hoax", "url": "https://investigations.restoring-democracy.org/p/the-dei-hoax-iowas-attorney-general" }
-    ]
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Key Investigations",
+    "url": "https://restoring-democracy.org/journalism/",
+    "description": "Flagship investigations, evidence vaults, public records, and continuing accountability reporting from Restoring Democracy's Promise.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://restoring-democracy.org/#website",
+      "name": "Restoring Democracy's Promise",
+      "url": "https://restoring-democracy.org/"
+    },
+    "publisher": {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://restoring-democracy.org/#organization",
+      "name": "Restoring Democracy's Promise",
+      "alternateName": "RDP",
+      "url": "https://restoring-democracy.org/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://restoring-democracy.org/assets/Square_logo_green.png",
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "name": "Flagship Investigations",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": 7,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "The God Machine", "url": "https://restoring-democracy.org/the-god-machine/" },
+        { "@type": "ListItem", "position": 2, "name": "The Pincer Movement", "url": "https://restoring-democracy.org/pincer-dataviz/" },
+        { "@type": "ListItem", "position": 3, "name": "The Cross and the Capitol", "url": "https://restoring-democracy.org/cross-and-capitol/" },
+        { "@type": "ListItem", "position": 4, "name": "SAVE and the National Identity Layer", "url": "https://restoring-democracy.org/save_america_act/" },
+        { "@type": "ListItem", "position": 5, "name": "The ALPR Leviathan", "url": "https://restoring-democracy.org/alpr-trap/" },
+        { "@type": "ListItem", "position": 6, "name": "IPERS and Pension Privatization", "url": "https://restoring-democracy.org/iowa-doge-pension-privatize/" },
+        { "@type": "ListItem", "position": 7, "name": "The DEI Hoax", "url": "https://investigations.restoring-democracy.org/p/the-dei-hoax-iowas-attorney-general" }
+      ]
+    }
   }
-}
-</script>
+  </script>
+
+  <script src="/assets/js/actions.js" defer></script>
 </head>
 <body class="bg-brand-cream text-brand-offblack font-sans antialiased">
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <nav class="nav-bar fixed top-0 left-0 right-0 z-50 bg-brand-green-dark" role="navigation" aria-label="Main navigation">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header: the AI Use and Security Policy header (the homepage's header
+       with the wordmark as one home link and an inert closed mobile menu),
+       with Key Investigations marked as the current page.
+       scripts/test_journalism_page.js compares the two. -->
+  <nav class="nav-bar fixed top-0 left-0 right-0 z-50 bg-brand-green-dark"
+       role="navigation" aria-label="Main navigation">
     <div class="max-w-7xl mx-auto px-4 lg:px-6">
       <div class="flex items-center justify-between h-16 lg:h-[68px]">
-        <a href="/" class="flex items-center gap-3 flex-shrink-0 group">
-          <img id="main-logo" width="40" height="40" src="/assets/Square_logo_transparent.png" alt="Restoring Democracy's Promise home" class="h-9 w-9 lg:h-10 lg:w-10 drop-shadow-md">
-          <span class="text-brand-gold font-serif font-bold text-base lg:text-lg tracking-tight group-hover:text-brand-orange transition-colors leading-tight">RDP</span>
+
+        <!-- Official horizontal wordmark as a single home link: a tap anywhere
+             on the mark, shutter or lettering, goes to the homepage. -->
+        <a href="/" class="site-brand flex items-center flex-shrink-0 drop-shadow-md">
+          <picture>
+            <source type="image/webp"
+                    srcset="/assets/rdp-wordmark-gold-header-240.webp 240w, /assets/rdp-wordmark-gold-header-360.webp 360w"
+                    sizes="(min-width:1180px) 132px, 120px">
+            <img src="/assets/rdp-wordmark-gold-header-240.png"
+                 alt="Restoring Democracy's Promise home"
+                 width="240" height="80" decoding="async" class="site-wordmark">
+          </picture>
         </a>
-        <div class="hidden lg:flex items-center gap-5">
-          <a href="/#investigations" class="nav-link text-brand-sand text-sm">Investigations</a>
-          <a href="/analytics/" class="nav-link text-brand-sand text-sm">Analytics</a>
-          <a href="/about/" class="nav-link text-brand-sand text-sm">About</a>
-          <a href="/team/" class="nav-link text-brand-sand text-sm">Team</a>
-          <a href="/#standards" class="nav-link text-brand-sand text-sm">Standards</a>
-          <a href="https://investigations.restoring-democracy.org/"
-             class="nav-link text-brand-gold text-sm font-semibold inline-flex items-center gap-1 whitespace-nowrap">
+
+        <div class="home-nav hidden lg:flex items-center gap-6">
+          <a href="/journalism/"       class="nav-link text-brand-sand text-sm" aria-current="page">Key Investigations</a>
+          <a href="/analytics/"       class="nav-link text-brand-sand text-sm">Analytics</a>
+          <a href="/about/"           class="nav-link text-brand-sand text-sm">About</a>
+          <a href="/team/"            class="nav-link text-brand-sand text-sm">Team</a>
+          <a href="/#standards"       class="nav-link text-brand-sand text-sm">Standards</a>
+          <a href="https://investigations.restoring-democracy.org"
+             class="nav-link text-brand-gold text-sm font-semibold inline-flex items-center gap-1">
             Browse Investigations
             <svg width="11" height="11" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
-          <a href="/secure-tips/" class="nav-link text-brand-sand text-sm">Secure Tips</a>
-          <a href="https://investigations.restoring-democracy.org/subscribe" class="ml-2 bg-brand-gold text-brand-offblack text-sm font-bold py-2 px-5 rounded-full hover:bg-brand-orange transition-all duration-200 shadow-md">Subscribe</a>
+          <a href="https://investigations.restoring-democracy.org/feed"
+             aria-label="RSS feed" title="RSS feed"
+             class="p-1.5 rounded text-brand-sand/80 hover:text-brand-orange transition-colors">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.18 17.82a2.18 2.18 0 1 0 0-4.36 2.18 2.18 0 0 0 0 4.36ZM4 11.06A8.94 8.94 0 0 1 12.94 20h-2.4A6.54 6.54 0 0 0 4 13.46v-2.4Zm0-4.06A13 13 0 0 1 17 20h-2.4A10.6 10.6 0 0 0 4 9.4V7Z"/></svg>
+          </a>
+          <a href="/secure-tips/"    class="nav-link text-brand-sand text-sm">Secure Tips</a>
+          <button data-action="shareThisPage" title="Share this page"
+                  class="p-2 rounded-md text-brand-sand/80 hover:text-brand-gold transition-colors"
+                  aria-label="Share this page">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+          <a href="https://investigations.restoring-democracy.org/subscribe"
+             class="ml-1 bg-brand-gold text-brand-offblack text-xs font-bold py-2 px-4 rounded-full
+                    hover:bg-brand-orange transition-all duration-200 shadow-md tracking-wide uppercase">
+            Subscribe
+          </a>
         </div>
-        <button id="mobile-toggle" class="lg:hidden p-2 text-brand-sand hover:text-brand-gold transition" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+
+        <button id="mobile-toggle"
+                class="lg:hidden p-2 text-brand-sand hover:text-brand-gold transition"
+                aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="w-6 h-6" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
         </button>
       </div>
     </div>
-    <div id="mobile-menu" class="mobile-menu lg:hidden bg-brand-green-dark border-t border-brand-gold/10">
-      <div class="max-w-7xl mx-auto px-4 py-3 space-y-1">
-        <a href="/#investigations" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Investigations</a>
-        <a href="/analytics/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Analytics</a>
-        <a href="/about/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">About</a>
-        <a href="/team/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Team</a>
-        <a href="/#standards" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Standards</a>
-        <a href="https://investigations.restoring-democracy.org/" class="block py-2.5 px-3 text-brand-gold hover:text-brand-sand text-sm font-semibold rounded transition">Browse Investigations &#8599;</a>
+
+    <div id="mobile-menu" inert aria-hidden="true"
+         class="mobile-menu lg:hidden bg-brand-green-dark border-t border-brand-gold/10">
+      <div class="max-w-7xl mx-auto px-4 py-3 space-y-0.5">
+        <a href="/journalism/"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition" aria-current="page">Key Investigations</a>
+        <a href="/analytics/"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Analytics</a>
+        <a href="/about/"         class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">About</a>
+        <a href="/team/"          class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Team</a>
+        <a href="/#standards"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Standards</a>
+        <a href="https://investigations.restoring-democracy.org"
+           class="block py-2.5 px-3 text-brand-gold hover:text-brand-sand text-sm font-semibold rounded transition">Browse Investigations &#8599;</a>
         <a href="/secure-tips/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Secure Tips</a>
-        <div class="pt-2 pb-1"><a href="https://investigations.restoring-democracy.org/subscribe" class="block text-center bg-brand-gold text-brand-offblack text-sm font-bold py-2.5 px-5 rounded-full">Subscribe</a></div>
+        <button data-action="shareThisPage"
+                class="w-full text-left py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">
+          Share This Page
+        </button>
+        <div class="pt-2 pb-1">
+          <a href="https://investigations.restoring-democracy.org/subscribe"
+             class="block text-center bg-brand-gold text-brand-offblack text-sm font-bold py-2.5 px-5 rounded-full">
+            Subscribe
+          </a>
+        </div>
       </div>
     </div>
   </nav>
   <div class="h-16 lg:h-[68px]" aria-hidden="true"></div>
 
-  <header class="hero-section py-16 md:py-20 px-4 text-center">
-    <div class="max-w-4xl mx-auto">
-      <p class="text-brand-sand/80 uppercase text-xs tracking-[0.18em]">Journalism Desk</p>
-      <h1 class="mt-4 font-serif text-4xl md:text-5xl font-bold text-brand-gold">Key Investigations</h1>
-      <p class="mt-5 text-brand-sand text-base md:text-lg max-w-3xl mx-auto">Evidence-driven reporting on democracy, surveillance, state power, and the machinery behind public decisions.</p>
+  <!-- Masthead: text only, on the homepage's solid green. -->
+  <header class="home-masthead bg-brand-green-dark px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-sand tracking-tight leading-tight">Key Investigations</h1>
+      <p class="text-base md:text-lg text-brand-white max-w-2xl mx-auto">Evidence-driven reporting on democracy, surveillance, state power, and the machinery behind public decisions.</p>
     </div>
   </header>
 
-  <main id="main-content" class="max-w-6xl mx-auto px-4 py-12 space-y-14">
+  <main id="main-content" tabindex="-1" class="inv-body">
+    <div class="inv-wrap">
 
-    <!-- ══════════ FLAGSHIP INVESTIGATIONS ══════════ -->
-    <section aria-labelledby="flagship-investigations">
-      <h2 id="flagship-investigations" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark mb-2">Flagship Investigations</h2>
-      <p class="text-slate-700 mb-6 max-w-3xl">Major bodies of reporting built from public records, contracts, court filings, and financial disclosures.</p>
+      <!-- ══════════ FLAGSHIP INVESTIGATIONS ══════════ -->
+      <section class="inv-section" aria-labelledby="flagship-investigations">
+        <h2 id="flagship-investigations">Flagship Investigations</h2>
+        <p class="inv-intro">Major bodies of reporting built from public records, contracts, court filings, and financial disclosures.</p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="flagship-grid">
+          <article class="flagship flagship-lead">
+            <h3>The God Machine</h3>
+            <p class="inv-desc">How model legislation, dark-money networks, faith-based credentialing, and a tax-exempt nonprofit created a pipeline for placing religious chaplains in public schools.</p>
+            <ul class="inv-links">
+              <li><a href="/the-god-machine/" class="inv-link">Read the investigation <span aria-hidden="true">&rarr;</span></a></li>
+              <li><a href="/credentialing-gap/" class="inv-link">Explore the evidence <span aria-hidden="true">&rarr;</span></a></li>
+            </ul>
+          </article>
 
-        <article class="section-card inv-card p-6 md:p-8 md:col-span-2 border-l-4 border-l-brand-gold">
-          <span class="badge bg-brand-gold/20 text-brand-green-dark">Flagship Investigation</span>
-          <h3 class="mt-3 font-serif text-2xl md:text-3xl font-bold text-brand-green-dark">The God Machine</h3>
-          <p class="mt-3 text-slate-700 max-w-3xl">How model legislation, dark-money networks, faith-based credentialing, and a tax-exempt nonprofit created a pipeline for placing religious chaplains in public schools.</p>
-          <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-            <a href="/the-god-machine/" class="text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Read the investigation &rarr;</a>
-            <a href="/credentialing-gap/" class="text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Explore the evidence &rarr;</a>
-          </div>
-        </article>
+          <article class="flagship">
+            <h3>The Pincer Movement</h3>
+            <p class="inv-desc">A systems-level investigation mapping the ideological, financial, and organizational architecture behind coordinated attacks on democratic institutions.</p>
+            <ul class="inv-links">
+              <li><a href="/pincer-dataviz/" class="inv-link">Open the interactive dossier <span aria-hidden="true">&rarr;</span></a></li>
+              <li><a href="/pincer-financial/" class="inv-link">Follow the money <span aria-hidden="true">&rarr;</span></a></li>
+              <li><a href="https://investigations.restoring-democracy.org/p/exclusive-the-pincer-movement" target="_blank" rel="noopener noreferrer" class="inv-link">Read the original investigation <span aria-hidden="true">&#8599;</span></a></li>
+            </ul>
+          </article>
 
-        <article class="section-card inv-card p-6">
-          <h3 class="font-serif text-xl font-bold text-brand-green-dark">The Pincer Movement</h3>
-          <p class="mt-2 text-slate-700 text-sm">A systems-level investigation mapping the ideological, financial, and organizational architecture behind coordinated attacks on democratic institutions.</p>
-          <div class="mt-4 flex flex-col gap-2">
-            <a href="/pincer-dataviz/" class="text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Open the interactive dossier &rarr;</a>
-            <a href="/pincer-financial/" class="text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Follow the money &rarr;</a>
-            <a href="https://investigations.restoring-democracy.org/p/exclusive-the-pincer-movement" target="_blank" rel="noopener noreferrer" class="text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Read the original investigation &rarr;</a>
-          </div>
-        </article>
+          <article class="flagship">
+            <h3>The Cross and the Capitol</h3>
+            <p class="inv-desc">A multipart investigation into the pipeline connecting churches, advocacy networks, model legislation, and state political power.</p>
+            <ul class="inv-links">
+              <li><a href="/cross-and-capitol/" class="inv-link">Open the series hub <span aria-hidden="true">&rarr;</span></a></li>
+            </ul>
+          </article>
 
-        <article class="section-card inv-card p-6">
-          <h3 class="font-serif text-xl font-bold text-brand-green-dark">The Cross and the Capitol</h3>
-          <p class="mt-2 text-slate-700 text-sm">A multipart investigation into the pipeline connecting churches, advocacy networks, model legislation, and state political power.</p>
-          <div class="mt-4 flex flex-col gap-2">
-            <a href="/cross-and-capitol/" class="text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Open the series hub &rarr;</a>
-          </div>
-        </article>
+          <article class="flagship">
+            <h3>SAVE and the National Identity Layer</h3>
+            <p class="inv-desc">How an immigration-status verification system expanded into licensing, voter screening, identity resolution, and cross-agency governance.</p>
+            <ul class="inv-links">
+              <li><a href="/save_america_act/" class="inv-link">Read the investigation <span aria-hidden="true">&rarr;</span></a></li>
+              <li><a href="/save_iowa/" class="inv-link">Open the Iowa case study <span aria-hidden="true">&rarr;</span></a></li>
+            </ul>
+          </article>
 
-        <article class="section-card inv-card p-6">
-          <h3 class="font-serif text-xl font-bold text-brand-green-dark">SAVE and the National Identity Layer</h3>
-          <p class="mt-2 text-slate-700 text-sm">How an immigration-status verification system expanded into licensing, voter screening, identity resolution, and cross-agency governance.</p>
-          <div class="mt-4 flex flex-col gap-2">
-            <a href="/save_america_act/" class="text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Read the investigation &rarr;</a>
-            <a href="/save_iowa/" class="text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Open the Iowa case study &rarr;</a>
-          </div>
-        </article>
+          <article class="flagship">
+            <h3>The ALPR Leviathan</h3>
+            <p class="inv-desc">Public records, contracts, policies, and data flows behind Iowa’s rapidly expanding automated license-plate surveillance network.</p>
+            <ul class="inv-links">
+              <li><a href="/alpr-trap/" class="inv-link">Open the interactive exhibit <span aria-hidden="true">&rarr;</span></a></li>
+              <li><a href="/iowa-alpr-reform/" class="inv-link">Read the bill analysis <span aria-hidden="true">&rarr;</span></a></li>
+            </ul>
+          </article>
 
-        <article class="section-card inv-card p-6">
-          <h3 class="font-serif text-xl font-bold text-brand-green-dark">The ALPR Leviathan</h3>
-          <p class="mt-2 text-slate-700 text-sm">Public records, contracts, policies, and data flows behind Iowa’s rapidly expanding automated license-plate surveillance network.</p>
-          <div class="mt-4 flex flex-col gap-2">
-            <a href="/alpr-trap/" class="text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Open the interactive exhibit &rarr;</a>
-            <a href="/iowa-alpr-reform/" class="text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Read the bill analysis &rarr;</a>
-          </div>
-        </article>
+          <article class="flagship">
+            <h3>IPERS and Pension Privatization</h3>
+            <p class="inv-desc">Investigations into conflicts of interest, private-market fees, governance failures, and efforts to redirect public retirement assets.</p>
+            <ul class="inv-links">
+              <li><a href="/iowa-doge-pension-privatize/" class="inv-link">Launch the interactive investigation <span aria-hidden="true">&rarr;</span></a></li>
+              <li><a href="/ipers-wiggins/" class="inv-link">Read the court-filing exhibit <span aria-hidden="true">&rarr;</span></a></li>
+            </ul>
+          </article>
 
-        <article class="section-card inv-card p-6">
-          <h3 class="font-serif text-xl font-bold text-brand-green-dark">IPERS and Pension Privatization</h3>
-          <p class="mt-2 text-slate-700 text-sm">Investigations into conflicts of interest, private-market fees, governance failures, and efforts to redirect public retirement assets.</p>
-          <div class="mt-4 flex flex-col gap-2">
-            <a href="/iowa-doge-pension-privatize/" class="text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Launch the interactive investigation &rarr;</a>
-            <a href="/ipers-wiggins/" class="text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Read the court-filing exhibit &rarr;</a>
-          </div>
-        </article>
+          <article class="flagship">
+            <h3>The DEI Hoax</h3>
+            <p class="inv-desc">A statistical and documentary examination of Iowa’s six-hour investigation announcement&mdash;and the silence that followed.</p>
+            <ul class="inv-links">
+              <li><a href="https://investigations.restoring-democracy.org/p/the-dei-hoax-iowas-attorney-general" target="_blank" rel="noopener noreferrer" class="inv-link">Read the investigation <span aria-hidden="true">&#8599;</span></a></li>
+            </ul>
+          </article>
+        </div>
+      </section>
 
-        <article class="section-card inv-card p-6">
-          <h3 class="font-serif text-xl font-bold text-brand-green-dark">The DEI Hoax</h3>
-          <p class="mt-2 text-slate-700 text-sm">A statistical and documentary examination of Iowa’s six-hour investigation announcement&mdash;and the silence that followed.</p>
-          <div class="mt-4 flex flex-col gap-2">
-            <a href="https://investigations.restoring-democracy.org/p/the-dei-hoax-iowas-attorney-general" target="_blank" rel="noopener noreferrer" class="text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Read the investigation &rarr;</a>
-          </div>
-        </article>
+      <!-- ══════════ INVESTIGATIVE SERIES ══════════ -->
+      <section class="inv-section" aria-labelledby="investigative-series">
+        <h2 id="investigative-series">Investigative Series</h2>
+        <p class="inv-intro">Continuing bodies of reporting that follow institutions, contracts, legislation, money, and power over time.</p>
 
-      </div>
-    </section>
+        <ul class="series-list">
+          <li class="series-item">
+            <div>
+              <h3>The Cross and the Capitol</h3>
+              <p class="inv-desc">Iowa’s church-to-statehouse pipeline, traced across five parts.</p>
+            </div>
+            <ul class="inv-links">
+              <li><a href="/cross-and-capitol/" class="inv-link">Open series <span aria-hidden="true">&rarr;</span></a></li>
+            </ul>
+          </li>
+          <li class="series-item">
+            <div>
+              <h3>The Pincer Movement</h3>
+              <p class="inv-desc">The ideological and financial architecture behind coordinated institutional pressure.</p>
+            </div>
+            <ul class="inv-links">
+              <li><a href="/pincer-dataviz/" class="inv-link">Explore coverage <span aria-hidden="true">&rarr;</span></a></li>
+            </ul>
+          </li>
+          <li class="series-item">
+            <div>
+              <h3>SAVE and Identity Infrastructure</h3>
+              <p class="inv-desc">A verification system becoming a national identity layer, from federal bill to state contract.</p>
+            </div>
+            <ul class="inv-links">
+              <li><a href="/save_america_act/" class="inv-link">Open series <span aria-hidden="true">&rarr;</span></a></li>
+            </ul>
+          </li>
+          <li class="series-item">
+            <div>
+              <h3>Surveillance and ALPR Systems</h3>
+              <p class="inv-desc">Plate readers, contracts, and the data flows behind warrantless location tracking.</p>
+            </div>
+            <ul class="inv-links">
+              <li><a href="/alpr-trap/" class="inv-link">Explore coverage <span aria-hidden="true">&rarr;</span></a></li>
+            </ul>
+          </li>
+          <li class="series-item">
+            <div>
+              <h3>IPERS and Public Finance</h3>
+              <p class="inv-desc">Pension governance, fees, and the push to redirect public retirement assets.</p>
+            </div>
+            <ul class="inv-links">
+              <li><a href="/ipers-wiggins/" class="inv-link">View investigation <span aria-hidden="true">&rarr;</span></a></li>
+            </ul>
+          </li>
+          <li class="series-item">
+            <div>
+              <h3>RAGA and State Power</h3>
+              <p class="inv-desc">Out-of-state money moving through attorney general races, and the national machine behind it.</p>
+            </div>
+            <ul class="inv-links">
+              <li><a href="/infographics/bird-raga-money-trail/" class="inv-link">View the money trail <span aria-hidden="true">&rarr;</span></a></li>
+              <li><a href="https://investigations.restoring-democracy.org/p/bird-thanked-iowa-the-money-came" target="_blank" rel="noopener noreferrer" class="inv-link">Read the investigation <span aria-hidden="true">&#8599;</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </section>
 
-    <!-- ══════════ INVESTIGATIVE SERIES ══════════ -->
-    <section aria-labelledby="investigative-series">
-      <h2 id="investigative-series" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark mb-2">Investigative Series</h2>
-      <p class="text-slate-700 mb-6 max-w-3xl">Continuing bodies of reporting that follow institutions, contracts, legislation, money, and power over time.</p>
+      <!-- ══════════ LATEST INVESTIGATIONS ══════════ -->
+      <section class="inv-section" aria-labelledby="latest-desk">
+        <h2 id="latest-desk">Latest Investigations</h2>
+        <p class="inv-intro">New reporting, document-driven investigations, and continuing accountability coverage from Restoring Democracy’s Promise.</p>
 
-      <ul class="space-y-3">
-        <li class="section-card inv-card p-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-          <div class="min-w-0">
-            <h3 class="font-serif text-lg font-bold text-brand-green-dark">The Cross and the Capitol</h3>
-            <p class="mt-1 text-slate-700 text-sm">Iowa’s church-to-statehouse pipeline, traced across five parts.</p>
-          </div>
-          <a href="/cross-and-capitol/" class="flex-shrink-0 text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Open series &rarr;</a>
-        </li>
-        <li class="section-card inv-card p-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-          <div class="min-w-0">
-            <h3 class="font-serif text-lg font-bold text-brand-green-dark">The Pincer Movement</h3>
-            <p class="mt-1 text-slate-700 text-sm">The ideological and financial architecture behind coordinated institutional pressure.</p>
-          </div>
-          <a href="/pincer-dataviz/" class="flex-shrink-0 text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Explore coverage &rarr;</a>
-        </li>
-        <li class="section-card inv-card p-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-          <div class="min-w-0">
-            <h3 class="font-serif text-lg font-bold text-brand-green-dark">SAVE and Identity Infrastructure</h3>
-            <p class="mt-1 text-slate-700 text-sm">A verification system becoming a national identity layer, from federal bill to state contract.</p>
-          </div>
-          <a href="/save_america_act/" class="flex-shrink-0 text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Open series &rarr;</a>
-        </li>
-        <li class="section-card inv-card p-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-          <div class="min-w-0">
-            <h3 class="font-serif text-lg font-bold text-brand-green-dark">Surveillance and ALPR Systems</h3>
-            <p class="mt-1 text-slate-700 text-sm">Plate readers, contracts, and the data flows behind warrantless location tracking.</p>
-          </div>
-          <a href="/alpr-trap/" class="flex-shrink-0 text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Explore coverage &rarr;</a>
-        </li>
-        <li class="section-card inv-card p-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-          <div class="min-w-0">
-            <h3 class="font-serif text-lg font-bold text-brand-green-dark">IPERS and Public Finance</h3>
-            <p class="mt-1 text-slate-700 text-sm">Pension governance, fees, and the push to redirect public retirement assets.</p>
-          </div>
-          <a href="/ipers-wiggins/" class="flex-shrink-0 text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">View investigation &rarr;</a>
-        </li>
-        <li class="section-card inv-card p-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-          <div class="min-w-0">
-            <h3 class="font-serif text-lg font-bold text-brand-green-dark">RAGA and State Power</h3>
-            <p class="mt-1 text-slate-700 text-sm">Out-of-state money moving through attorney general races, and the national machine behind it.</p>
-          </div>
-          <div class="flex-shrink-0 flex flex-col sm:items-end gap-1">
-            <a href="/infographics/bird-raga-money-trail/" class="text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">View the money trail &rarr;</a>
-            <a href="https://investigations.restoring-democracy.org/p/bird-thanked-iowa-the-money-came" target="_blank" rel="noopener noreferrer" class="text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Read the investigation &rarr;</a>
-          </div>
-        </li>
-      </ul>
-    </section>
+        <!-- The six newest stories are generated into the list below from
+             latest-investigations.json by scripts/build_latest_investigations.py,
+             in the initial HTML: readable without JavaScript and no layout shift.
+             /assets/js/pages/journalism-v2.js replaces them only with a JSON whose
+             feed revision is newer than data-feed-revision, so an older cached
+             JSON never replaces newer HTML. The archive link sits outside the list. -->
+        <p id="feed-status" class="sr-only" role="status"></p>
+        <ol id="journalism-feed" data-feed-revision="2026-12-09T23:02:58Z" class="desk-list">
+          <!-- journalism-feed:start — generated from latest-investigations.json by scripts/build_latest_investigations.py; do not edit by hand -->
+          <li><a href="https://investigations.restoring-democracy.org/p/des-moines-teen-plate-reader-history" target="_blank" rel="noopener noreferrer" class="feed-link"><time class="desk-date" datetime="2026-12-03">Dec. 3, 2026</time><span class="desk-title font-serif">Police Found a Des Moines Teen Safe. How Much Plate-Reader History Did They Need?</span></a></li><li><a href="https://investigations.restoring-democracy.org/p/they-called-for-accountability-their" target="_blank" rel="noopener noreferrer" class="feed-link"><time class="desk-date" datetime="2026-11-30">Nov. 30, 2026</time><span class="desk-title font-serif">“Accountability” on Air. Silence on Veritas.</span></a></li><li><a href="https://investigations.restoring-democracy.org/p/armys-nearly-10-million-iowa-lead" target="_blank" rel="noopener noreferrer" class="feed-link"><time class="desk-date" datetime="2026-11-23">Nov. 23, 2026</time><span class="desk-title font-serif">Army’s Nearly $10 Million Iowa Lead-Azide Contract Leaves Cleanup Questions</span></a></li><li><a href="https://investigations.restoring-democracy.org/p/iowa-2026-election-willems-bird-split-ticket-voting" target="_blank" rel="noopener noreferrer" class="feed-link"><time class="desk-date" datetime="2026-11-16">Nov. 16, 2026</time><span class="desk-title font-serif">Beyond the Blue Wave: What Iowa’s Ballots Reveal</span></a></li><li><a href="https://investigations.restoring-democracy.org/p/four-of-every-five-dollars-in-birds" target="_blank" rel="noopener noreferrer" class="feed-link"><time class="desk-date" datetime="2026-10-29">Oct. 29, 2026</time><span class="desk-title font-serif">Four of Every Five Dollars in Bird’s 2026 AG Campaign Come From RAGA</span></a></li><li><a href="https://investigations.restoring-democracy.org/p/justice-department-voter-data-reached" target="_blank" rel="noopener noreferrer" class="feed-link"><time class="desk-date" datetime="2026-10-15">Oct. 15, 2026</time><span class="desk-title font-serif">Justice Department Voter Data Reached ICE Before a Judge Ruled the Program Unlawful</span></a></li>
+          <!-- journalism-feed:end -->
+        </ol>
+        <p class="inv-archive">
+          <a href="https://investigations.restoring-democracy.org/" class="archive-link">Browse all investigations <span aria-hidden="true">&rarr;</span></a>
+        </p>
+      </section>
 
-    <!-- ══════════ LATEST INVESTIGATIONS ══════════ -->
-    <section aria-labelledby="latest-desk">
-      <h2 id="latest-desk" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark mb-2">Latest investigations</h2>
-      <p class="text-slate-700 mb-5 max-w-3xl">New reporting, document-driven investigations, and continuing accountability coverage from Restoring Democracy’s Promise.</p>
+      <!-- ══════════ EVIDENCE VAULTS AND EXHIBITS ══════════ -->
+      <section class="inv-section" aria-labelledby="evidence-vaults">
+        <h2 id="evidence-vaults">Evidence Vaults and Exhibits</h2>
+        <p class="inv-intro">Primary documents, interactive maps, financial records, sourcing dossiers, and public-record collections supporting RDP investigations.</p>
 
-      <a href="https://investigations.restoring-democracy.org/"
-         class="inline-block bg-brand-gold text-brand-offblack font-bold py-2.5 px-6 rounded-full text-sm shadow-md hover:bg-brand-orange transition-all duration-200">
-        Browse Investigations &rarr;
-      </a>
+        <div class="vault-grid">
+          <article class="vault">
+            <p class="inv-kicker">Interactive Map</p>
+            <h3>The God Machine Network</h3>
+            <p class="inv-desc">Interactive node map of the organizations, funders, and legislation behind the chaplain pipeline.</p>
+            <ul class="inv-links"><li><a href="/god-machine-flowchart/" class="inv-link">Open the interactive dossier <span aria-hidden="true">&rarr;</span></a></li></ul>
+          </article>
 
-      <ol id="journalism-feed" class="mt-6 space-y-2">
-        <li><a href="https://investigations.restoring-democracy.org/p/trumps-278000-claim-rests-on-two" target="_blank" rel="noopener noreferrer" class="desk-row section-card inv-card p-4 flex flex-col sm:flex-row sm:items-baseline gap-x-4 gap-y-1"><time class="text-xs text-slate-600 tabular-nums flex-shrink-0 w-16" datetime="2026-07-19">Jul 19</time><span class="badge bg-brand-green/10 text-brand-green flex-shrink-0">Investigation</span><span class="desk-title text-sm font-semibold text-brand-green-dark min-w-0">Trump’s 278,000 Claim Rests on Two Searches the Government Has Not Explained</span><span class="desk-cta text-brand-green text-xs font-semibold sm:ml-auto flex-shrink-0">Read investigation &rarr;</span></a></li>
-        <li><a href="https://investigations.restoring-democracy.org/p/dhs-built-a-four-state-save-workaround" target="_blank" rel="noopener noreferrer" class="desk-row section-card inv-card p-4 flex flex-col sm:flex-row sm:items-baseline gap-x-4 gap-y-1"><time class="text-xs text-slate-600 tabular-nums flex-shrink-0 w-16" datetime="2026-07-11">Jul 11</time><span class="badge bg-brand-green/10 text-brand-green flex-shrink-0">Investigation</span><span class="desk-title text-sm font-semibold text-brand-green-dark min-w-0">DHS Built a Four-State SAVE Workaround After a Judge Struck Down the 2025 System</span><span class="desk-cta text-brand-green text-xs font-semibold sm:ml-auto flex-shrink-0">Read investigation &rarr;</span></a></li>
-        <li><a href="https://investigations.restoring-democracy.org/p/a-court-struck-down-trumps-voterscreening" target="_blank" rel="noopener noreferrer" class="desk-row section-card inv-card p-4 flex flex-col sm:flex-row sm:items-baseline gap-x-4 gap-y-1"><time class="text-xs text-slate-600 tabular-nums flex-shrink-0 w-16" datetime="2026-06-25">Jun 25</time><span class="badge bg-brand-green/10 text-brand-green flex-shrink-0">Investigation</span><span class="desk-title text-sm font-semibold text-brand-green-dark min-w-0">A Court Struck Down Trump’s Voter-Screening System. Iowa Had Already Signed On Twice.</span><span class="desk-cta text-brand-green text-xs font-semibold sm:ml-auto flex-shrink-0">Read investigation &rarr;</span></a></li>
-        <li><a href="https://investigations.restoring-democracy.org/p/iowas-46-billion-pension-fund-paid" target="_blank" rel="noopener noreferrer" class="desk-row section-card inv-card p-4 flex flex-col sm:flex-row sm:items-baseline gap-x-4 gap-y-1"><time class="text-xs text-slate-600 tabular-nums flex-shrink-0 w-16" datetime="2026-06-13">Jun 13</time><span class="badge bg-brand-green/10 text-brand-green flex-shrink-0">Investigation</span><span class="desk-title text-sm font-semibold text-brand-green-dark min-w-0">Iowa’s $46 Billion Pension Fund Paid Its CIO “Exceptional” Performance Pay &mdash; No One Will Say Why</span><span class="desk-cta text-brand-green text-xs font-semibold sm:ml-auto flex-shrink-0">Read investigation &rarr;</span></a></li>
-        <li><a href="https://investigations.restoring-democracy.org/p/bird-thanked-iowa-the-money-came" target="_blank" rel="noopener noreferrer" class="desk-row section-card inv-card p-4 flex flex-col sm:flex-row sm:items-baseline gap-x-4 gap-y-1"><time class="text-xs text-slate-600 tabular-nums flex-shrink-0 w-16" datetime="2026-06-07">Jun 7</time><span class="badge bg-brand-green/10 text-brand-green flex-shrink-0">Investigation</span><span class="desk-title text-sm font-semibold text-brand-green-dark min-w-0">Bird Thanked Iowa; The Money Came From Washington</span><span class="desk-cta text-brand-green text-xs font-semibold sm:ml-auto flex-shrink-0">Read investigation &rarr;</span></a></li>
-        <li><a href="https://investigations.restoring-democracy.org/p/a-resignation-is-not-an-audit-why" target="_blank" rel="noopener noreferrer" class="desk-row section-card inv-card p-4 flex flex-col sm:flex-row sm:items-baseline gap-x-4 gap-y-1"><time class="text-xs text-slate-600 tabular-nums flex-shrink-0 w-16" datetime="2026-05-19">May 19</time><span class="badge bg-brand-green/10 text-brand-green flex-shrink-0">Investigation</span><span class="desk-title text-sm font-semibold text-brand-green-dark min-w-0">A Resignation Is Not an Audit: Why Iowa Still Owes its Public Employees Answers</span><span class="desk-cta text-brand-green text-xs font-semibold sm:ml-auto flex-shrink-0">Read investigation &rarr;</span></a></li>
-      </ol>
-    </section>
+          <article class="vault">
+            <p class="inv-kicker">Sourcing Dossier</p>
+            <h3>The Credentialing Gap</h3>
+            <p class="inv-desc">Side-by-side qualification comparison between licensed school counselors and certified chaplains.</p>
+            <ul class="inv-links"><li><a href="/credentialing-gap/" class="inv-link">Open the dossier <span aria-hidden="true">&rarr;</span></a></li></ul>
+          </article>
 
-    <!-- ══════════ EVIDENCE VAULTS AND EXHIBITS ══════════ -->
-    <section aria-labelledby="evidence-vaults">
-      <h2 id="evidence-vaults" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark mb-2">Evidence Vaults and Exhibits</h2>
-      <p class="text-slate-700 mb-6 max-w-3xl">Primary documents, interactive maps, financial records, sourcing dossiers, and public-record collections supporting RDP investigations.</p>
+          <article class="vault">
+            <p class="inv-kicker">Document Collection</p>
+            <h3>The Assembly Line, Unpacked</h3>
+            <p class="inv-desc">Computational comparison of model-legislation language across multi-state chaplain bills.</p>
+            <ul class="inv-links"><li><a href="/assembly-line-unpacked/" class="inv-link">Open the analysis <span aria-hidden="true">&rarr;</span></a></li></ul>
+          </article>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <article class="vault">
+            <p class="inv-kicker">Interactive Map</p>
+            <h3>The Pincer Movement Network</h3>
+            <p class="inv-desc">Alliance network, timeline of convergence, funding, and tactics in one interactive dossier.</p>
+            <ul class="inv-links"><li><a href="/pincer-dataviz/" class="inv-link">Launch the visualization <span aria-hidden="true">&rarr;</span></a></li></ul>
+          </article>
 
-        <article class="section-card inv-card p-5">
-          <span class="badge bg-brand-green/10 text-brand-green">Interactive Map</span>
-          <h3 class="mt-2 font-serif text-base font-bold text-brand-green-dark">The God Machine Network</h3>
-          <p class="mt-1 text-slate-700 text-sm">Interactive node map of the organizations, funders, and legislation behind the chaplain pipeline.</p>
-          <a href="/god-machine-flowchart/" class="mt-3 inline-block text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Open the interactive dossier &rarr;</a>
-        </article>
+          <article class="vault">
+            <p class="inv-kicker">Data Visualization</p>
+            <h3>The Financial Superhighway</h3>
+            <p class="inv-desc">Interactive timeline of the Marble Freedom Trust financial network.</p>
+            <ul class="inv-links"><li><a href="/pincer-financial/" class="inv-link">Launch the timeline <span aria-hidden="true">&rarr;</span></a></li></ul>
+          </article>
 
-        <article class="section-card inv-card p-5">
-          <span class="badge bg-brand-green/10 text-brand-green">Sourcing Dossier</span>
-          <h3 class="mt-2 font-serif text-base font-bold text-brand-green-dark">The Credentialing Gap</h3>
-          <p class="mt-1 text-slate-700 text-sm">Side-by-side qualification comparison between licensed school counselors and certified chaplains.</p>
-          <a href="/credentialing-gap/" class="mt-3 inline-block text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Open the dossier &rarr;</a>
-        </article>
+          <article class="vault">
+            <p class="inv-kicker">Data Visualization</p>
+            <h3>The Pincer Movement Infographic</h3>
+            <p class="inv-desc">High-level visual summary of key findings, major players, and core concepts.</p>
+            <ul class="inv-links"><li><a href="/pincer-infographic/" class="inv-link">View the infographic <span aria-hidden="true">&rarr;</span></a></li></ul>
+          </article>
 
-        <article class="section-card inv-card p-5">
-          <span class="badge bg-brand-green/10 text-brand-green">Document Collection</span>
-          <h3 class="mt-2 font-serif text-base font-bold text-brand-green-dark">The Assembly Line, Unpacked</h3>
-          <p class="mt-1 text-slate-700 text-sm">Computational comparison of model-legislation language across multi-state chaplain bills.</p>
-          <a href="/assembly-line-unpacked/" class="mt-3 inline-block text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Open the analysis &rarr;</a>
-        </article>
+          <article class="vault">
+            <p class="inv-kicker">Document Collection</p>
+            <h3>The Confidential SAVE MOU</h3>
+            <p class="inv-desc">The DOJ memorandum, its purge clock, and the data keys behind voter-roll federalization.</p>
+            <ul class="inv-links"><li><a href="/confidential_mou/" class="inv-link">Open the exhibit <span aria-hidden="true">&rarr;</span></a></li></ul>
+          </article>
 
-        <article class="section-card inv-card p-5">
-          <span class="badge bg-brand-green/10 text-brand-green">Interactive Map</span>
-          <h3 class="mt-2 font-serif text-base font-bold text-brand-green-dark">The Pincer Movement Network</h3>
-          <p class="mt-1 text-slate-700 text-sm">Alliance network, timeline of convergence, funding, and tactics in one interactive dossier.</p>
-          <a href="/pincer-dataviz/" class="mt-3 inline-block text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Launch the visualization &rarr;</a>
-        </article>
+          <article class="vault">
+            <p class="inv-kicker">Document Collection</p>
+            <h3>SAVE Source Records</h3>
+            <p class="inv-desc">The four-state settlement and the court&rsquo;s memorandum opinion, with source PDFs.</p>
+            <ul class="inv-links"><li><a href="/infographics/save-four-state-settlement/" class="inv-link">Open the records <span aria-hidden="true">&rarr;</span></a></li></ul>
+          </article>
 
-        <article class="section-card inv-card p-5">
-          <span class="badge bg-brand-green/10 text-brand-green">Data Visualization</span>
-          <h3 class="mt-2 font-serif text-base font-bold text-brand-green-dark">The Financial Superhighway</h3>
-          <p class="mt-1 text-slate-700 text-sm">Interactive timeline of the Marble Freedom Trust financial network.</p>
-          <a href="/pincer-financial/" class="mt-3 inline-block text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Launch the timeline &rarr;</a>
-        </article>
+          <article class="vault">
+            <p class="inv-kicker">Data Visualization</p>
+            <h3>Who Funds the Identity Backbone</h3>
+            <p class="inv-desc">The vendor stack and money flows underwriting national identity infrastructure.</p>
+            <ul class="inv-links"><li><a href="/funding_flow/" class="inv-link">Follow the money <span aria-hidden="true">&rarr;</span></a></li></ul>
+          </article>
 
-        <article class="section-card inv-card p-5">
-          <span class="badge bg-brand-green/10 text-brand-green">Data Visualization</span>
-          <h3 class="mt-2 font-serif text-base font-bold text-brand-green-dark">The Pincer Movement Infographic</h3>
-          <p class="mt-1 text-slate-700 text-sm">High-level visual summary of key findings, major players, and core concepts.</p>
-          <a href="/pincer-infographic/" class="mt-3 inline-block text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">View the infographic &rarr;</a>
-        </article>
+          <article class="vault">
+            <p class="inv-kicker">Evidence Vault</p>
+            <h3>The Dream Machine</h3>
+            <p class="inv-desc">Five exhibits on retroactive authorization, the shadow database, and the golden record.</p>
+            <ul class="inv-links"><li><a href="/dream_machine/" class="inv-link">Enter the vault <span aria-hidden="true">&rarr;</span></a></li></ul>
+          </article>
 
-        <article class="section-card inv-card p-5">
-          <span class="badge bg-brand-green/10 text-brand-green">Document Collection</span>
-          <h3 class="mt-2 font-serif text-base font-bold text-brand-green-dark">The Confidential SAVE MOU</h3>
-          <p class="mt-1 text-slate-700 text-sm">The DOJ memorandum, its purge clock, and the data keys behind voter-roll federalization.</p>
-          <a href="/confidential_mou/" class="mt-3 inline-block text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Open the exhibit &rarr;</a>
-        </article>
+          <article class="vault">
+            <p class="inv-kicker">Data Visualization</p>
+            <h3>The National Grid</h3>
+            <p class="inv-desc">Query volumes, jurisdiction status, and interstate data flow in a live-style exhibit.</p>
+            <ul class="inv-links"><li><a href="/leviathan-grid/" class="inv-link">Open the exhibit <span aria-hidden="true">&rarr;</span></a></li></ul>
+          </article>
 
-        <article class="section-card inv-card p-5">
-          <span class="badge bg-brand-green/10 text-brand-green">Document Collection</span>
-          <h3 class="mt-2 font-serif text-base font-bold text-brand-green-dark">SAVE Source Records</h3>
-          <p class="mt-1 text-slate-700 text-sm">The four-state settlement and the court&rsquo;s memorandum opinion, with source PDFs.</p>
-          <a href="/infographics/save-four-state-settlement/" class="mt-3 inline-block text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Open the records &rarr;</a>
-        </article>
+          <article class="vault">
+            <p class="inv-kicker">Document Collection</p>
+            <h3>Wiggins v. Iowa Filing</h3>
+            <p class="inv-desc">The amended Polk County petition on IPERS risk reporting, benchmarking, and fees.</p>
+            <ul class="inv-links"><li><a href="/ipers-wiggins/" class="inv-link">Read the filing exhibit <span aria-hidden="true">&rarr;</span></a></li></ul>
+          </article>
 
-        <article class="section-card inv-card p-5">
-          <span class="badge bg-brand-green/10 text-brand-green">Data Visualization</span>
-          <h3 class="mt-2 font-serif text-base font-bold text-brand-green-dark">Who Funds the Identity Backbone</h3>
-          <p class="mt-1 text-slate-700 text-sm">The vendor stack and money flows underwriting national identity infrastructure.</p>
-          <a href="/funding_flow/" class="mt-3 inline-block text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Follow the money &rarr;</a>
-        </article>
+          <article class="vault">
+            <p class="inv-kicker">Data Visualization</p>
+            <h3>The $25,000 Question</h3>
+            <p class="inv-desc">IPERS chief investment officer performance pay, drawn from an open-records response.</p>
+            <ul class="inv-links"><li><a href="/infographics/ipers-cio-performance-pay/" class="inv-link">View the infographic <span aria-hidden="true">&rarr;</span></a></li></ul>
+          </article>
 
-        <article class="section-card inv-card p-5">
-          <span class="badge bg-brand-green/10 text-brand-green">Evidence Vault</span>
-          <h3 class="mt-2 font-serif text-base font-bold text-brand-green-dark">The Dream Machine</h3>
-          <p class="mt-1 text-slate-700 text-sm">Five exhibits on retroactive authorization, the shadow database, and the golden record.</p>
-          <a href="/dream_machine/" class="mt-3 inline-block text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Enter the vault &rarr;</a>
-        </article>
+          <article class="vault">
+            <p class="inv-kicker">Data Visualization</p>
+            <h3>Bird and the RAGA Money Trail</h3>
+            <p class="inv-desc">Campaign-finance records tracing out-of-state money into an Iowa attorney general race.</p>
+            <ul class="inv-links"><li><a href="/infographics/bird-raga-money-trail/" class="inv-link">View the infographic <span aria-hidden="true">&rarr;</span></a></li></ul>
+          </article>
+        </div>
+      </section>
 
-        <article class="section-card inv-card p-5">
-          <span class="badge bg-brand-green/10 text-brand-green">Data Visualization</span>
-          <h3 class="mt-2 font-serif text-base font-bold text-brand-green-dark">The National Grid</h3>
-          <p class="mt-1 text-slate-700 text-sm">Query volumes, jurisdiction status, and interstate data flow in a live-style exhibit.</p>
-          <a href="/leviathan-grid/" class="mt-3 inline-block text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Open the exhibit &rarr;</a>
-        </article>
+      <!-- ══════════ BROWSE BY SUBJECT ══════════ -->
+      <section class="inv-section" aria-labelledby="browse-by-subject">
+        <h2 id="browse-by-subject">Browse by Subject</h2>
+        <p class="inv-intro">The defining investigation in each area of our coverage.</p>
 
-        <article class="section-card inv-card p-5">
-          <span class="badge bg-brand-green/10 text-brand-green">Document Collection</span>
-          <h3 class="mt-2 font-serif text-base font-bold text-brand-green-dark">Wiggins v. Iowa Filing</h3>
-          <p class="mt-1 text-slate-700 text-sm">The amended Polk County petition on IPERS risk reporting, benchmarking, and fees.</p>
-          <a href="/ipers-wiggins/" class="mt-3 inline-block text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">Read the filing exhibit &rarr;</a>
-        </article>
+        <ul class="subject-grid">
+          <li><a href="/alpr-trap/"><span class="inv-kicker">Surveillance</span><span class="sr-only">: </span><span class="subject-title">The ALPR Trap <span aria-hidden="true">&rarr;</span></span></a></li>
+          <li><a href="/save_iowa/"><span class="inv-kicker">Elections and SAVE</span><span class="sr-only">: </span><span class="subject-title">The Database They Won’t Name <span aria-hidden="true">&rarr;</span></span></a></li>
+          <li><a href="/save_america_act/"><span class="inv-kicker">Immigration</span><span class="sr-only">: </span><span class="subject-title">The Identity Backbone <span aria-hidden="true">&rarr;</span></span></a></li>
+          <li><a href="/the-god-machine/"><span class="inv-kicker">Public Education</span><span class="sr-only">: </span><span class="subject-title">The God Machine <span aria-hidden="true">&rarr;</span></span></a></li>
+          <li><a href="/iowa-doge-pension-privatize/"><span class="inv-kicker">Public Finance</span><span class="sr-only">: </span><span class="subject-title">Pension Privatization <span aria-hidden="true">&rarr;</span></span></a></li>
+          <li><a href="/cross-and-capitol/"><span class="inv-kicker">State Power</span><span class="sr-only">: </span><span class="subject-title">The Cross and the Capitol <span aria-hidden="true">&rarr;</span></span></a></li>
+          <li><a href="/alpr-leviathan/"><span class="inv-kicker">Civil Liberties</span><span class="sr-only">: </span><span class="subject-title">The Surveillance Leviathan <span aria-hidden="true">&rarr;</span></span></a></li>
+          <li><a href="/voting_rights_ia/"><span class="inv-kicker">Democratic Governance</span><span class="sr-only">: </span><span class="subject-title">From State of the Union to State Statute <span aria-hidden="true">&rarr;</span></span></a></li>
+        </ul>
+      </section>
 
-        <article class="section-card inv-card p-5">
-          <span class="badge bg-brand-green/10 text-brand-green">Data Visualization</span>
-          <h3 class="mt-2 font-serif text-base font-bold text-brand-green-dark">The $25,000 Question</h3>
-          <p class="mt-1 text-slate-700 text-sm">IPERS chief investment officer performance pay, drawn from an open-records response.</p>
-          <a href="/infographics/ipers-cio-performance-pay/" class="mt-3 inline-block text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">View the infographic &rarr;</a>
-        </article>
-
-        <article class="section-card inv-card p-5">
-          <span class="badge bg-brand-green/10 text-brand-green">Data Visualization</span>
-          <h3 class="mt-2 font-serif text-base font-bold text-brand-green-dark">Bird and the RAGA Money Trail</h3>
-          <p class="mt-1 text-slate-700 text-sm">Campaign-finance records tracing out-of-state money into an Iowa attorney general race.</p>
-          <a href="/infographics/bird-raga-money-trail/" class="mt-3 inline-block text-brand-green font-semibold text-sm hover:text-brand-green-dark transition">View the infographic &rarr;</a>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ══════════ BROWSE BY SUBJECT ══════════ -->
-    <section aria-labelledby="browse-by-subject">
-      <h2 id="browse-by-subject" class="font-serif text-2xl md:text-3xl font-bold text-brand-green-dark mb-2">Browse by Subject</h2>
-      <p class="text-slate-700 mb-6 max-w-3xl">The defining investigation in each area of our coverage.</p>
-
-      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <li><a href="/alpr-trap/" class="section-card inv-card block p-4 h-full"><span class="block text-xs uppercase tracking-wider font-bold text-brand-green">Surveillance</span><span class="mt-1 block text-sm font-semibold text-brand-green-dark">The ALPR Trap &rarr;</span></a></li>
-        <li><a href="/save_iowa/" class="section-card inv-card block p-4 h-full"><span class="block text-xs uppercase tracking-wider font-bold text-brand-green">Elections and SAVE</span><span class="mt-1 block text-sm font-semibold text-brand-green-dark">The Database They Won’t Name &rarr;</span></a></li>
-        <li><a href="/save_america_act/" class="section-card inv-card block p-4 h-full"><span class="block text-xs uppercase tracking-wider font-bold text-brand-green">Immigration</span><span class="mt-1 block text-sm font-semibold text-brand-green-dark">The Identity Backbone &rarr;</span></a></li>
-        <li><a href="/the-god-machine/" class="section-card inv-card block p-4 h-full"><span class="block text-xs uppercase tracking-wider font-bold text-brand-green">Public Education</span><span class="mt-1 block text-sm font-semibold text-brand-green-dark">The God Machine &rarr;</span></a></li>
-        <li><a href="/iowa-doge-pension-privatize/" class="section-card inv-card block p-4 h-full"><span class="block text-xs uppercase tracking-wider font-bold text-brand-green">Public Finance</span><span class="mt-1 block text-sm font-semibold text-brand-green-dark">Pension Privatization &rarr;</span></a></li>
-        <li><a href="/cross-and-capitol/" class="section-card inv-card block p-4 h-full"><span class="block text-xs uppercase tracking-wider font-bold text-brand-green">State Power</span><span class="mt-1 block text-sm font-semibold text-brand-green-dark">The Cross and the Capitol &rarr;</span></a></li>
-        <li><a href="/alpr-leviathan/" class="section-card inv-card block p-4 h-full"><span class="block text-xs uppercase tracking-wider font-bold text-brand-green">Civil Liberties</span><span class="mt-1 block text-sm font-semibold text-brand-green-dark">The Surveillance Leviathan &rarr;</span></a></li>
-        <li><a href="/voting_rights_ia/" class="section-card inv-card block p-4 h-full"><span class="block text-xs uppercase tracking-wider font-bold text-brand-green">Democratic Governance</span><span class="mt-1 block text-sm font-semibold text-brand-green-dark">From State of the Union to State Statute &rarr;</span></a></li>
-      </ul>
-    </section>
-
+    </div>
   </main>
 
-  <footer class="bg-brand-green-dark text-brand-sand border-t border-brand-gold/15 py-10 px-4" role="contentinfo">
+  <p id="share-status" class="share-toast" role="status" aria-live="polite"></p>
+
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>
+  </button>
+
+  <footer class="bg-brand-green-dark text-brand-white home-footer inv-footer border-t py-12 px-4" role="contentinfo">
     <div class="max-w-6xl mx-auto">
       <h2 class="sr-only">Site information</h2>
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
         <div class="md:col-span-1">
           <picture>
-            <source srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.webp" type="image/webp">
-            <img src="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png" width="1536" height="857" loading="lazy" decoding="async" class="h-10 w-auto mb-3" alt="Restoring Democracy's Promise logo">
+            <source srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_320.webp" type="image/webp">
+            <img src="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.png" loading="lazy" decoding="async" class="h-9 w-auto mb-3" alt="Restoring Democracy's Promise logo" width="1536" height="857">
           </picture>
-          <p class="font-serif text-sm italic text-brand-gold">Quantifying the Truth</p>
-          <p class="text-xs text-brand-sand/80 mt-0.5">Engineering Precision Journalism</p>
-          <p class="mt-3 text-xs text-brand-sand/80">Independent · Evidence-driven · Document-first</p>
+          <p class="font-serif text-xs italic footer-muted">Quantifying the Truth</p>
+          <p class="text-xs footer-muted mt-0.5">Engineering Precision Journalism</p>
         </div>
         <div>
-          <h3 class="text-xs uppercase tracking-wider font-bold text-brand-sand/80 mb-3">Investigations</h3>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Investigations</h3>
           <ul class="space-y-1.5 text-sm">
-            <li><a href="/dream_machine/" class="text-brand-sand/80 hover:text-brand-gold transition">The Dream Machine</a></li>
-            <li><a href="/iowa-doge-pension-privatize/" class="text-brand-sand/80 hover:text-brand-gold transition">Pension Privatization</a></li>
-            <li><a href="/the-god-machine/" class="text-brand-sand/80 hover:text-brand-gold transition">The God Machine</a></li>
-            <li><a href="/pincer-dataviz/" class="text-brand-sand/80 hover:text-brand-gold transition">Pincer Movement</a></li>
-            <li><a href="/pincer-financial/" class="text-brand-sand/80 hover:text-brand-gold transition">Financial Superhighway</a></li>
+            <li><a href="/journalism/" aria-current="page" class="text-brand-white hover:underline underline-offset-4 transition font-semibold">Key Investigations</a></li>
+            <li><a href="/dream_machine/" class="footer-muted footer-hover">The Dream Machine</a></li>
+            <li><a href="/iowa-doge-pension-privatize/" class="footer-muted footer-hover">Pension Privatization</a></li>
+            <li><a href="/the-god-machine/" class="footer-muted footer-hover">The God Machine</a></li>
+            <li><a href="/pincer-dataviz/" class="footer-muted footer-hover">Pincer Movement</a></li>
+            <li><a href="/pincer-financial/" class="footer-muted footer-hover">Financial Superhighway</a></li>
+            <li><a href="https://investigations.restoring-democracy.org/" class="footer-muted footer-hover">Browse all investigations</a></li>
+            <li><a href="https://investigations.restoring-democracy.org/subscribe" class="footer-muted footer-hover">Subscribe</a></li>
           </ul>
         </div>
         <div>
-          <h3 class="text-xs uppercase tracking-wider font-bold text-brand-sand/80 mb-3">Organization</h3>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Organization</h3>
           <ul class="space-y-1.5 text-sm">
-            <li><a href="/about/" class="text-brand-sand/80 hover:text-brand-gold transition">About Restoring Democracy's Promise</a></li>
-            <li><a href="/team/" class="text-brand-sand/80 hover:text-brand-gold transition">Team</a></li>
-            <li><a href="/#standards" class="text-brand-sand/80 hover:text-brand-gold transition">Standards &amp; Corrections</a></li>
-            <li><a href="/ai-use/" class="text-brand-sand/80 hover:text-brand-gold transition">AI Use &amp; Editorial Principles</a></li>
-            <li><a href="/privacy-policy/" class="text-brand-sand/80 hover:text-brand-gold transition">Privacy Policy</a></li>
-            <li><a href="/secure-tips/" class="text-brand-sand/80 hover:text-brand-gold transition">Secure Tips</a></li>
+            <li><a href="/about/" class="footer-muted footer-hover">About Restoring Democracy's Promise</a></li>
+            <li><a href="/team/" class="footer-muted footer-hover">Team</a></li>
+            <li><a href="/analytics/" class="footer-muted footer-hover">RDP Analytics</a></li>
+            <li><a href="/#standards" class="footer-muted footer-hover">Standards</a></li>
+            <li><a href="/corrections/" class="footer-muted footer-hover">Corrections &amp; Updates</a></li>
+            <li><a href="/ai-use/" class="footer-muted footer-hover">AI Use &amp; Editorial Principles</a></li>
+            <li><a href="/privacy-policy/" class="footer-muted footer-hover">Privacy Policy</a></li>
+            <li><a href="/security-policy/" class="footer-muted footer-hover">Security Policy</a></li>
+            <li><a href="/secure-tips/" class="footer-muted footer-hover">Secure Tips</a></li>
           </ul>
         </div>
         <div>
-          <h3 class="text-xs uppercase tracking-wider font-bold text-brand-sand/80 mb-3">Contact</h3>
-          <p class="text-sm text-brand-sand/80">Webmaster &amp; General Inquiries</p>
-          <a href="mailto:webmaster@restoring-democracy.org" class="mt-2 inline-block text-brand-orange hover:text-brand-gold transition">webmaster@restoring-democracy.org</a>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Contact</h3>
+          <p class="text-sm footer-muted">Webmaster &amp; General Inquiries</p>
+          <!--email_off--><a href="mailto:webmaster@restoring-democracy.org" class="mt-2 inline-block text-sm text-brand-white footer-contact-link">webmaster@restoring-democracy.org</a><!--/email_off-->
         </div>
       </div>
-      <div class="border-t border-brand-sand/10 pt-6 text-center">
+      <div class="footer-rule pt-6 text-center">
         <div class="footer-tooltip inline-block">
-          <p class="text-xs text-brand-sand/80">&copy; 2023–2026 Restoring Democracy's Promise. All rights reserved.</p>
+          <p class="text-xs footer-muted">&copy; 2023–2026 Restoring Democracy's Promise. All rights reserved.</p>
           <span class="tooltip-text">This project is powered by receipts.</span>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="/assets/js/pages/journalism.js"></script>
+  <script src="/assets/js/pages/journalism-v2.js"></script>
 
-  <script src="/assets/js/pages/journalism-2.js"></script>
   <!-- Privacy-conscious aggregate analytics. Disabled on sensitive and non-content routes. -->
   <script
     data-goatcounter="https://restoring-democracy.goatcounter.com/count"

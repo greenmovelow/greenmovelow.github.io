@@ -75,22 +75,27 @@ cache file or credentials are needed. No post bodies, tags, images, or
 subscriber data are persisted.
 
 The same run renders the five newest items into the homepage's `#latest-feed` block in
-`index.html` (between the `latest-feed:start` / `latest-feed:end` markers) and
-regenerates the homepage's `index.md` from that HTML. It commits the feed, HTML, and
-Markdown together. The lead and list are part of the initial HTML: they do
+`index.html` (between the `latest-feed:start` / `latest-feed:end` markers) and the
+six newest into Key Investigations' `#journalism-feed` list in
+`journalism/index.html` (between the `journalism-feed:start` / `journalism-feed:end`
+markers), then regenerates both pages' `index.md` companions from that HTML. It
+commits the feed, HTML, and Markdown together. Both blocks are prepared before
+either file is written, so a missing marker in one page changes neither. The lead and list are part of the initial HTML: they do
 not shift the page when the page loads, and they are readable without JavaScript. In the
-browser, a small script (`/assets/js/latest-feed-v2.js`) refreshes the rows from
+browser, a small script (`/assets/js/latest-feed-v2.js` on the homepage,
+`/assets/js/pages/journalism-v2.js` on Key Investigations) refreshes the rows from
 `/latest-investigations.json` only when that file is newer than the cached HTML. "Newer" is decided by a feed
 revision (the UTC time the importer generated the feed, e.g.
 `2026-11-14T03:00:00Z`) stored as `"revision"` in the JSON and as
-`data-feed-revision` on `#latest-feed`. It changes only when the items change,
+`data-feed-revision` on `#latest-feed` and `#journalism-feed`. It changes only when the items change,
 never moves backwards, and an older, equal, missing, or malformed revision never
 replaces the rows on the page, so a stale cached JSON cannot undo a newer
 homepage. Do not edit the generated
 block by hand; to re-render it from the committed JSON without network access,
 run `python scripts/build_latest_investigations.py --render-only` followed by
-`npm run build:markdown -- --home`. If the
-markers are missing, the importer fails without changing either file.
+`npm run build:markdown -- --feed` (both pages; `--home` still rebuilds the
+homepage alone). If the markers are missing, the importer fails without
+changing any file.
 
 The browser renderer is a versioned asset. The homepage HTML and its scripts
 are cached separately, by browsers and by the CDN, for hours at a time, so a
@@ -108,6 +113,10 @@ empty and overwrites it. For that reason:
   (`latest-feed-v3.js`), with the current one left in place the same way.
   `latest-investigations.json` is shared by every version, so only add fields
   to it; do not rename or remove the ones an older renderer reads.
+- Key Investigations follows the same rule: `assets/js/pages/journalism-v2.js`
+  renders its current rows; `assets/js/pages/journalism.js` and
+  `assets/js/pages/journalism-2.js` are the previous page's menu and feed
+  scripts, kept byte-for-byte (`npm run test:journalism` pins both hashes).
 
 For the same reason, homepage-only styling lives in the `<style>` block in
 `index.html` rather than in new utilities in `assets/css/styles.css`: a cached
@@ -215,17 +224,19 @@ npm run test:privacy  # Privacy Policy: shared header and footer, 16 sections an
 npm run test:corrections  # Corrections: Privacy Policy header and rules, ten sections, approved wording, corrections log unchanged, versioned script
 npm run test:ai-use  # AI Use: Privacy Policy header and rules, twelve sections, version and dates, permitted and prohibited uses, versioned script
 npm run test:security  # Security Policy: AI Use header and rules, seven sections, Safe Harbor unchanged, no analytics, no-referrer, email fences, versioned script
+npm run test:journalism  # Key Investigations: AI Use header and rules, five sections and every entry, structured data, pre-rendered feed and revision rule, legacy scripts intact
 python scripts/build_latest_investigations.py
 ```
 
 ### Markdown companions
 
-The homepage, About, Corrections, Analytics, Team, AI Use, and Security Policy pages have generated
+The homepage, About, Corrections, Analytics, Team, AI Use, Key Investigations, and Security Policy pages have generated
 Markdown companions at `/index.md`, `/about/index.md`, `/corrections/index.md`,
-`/analytics/index.md`, `/team/index.md`, `/ai-use/index.md`, and `/security-policy/index.md`. They are derived from the public HTML source, carry
+`/analytics/index.md`, `/team/index.md`, `/ai-use/index.md`, `/journalism/index.md`, and `/security-policy/index.md`. They are derived from the public HTML source, carry
 canonical links back to the HTML pages, and are advertised through
-`rel="alternate"` links. The homepage companion links to the live archive in
-place of the frequently changing latest-feed list.
+`rel="alternate"` links. The homepage and Key Investigations companions include
+the pre-rendered latest investigations; the scheduled feed workflow regenerates
+both whenever the feed changes.
 
 After editing one of these HTML files, run `npm run build:markdown` and commit
 the updated `.md` file. `npm run test:markdown` checks for drift; the PR workflow

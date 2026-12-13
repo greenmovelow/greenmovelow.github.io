@@ -53,6 +53,13 @@ on:
       - security-policy/index.html
       - security-policy/index.md
       - scripts/audit_analytics.py
+      - scripts/test_journalism_page.js
+      - assets/js/pages/journalism.js
+      - assets/js/pages/journalism-2.js
+      - assets/js/pages/journalism-v2.js
+      - journalism/index.html
+      - journalism/index.md
+      - scripts/build_markdown.js
       - latest-investigations.json
   push:
     branches: [main]
@@ -107,6 +114,13 @@ on:
       - security-policy/index.html
       - security-policy/index.md
       - scripts/audit_analytics.py
+      - scripts/test_journalism_page.js
+      - assets/js/pages/journalism.js
+      - assets/js/pages/journalism-2.js
+      - assets/js/pages/journalism-v2.js
+      - journalism/index.html
+      - journalism/index.md
+      - scripts/build_markdown.js
       - latest-investigations.json
 
 permissions:
@@ -136,3 +150,4 @@ jobs:
       - run: npm run test:corrections
       - run: npm run test:ai-use
       - run: npm run test:security
+      - run: npm run test:journalism
