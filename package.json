@@ -12,6 +12,7 @@
     "test:analytics": "node scripts/test_analytics_page.js",
     "test:tips": "node scripts/test_secure_tips_page.js",
     "test:privacy": "node scripts/test_privacy_policy_page.js",
+    "test:corrections": "node scripts/test_corrections_page.js",
     "test:csp": "python3 scripts/audit_csp.py && python3 -m unittest discover -s scripts -p 'test_audit_csp.py'",
     "test:actions": "node scripts/test_actions.js",
     "test:sitemap": "python scripts/audit_sitemap.py",

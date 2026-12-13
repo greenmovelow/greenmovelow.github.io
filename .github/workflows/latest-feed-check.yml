@@ -37,6 +37,11 @@ on:
       - assets/js/pages/privacy-policy.js
       - assets/js/pages/privacy-policy-v2.js
       - privacy-policy/index.html
+      - scripts/test_corrections_page.js
+      - assets/js/pages/corrections.js
+      - assets/js/pages/corrections-v2.js
+      - corrections/index.html
+      - corrections/index.md
       - scripts/audit_analytics.py
       - latest-investigations.json
   push:
@@ -76,6 +81,11 @@ on:
       - assets/js/pages/privacy-policy.js
       - assets/js/pages/privacy-policy-v2.js
       - privacy-policy/index.html
+      - scripts/test_corrections_page.js
+      - assets/js/pages/corrections.js
+      - assets/js/pages/corrections-v2.js
+      - corrections/index.html
+      - corrections/index.md
       - scripts/audit_analytics.py
       - latest-investigations.json
 
@@ -103,3 +113,4 @@ jobs:
       - run: npm run test:analytics
       - run: npm run test:tips
       - run: npm run test:privacy
+      - run: npm run test:corrections

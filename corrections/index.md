@@ -1,42 +1,42 @@
 ---
 title: "Corrections & Updates | Restoring Democracy's Promise"
-description: "How Restoring Democracy's Promise handles corrections, clarifications, updates, and data revisions. We don’t do stealth edits. We publish clear editor’s notes and protect source confidentiality."
+description: "How Restoring Democracy’s Promise corrects factual errors, clarifies reporting, documents data revisions, and maintains a public corrections log."
 canonical: "https://restoring-democracy.org/corrections/"
 ---
 
 # Corrections & Updates
 
-How we fix mistakes, update reporting, and revise data — transparently
+How we correct errors, clarify reporting, and document significant revisions.
 
-Effective Date: February 10, 2026  ·  Last Updated: October 28, 2026 (corrections log)
+Effective Date: February 10, 2026  ·  Policy Updated: December 13, 2026
 
-No Stealth Edits. No Quiet Rewrites.
+## Our Commitment to Accuracy
 
-If we publish something wrong, we correct it — plainly, visibly, and with a timestamp. If we learn something new, we update the story and explain what changed. In a world built on manufactured confusion, transparency isn’t a vibe. It’s a requirement.
+When we make a factual error, we correct it promptly and explain what changed. When new evidence materially affects our reporting, we update the record and identify the revision. These standards apply equally to our articles, datasets, visualizations, and interactive exhibits.
+
+[Report an Error](https://restoring-democracy.org/corrections/#how-to-report) [View the Corrections Log](https://restoring-democracy.org/corrections/#log)
 
 ## 1\. Purpose
 
-Restoring Democracy's Promise (RDP) exists to publish accountability journalism that can withstand scrutiny. That means we treat errors as a credibility emergency — not a public-relations problem. When we are wrong, we correct the record as soon as possible and as clearly as necessary.
+Restoring Democracy’s Promise (RDP) publishes investigative journalism grounded in evidence and public accountability. When we identify an error, we correct the record as promptly and clearly as possible.
 
-## 2\. Corrections vs. Clarifications vs. Updates
+## 2\. Corrections, Clarifications, and Updates
 
-We use plain labels. We do not hide behind euphemisms.
+### Correction
 
-### CORRECTION (factual error)
+We issue a correction when we publish a factual error, such as a wrong name, date, quotation, number, location, or mischaracterization of a document. A correction is labeled **Correction** and states what was wrong and what is correct.
 
-A correction is used when we publish a factual mistake (for example, a wrong name, date, quote, number, location, or mischaracterization of a document). Corrections are labeled as **Correction** and include what was wrong and what is correct.
+### Clarification
 
-### CLARIFICATION (meaning was unclear)
+We issue a clarification when our wording could reasonably be misunderstood, even if it was strictly factual. A clarification explains the intended meaning without changing the underlying facts.
 
-A clarification is used when the original wording could reasonably be misunderstood, even if strictly factual. Clarifications explain the intended meaning without changing the underlying facts.
+### Update
 
-### UPDATE (new reporting)
+We publish an update when new information becomes available after publication, such as a new filing, a new response from an agency, or a material development. An update adds context or new facts and includes a timestamp.
 
-An update is used when new information becomes available after publication (for example, a new filing, a new response from an agency, or a material development). Updates add context or new facts and include a timestamp.
+### Minor Editorial Changes
 
-### Small fixes (typos, formatting)
-
-Minor edits that do not change meaning (such as spelling, grammar, or formatting) may be fixed without a published note. If a change affects meaning, it gets an editor’s note.
+We may fix spelling, grammar, or formatting without a published note when the change does not affect meaning. If a change affects meaning, it gets an editor’s note.
 
 ## 3\. How to Report an Error
 
@@ -66,13 +66,13 @@ We apply the same standard to text, images, charts, timelines, datasets, code, a
 
 ## 6\. Data, Charts, Graphics, and Code
 
-RDP publishes “systems journalism,” which often includes structured datasets, document collections, and engineered visualizations. We treat those as publishable claims — and therefore correctable.
+Our reporting includes datasets, document collections, charts, maps, code, and interactive exhibits. We apply the same standards of accuracy and correction to these materials as we do to our written reporting.
 
 -   **Data revisions:** If a dataset changes materially, we will describe what changed (sources, filters, deduplication, definitions, fields, or methodology).
--   **Versioning mindset:** Where feasible, we keep a dated revision history so readers can understand the evolution of the work.
+-   **Revision history:** Where feasible, we keep a dated record of revisions so readers can understand how the work evolved.
 -   **Methodology notes:** If a correction changes a conclusion, we will say so directly.
 
-## 7\. Social Media & Syndication
+## 7\. Social Media and Syndication
 
 If we share a story on social media and later issue a significant correction, we may:
 
@@ -82,22 +82,20 @@ If we share a story on social media and later issue a significant correction, we
 
 If an error appears in republication or quoting by others, we may contact the downstream publisher where feasible.
 
-## 8\. Unpublishing / Takedown Requests
+## 8\. Unpublishing and Takedown Requests
 
 We do not remove published work simply because someone dislikes accurate reporting. We consider unpublishing only in rare circumstances, such as:
 
 -   credible risk of imminent physical harm,
 -   court orders we cannot legally challenge,
 -   demonstrably false material that cannot be responsibly corrected, or
--   serious legal/ethical failures that require retraction.
+-   serious legal or ethical failures that require retraction.
 
 If unpublishing occurs, we aim to leave a transparent record (for example, a retraction notice explaining what happened and why).
 
 ## 9\. Corrections Log
 
 We keep a running log of significant corrections here, newest first.
-
-Logged corrections
 
 Log updated: October 28, 2026. This log lists corrections confirmed from published correction notices and corrected exhibits. It is not yet a complete inventory of earlier corrections.
 
@@ -123,16 +121,19 @@ Log updated: October 28, 2026. This log lists corrections confirmed from publish
     
     The central findings are unchanged: the RAGA Action Fund supplied 80.24% of Bird for Iowa’s reported pre-primary Schedule A cash and $3.525 million in contributions through May 26, 2026.
     
--   **Sept. 4, 2026 — Correction.** [RDP’s SAVE investigation, published Dec. 10, 2025](https://investigations.restoring-democracy.org/p/save-the-benefits-database-now-monitoring). The correction notice at the top of the article states that an earlier version incorrectly described Executive Order 15 as creating a driver-data pipeline linking the Iowa Department of Transportation, the Iowa Department of Health and Human Services and SAVE; identified HHS as the state’s SAVE clearinghouse (subsequent records show the professional-licensing SAVE clearinghouse was established at the Iowa Department of Inspections, Appeals, and Licensing); stated that every Iowa driver was being run through SAVE; and overstated the November 2025 federal settlement as establishing continuous federal access to Iowa’s entire DMV database.
+-   **Sept. 4, 2026 — Correction.** [RDP’s SAVE investigation, published Dec. 10, 2025](https://investigations.restoring-democracy.org/p/save-the-benefits-database-now-monitoring).
+    
+    The correction notice at the top of the article states that an earlier version incorrectly described Executive Order 15 as creating a driver-data pipeline linking the Iowa Department of Transportation, the Iowa Department of Health and Human Services and SAVE; identified HHS as the state’s SAVE clearinghouse (subsequent records show the professional-licensing SAVE clearinghouse was established at the Iowa Department of Inspections, Appeals, and Licensing); stated that every Iowa driver was being run through SAVE; and overstated the November 2025 federal settlement as establishing continuous federal access to Iowa’s entire DMV database.
+    
 
 ## 10\. Contact
 
 For corrections or factual disputes, contact:
 
-Restoring Democracy's Promise
+**Restoring Democracy's Promise**
 
 Email: [compliance@restoring-democracy.org](mailto:compliance@restoring-democracy.org)  
 Phone: [754-293-6975](tel:+17542936975)  
 Signal: **restoredemocracy.01**
 
-For sensitive matters, use Signal or encrypted email rather than standard channels.
+For sensitive information, use Signal. See our [Secure Tips](https://restoring-democracy.org/secure-tips/) page for guidance on contacting us and protecting your identity.

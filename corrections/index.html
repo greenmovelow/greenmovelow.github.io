@@ -30,7 +30,7 @@
   <meta name="theme-color" content="#24473e">
 
   <title>Corrections &amp; Updates | Restoring Democracy's Promise</title>
-  <meta name="description" content="How Restoring Democracy's Promise handles corrections, clarifications, updates, and data revisions. We don’t do stealth edits. We publish clear editor’s notes and protect source confidentiality." />
+  <meta name="description" content="How Restoring Democracy’s Promise corrects factual errors, clarifies reporting, documents data revisions, and maintains a public corrections log." />
 
   <link rel="canonical" href="https://restoring-democracy.org/corrections/" />
   <link rel="alternate" type="text/markdown" href="/corrections/index.md" title="Markdown version" />
@@ -41,13 +41,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://restoring-democracy.org/corrections/" />
   <meta property="og:title" content="Corrections &amp; Updates | Restoring Democracy's Promise" />
-  <meta property="og:description" content="How RDP handles corrections, clarifications, updates, and data revisions. Transparent, timestamped, no stealth edits." />
+  <meta property="og:description" content="How Restoring Democracy’s Promise corrects factual errors, clarifies reporting, documents data revisions, and maintains a public corrections log." />
   <meta property="og:image" content="https://restoring-democracy.org/assets/og/Banner_RDP_Gen3_Gold_Aperture_1536.png" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://restoring-democracy.org/corrections/" />
   <meta name="twitter:title" content="Corrections &amp; Updates | Restoring Democracy's Promise" />
-  <meta name="twitter:description" content="How RDP handles corrections, clarifications, updates, and data revisions. Transparent, timestamped, no stealth edits." />
+  <meta name="twitter:description" content="How Restoring Democracy’s Promise corrects factual errors, clarifies reporting, documents data revisions, and maintains a public corrections log." />
   <meta name="twitter:image" content="https://restoring-democracy.org/assets/og/Banner_RDP_Gen3_Gold_Aperture_1536.png" />
 <link rel="stylesheet" href="/assets/css/styles.css">
   <script type="application/ld+json">
@@ -84,304 +84,467 @@
   </script>
   
   <style>
-    .policy-body h2 {
-      font-family: 'Lora', Georgia, Cambria, 'Times New Roman', serif;
-      font-weight: 700; font-size: 1.5rem; color: #2d5c4f;
-      margin-top: 2.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem;
-      border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+    /* Corrections page styles. /assets/css/styles.css is left untouched:
+       HTML and CSS are cached separately, so everything this markup needs
+       beyond the stylesheet already deployed is defined here and travels with
+       the page. The header, masthead, footer and reading-surface rules are
+       the Privacy Policy's own (same class names, same values);
+       scripts/test_corrections_page.js fails if they drift. */
+
+    /* ── Shared with the homepage: header ── */
+    /* Header: the official gold wordmark (shutter and RDP lettering in one
+       image, 3:1), cropped from /assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png
+       and drawn at the homepage's size: 120x40, and 132x44 from 1180px. Here
+       the whole mark is one link to the homepage. The homepage alone splits
+       it into a shutter button and a lettering link. */
+    .site-wordmark { display: block; height: 2.5rem; width: auto; max-width: none; }
+    @media (min-width: 1180px) { .site-wordmark { height: 2.75rem; } }
+    /* Desktop nav: labels never wrap. From 1024px to 1179px the full nav only
+       just fits beside the wordmark, so it runs slightly tighter there. */
+    .home-nav > * { white-space: nowrap; flex-shrink: 0; }
+    @media (min-width: 1024px) and (max-width: 1179.98px) {
+      .home-nav { gap: .75rem; }
+      .home-nav .nav-link { font-size: .8125rem; }
     }
-    .policy-body h3 {
-      font-family: 'Lora', Georgia, Cambria, 'Times New Roman', serif;
-      font-weight: 600; font-size: 1.15rem; color: #24473e;
-      margin-top: 1.75rem; margin-bottom: 0.75rem;
+
+    /* ── Shared with the homepage: masthead ── */
+    /* Masthead: the publication name sits directly under the header bar. */
+    .home-masthead { padding-top: 1.25rem; padding-bottom: 1.75rem; }
+    .home-masthead h1 { text-wrap: balance; }
+    .home-masthead p { margin-top: .75rem; line-height: 1.375; }
+    @media (min-width: 768px) {
+      .home-masthead { padding-top: 2.25rem; padding-bottom: 2.5rem; }
+      .home-masthead p { margin-top: 1rem; line-height: 1.625; }
     }
-    .policy-body p { margin-bottom: 1rem; line-height: 1.75; color: #334155; }
-    .policy-body ul { list-style: disc; margin-left: 1.5rem; margin-bottom: 1rem; }
-    .policy-body ul li { margin-bottom: 0.5rem; line-height: 1.65; color: #334155; }
-    .policy-body a { color: #2d5c4f; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-    .policy-body a:hover { color: #D4AF37; }
-    .policy-toc a { color: #2d5c4f; text-decoration: none; font-weight: 500; transition: color 0.2s; }
-    .policy-toc a:hover { color: #D4AF37; text-decoration: underline; }
-    .callout {
-      background: linear-gradient(135deg, rgba(45, 92, 79, 0.06) 0%, rgba(212, 175, 55, 0.04) 100%);
-      border-left: 4px solid #D4AF37;
+
+    /* ── Shared with the homepage: footer ── */
+    .home-footer { border-color: rgba(255, 255, 255, .1); }
+    .footer-rule { border-top: 1px solid rgba(255, 255, 255, .1); }
+    .footer-muted { color: rgba(246, 247, 248, .8); }
+    .footer-hover { transition: color .15s; }
+    .footer-hover:hover { color: #F6F7F8; text-decoration: underline; text-underline-offset: 4px; }
+    .footer-contact-link { text-decoration: underline; text-decoration-color: rgba(246, 247, 248, .5); text-underline-offset: 4px; transition: text-decoration-color .15s; }
+    .footer-contact-link:hover { text-decoration-color: #F6F7F8; }
+
+    /* ── Reading surface: the Privacy Policy's rules ── */
+    /* Masthead: the two policy dates, small, under the introduction. */
+    .home-masthead p.policy-dates { margin-top: .625rem; font-size: .8125rem; line-height: 1.5; color: rgba(246, 247, 248, .85); }
+    @media (min-width: 768px) { .home-masthead p.policy-dates { margin-top: .75rem; font-size: .875rem; } }
+    .policy-dates span { white-space: nowrap; }
+
+    /* Reading column: one long-form column of about 70 to 80 characters,
+       on warm paper, with hairlines between the numbered sections. */
+    .policy-body { padding-bottom: 3rem; }
+    .policy-col { max-width: 42rem; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
+    .policy-body h2 { font-family: 'Lora', Georgia, Cambria, 'Times New Roman', serif; font-weight: 700; font-size: 1.375rem; line-height: 1.3; color: #24473e; text-wrap: balance; }
+    .policy-body h3 { font-family: 'Lora', Georgia, Cambria, 'Times New Roman', serif; font-weight: 700; font-size: 1.125rem; line-height: 1.35; color: #24473e; margin-top: 1.75rem; }
+    .policy-body h4 { font-size: 1rem; line-height: 1.4; font-weight: 700; color: #161616; margin-top: 1.5rem; }
+    .policy-body p, .policy-body li, .policy-body dd { font-size: 1rem; line-height: 1.7; color: #334155; overflow-wrap: break-word; }
+    .policy-body p { margin-top: 1rem; }
+    .policy-body h2 + p, .policy-body h3 + p, .policy-body h4 + p { margin-top: .75rem; }
+    .policy-body ul { list-style: disc; margin-top: .875rem; padding-left: 1.25rem; }
+    .policy-body h3 + ul, .policy-body h4 + ul { margin-top: .625rem; }
+    .policy-body li + li { margin-top: .625rem; }
+    .policy-body li::marker { color: #5b6b66; }
+    .policy-body strong { color: #161616; font-weight: 600; }
+    .policy-body code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .875em; background: #f1ede4; border-radius: .1875rem; padding: .0625rem .3125rem; overflow-wrap: anywhere; }
+    .policy-body a { color: #2d5c4f; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(45, 92, 79, .45); text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; transition: color .15s, text-decoration-color .15s; }
+    .policy-body a:hover { color: #24473e; text-decoration-color: #24473e; }
+    @media (min-width: 768px) {
+      .policy-body { padding-bottom: 4rem; }
+      .policy-body h2 { font-size: 1.625rem; }
+      .policy-body p, .policy-body li, .policy-body dd { font-size: 1.0625rem; }
     }
-    .log-entry p { margin-bottom: 0.6rem; line-height: 1.65; }
-    .log-entry p:last-child { margin-bottom: 0; }
-    .badge {
-      display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px;
-      font-weight: 700; font-size: 0.75rem; letter-spacing: 0.02em;
+    /* Headings reached from the contents or a shared link stop just below
+       the fixed header: the stylesheet's 68px scroll padding clears the
+       header, and this adds a little air. */
+    .policy-body [id] { scroll-margin-top: 1.25rem; }
+    .policy-section { border-top: 1px solid #d9d4c7; padding-top: 2rem; margin-top: 2rem; }
+    @media (min-width: 768px) { .policy-section { padding-top: 2.5rem; margin-top: 2.5rem; } }
+
+    /* Source-protection commitment: the Secure Tips callout, a green rule
+       and a light tint on the reading surface. */
+    .policy-callout { margin-top: 1.75rem; border-left: 3px solid #24473e; background: rgba(36, 71, 62, .07); padding: 1rem 1rem 1.125rem; }
+    .policy-callout h2 { font-size: 1.25rem; }
+    .policy-callout h3 { margin-top: 1.25rem; font-size: 1.0625rem; }
+    .policy-callout p { color: #161616; }
+    @media (min-width: 768px) {
+      .policy-callout { margin-top: 2.5rem; padding: 1.25rem 1.5rem 1.375rem; }
+      .policy-callout h2 { font-size: 1.375rem; }
+    }
+
+    /* Contents: a plain numbered list, two columns from 768px. */
+    .policy-toc { margin-top: 2rem; }
+    .policy-toc h2 { font-size: 1.125rem; }
+    .policy-toc ol { list-style: decimal; margin-top: .75rem; padding-left: 1.75rem; }
+    .policy-toc li { font-size: .9375rem; line-height: 1.45; padding: .25rem 0; break-inside: avoid; }
+    .policy-toc li::marker { color: #5b6b66; font-variant-numeric: tabular-nums; }
+    .policy-toc a { font-weight: 500; text-decoration-color: rgba(45, 92, 79, .3); }
+    @media (min-width: 768px) {
+      .policy-toc { margin-top: 2.5rem; }
+      .policy-toc ol { columns: 2; column-gap: 2.5rem; }
+      .policy-toc li { font-size: 1rem; }
+    }
+
+    .policy-contact { margin-top: 1rem; border-top: 1px solid #d9d4c7; border-bottom: 1px solid #d9d4c7; padding: .25rem 0 1rem; }
+    .policy-body p.policy-note { font-size: .9375rem; color: #475569; }
+
+    /* ── Corrections page only ── */
+    /* The two links under the commitment: green text links, side by side
+       where they fit and stacked on narrow phones. */
+    .policy-actions { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: 1rem; }
+    .policy-body .policy-actions a { text-decoration: none; }
+    .policy-body .policy-actions a:hover { text-decoration: underline; }
+
+    /* Section 2: the three published labels. Each is told apart by its
+       word and by its form (solid, outlined, tinted), not by colour alone. */
+    .policy-body h3.policy-label { display: inline-block; font-family: 'Inter', system-ui, sans-serif; font-size: .875rem; line-height: 1.3; letter-spacing: .02em; padding: .25rem .625rem; border-radius: .25rem; border: 1.5px solid #24473e; margin-top: 1.75rem; }
+    .policy-label-correction { background: #24473e; color: #fff !important; }
+    .policy-label-clarification { background: transparent; color: #24473e; }
+    .policy-label-update { background: rgba(36, 71, 62, .1); border-color: rgba(36, 71, 62, .1) !important; color: #24473e; }
+    .policy-body h3.policy-label + p { margin-top: .625rem; }
+
+    /* Corrections log: every entry visible, full column width, separated
+       by hairlines; the date and label lead each entry. */
+    .policy-body p.policy-log-note { font-size: .9375rem; color: #475569; }
+    .policy-body ul.policy-log { list-style: none; margin-top: 1.25rem; padding: 0; border-bottom: 1px solid #d9d4c7; }
+    .policy-body .policy-log > li { margin: 0; padding: 1.25rem 0; border-top: 1px solid #d9d4c7; }
+    .policy-log .log-entry > p:first-child { margin-top: 0; }
+    .policy-body .log-entry p { margin-top: .625rem; }
+    .policy-log .log-head strong { display: block; font-family: 'Lora', Georgia, Cambria, 'Times New Roman', serif; font-size: 1.0625rem; line-height: 1.4; color: #24473e; margin-bottom: .25rem; }
+    @media (min-width: 768px) { .policy-log .log-head strong { font-size: 1.125rem; } }
+
+    /* Share feedback for the header share controls: a short status line that
+       is always in the accessibility tree and only visible while it has text. */
+    .share-toast { position: fixed; left: 50%; bottom: 1.25rem; z-index: 60; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 6rem); padding: .625rem 1rem; border-radius: .5rem; background: #24473e; color: #F6F7F8; font-size: .875rem; line-height: 1.4; text-align: center; box-shadow: 0 4px 16px rgba(0, 0, 0, .2); transition: opacity .2s; }
+    .share-toast:empty { opacity: 0; padding: 0; box-shadow: none; pointer-events: none; }
+
+    /* Back to top: the shared control, without its gold arrow and border. */
+    .back-to-top { color: #F6F7F8; border-color: rgba(246, 247, 248, .35); }
+    .back-to-top:hover { border-color: #F6F7F8; }
+
+    /* Keyboard focus: the site-wide gold ring stays in the header; it is too
+       faint on warm paper, and near-white reads best on green. */
+    main :focus-visible, .back-to-top:focus-visible { outline: 2px solid #24473e; outline-offset: 3px; }
+    main .on-green :focus-visible, footer :focus-visible { outline: 2px solid #F6F7F8; outline-offset: 3px; }
+    /* The share fallback's canonical address: one tap selects all of it. */
+    .share-toast .share-url { display: block; margin-top: .25rem; font-weight: 600; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+    @media print {
+      .nav-bar, .mobile-menu, .back-to-top, .share-toast { display: none !important; }
+      .policy-body a { color: #161616; }
+    }
+    /* The share fallback's canonical address: one tap selects all of it. */
+    .share-toast .share-url { display: block; margin-top: .25rem; font-weight: 600; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+    @media print {
+      .nav-bar, .mobile-menu, .back-to-top, .share-toast { display: none !important; }
+      .policy-body a { color: #161616; }
+      .policy-label-correction { background: none; color: #161616 !important; }
     }
   </style>
 
+  <script src="/assets/js/actions.js" defer></script>
 </head>
+<body class="bg-brand-cream text-brand-offblack font-sans antialiased">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<body class="bg-brand-white text-brand-offblack font-sans antialiased">
-  <nav class="nav-bar fixed top-0 left-0 right-0 z-50 bg-brand-green-dark" role="navigation" aria-label="Main navigation">
+  <!-- Header: the Privacy Policy's header (the homepage's header with the
+       wordmark as one home link and an inert closed mobile menu).
+       scripts/test_corrections_page.js compares the two. -->
+  <nav class="nav-bar fixed top-0 left-0 right-0 z-50 bg-brand-green-dark"
+       role="navigation" aria-label="Main navigation">
     <div class="max-w-7xl mx-auto px-4 lg:px-6">
       <div class="flex items-center justify-between h-16 lg:h-[68px]">
-        <a href="/" class="flex items-center gap-3 flex-shrink-0 group">
-          <img id="main-logo" width="40" height="40" src="/assets/Square_logo_transparent.png" alt="Restoring Democracy's Promise home" class="h-9 w-9 lg:h-10 lg:w-10 drop-shadow-md">
-          <span class="text-brand-gold font-serif font-bold text-base lg:text-lg tracking-tight group-hover:text-brand-orange transition-colors leading-tight">RDP</span>
+
+        <!-- Official horizontal wordmark as a single home link: a tap anywhere
+             on the mark, shutter or lettering, goes to the homepage. -->
+        <a href="/" class="site-brand flex items-center flex-shrink-0 drop-shadow-md">
+          <picture>
+            <source type="image/webp"
+                    srcset="/assets/rdp-wordmark-gold-header-240.webp 240w, /assets/rdp-wordmark-gold-header-360.webp 360w"
+                    sizes="(min-width:1180px) 132px, 120px">
+            <img src="/assets/rdp-wordmark-gold-header-240.png"
+                 alt="Restoring Democracy's Promise home"
+                 width="240" height="80" decoding="async" class="site-wordmark">
+          </picture>
         </a>
-        <div class="hidden lg:flex items-center gap-5">
-          <a href="/#investigations" class="nav-link text-brand-sand text-sm">Investigations</a>
-          <a href="/analytics/" class="nav-link text-brand-sand text-sm">Analytics</a>
-          <a href="/about/" class="nav-link text-brand-sand text-sm">About</a>
-          <a href="/team/" class="nav-link text-brand-sand text-sm">Team</a>
-          <a href="/#standards" class="nav-link text-brand-sand text-sm">Standards</a>
-          <a href="https://investigations.restoring-democracy.org" target="_blank" rel="noopener noreferrer" class="nav-link text-brand-sand text-sm whitespace-nowrap">Browse Investigations</a>
-          <a href="/secure-tips/" class="nav-link text-brand-sand text-sm">Secure Tips</a>
-          <a href="https://investigations.restoring-democracy.org/subscribe" class="ml-2 bg-brand-gold text-brand-offblack text-sm font-bold py-2 px-5 rounded-full hover:bg-brand-orange transition-all duration-200 shadow-md">Subscribe</a>
+
+        <div class="home-nav hidden lg:flex items-center gap-6">
+          <a href="/journalism/"       class="nav-link text-brand-sand text-sm">Key Investigations</a>
+          <a href="/analytics/"       class="nav-link text-brand-sand text-sm">Analytics</a>
+          <a href="/about/"           class="nav-link text-brand-sand text-sm">About</a>
+          <a href="/team/"            class="nav-link text-brand-sand text-sm">Team</a>
+          <a href="/#standards"       class="nav-link text-brand-sand text-sm">Standards</a>
+          <a href="https://investigations.restoring-democracy.org"
+             class="nav-link text-brand-gold text-sm font-semibold inline-flex items-center gap-1">
+            Browse Investigations
+            <svg width="11" height="11" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a href="https://investigations.restoring-democracy.org/feed"
+             aria-label="RSS feed" title="RSS feed"
+             class="p-1.5 rounded text-brand-sand/80 hover:text-brand-orange transition-colors">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.18 17.82a2.18 2.18 0 1 0 0-4.36 2.18 2.18 0 0 0 0 4.36ZM4 11.06A8.94 8.94 0 0 1 12.94 20h-2.4A6.54 6.54 0 0 0 4 13.46v-2.4Zm0-4.06A13 13 0 0 1 17 20h-2.4A10.6 10.6 0 0 0 4 9.4V7Z"/></svg>
+          </a>
+          <a href="/secure-tips/"    class="nav-link text-brand-sand text-sm">Secure Tips</a>
+          <button data-action="shareThisPage" title="Share this page"
+                  class="p-2 rounded-md text-brand-sand/80 hover:text-brand-gold transition-colors"
+                  aria-label="Share this page">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+          <a href="https://investigations.restoring-democracy.org/subscribe"
+             class="ml-1 bg-brand-gold text-brand-offblack text-xs font-bold py-2 px-4 rounded-full
+                    hover:bg-brand-orange transition-all duration-200 shadow-md tracking-wide uppercase">
+            Subscribe
+          </a>
         </div>
-        <button id="mobile-toggle" class="lg:hidden p-2 text-brand-sand hover:text-brand-gold transition" aria-label="Toggle menu" aria-expanded="false">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+
+        <button id="mobile-toggle"
+                class="lg:hidden p-2 text-brand-sand hover:text-brand-gold transition"
+                aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="w-6 h-6" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
         </button>
       </div>
     </div>
-    <div id="mobile-menu" class="mobile-menu lg:hidden bg-brand-green-dark border-t border-brand-gold/10">
-      <div class="max-w-7xl mx-auto px-4 py-3 space-y-1">
-        <a href="/#investigations" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Investigations</a>
-        <a href="/analytics/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Analytics</a>
-        <a href="/about/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">About</a>
-        <a href="/team/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Team</a>
-        <a href="/#standards" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Standards</a>
-        <a href="https://investigations.restoring-democracy.org" target="_blank" rel="noopener noreferrer" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Browse Investigations ↗</a>
+
+    <div id="mobile-menu" inert aria-hidden="true"
+         class="mobile-menu lg:hidden bg-brand-green-dark border-t border-brand-gold/10">
+      <div class="max-w-7xl mx-auto px-4 py-3 space-y-0.5">
+        <a href="/journalism/"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Key Investigations</a>
+        <a href="/analytics/"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Analytics</a>
+        <a href="/about/"         class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">About</a>
+        <a href="/team/"          class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Team</a>
+        <a href="/#standards"     class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Standards</a>
+        <a href="https://investigations.restoring-democracy.org"
+           class="block py-2.5 px-3 text-brand-gold hover:text-brand-sand text-sm font-semibold rounded transition">Browse Investigations &#8599;</a>
         <a href="/secure-tips/" class="block py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">Secure Tips</a>
-        <div class="pt-2 pb-1"><a href="https://investigations.restoring-democracy.org/subscribe" class="block text-center bg-brand-gold text-brand-offblack text-sm font-bold py-2.5 px-5 rounded-full">Subscribe</a></div>
+        <button data-action="shareThisPage"
+                class="w-full text-left py-2.5 px-3 text-brand-sand hover:text-brand-gold text-sm font-medium rounded transition">
+          Share This Page
+        </button>
+        <div class="pt-2 pb-1">
+          <a href="https://investigations.restoring-democracy.org/subscribe"
+             class="block text-center bg-brand-gold text-brand-offblack text-sm font-bold py-2.5 px-5 rounded-full">
+            Subscribe
+          </a>
+        </div>
       </div>
     </div>
   </nav>
-  <div class="h-16 lg:h-[68px]"></div>
+  <div class="h-16 lg:h-[68px]" aria-hidden="true"></div>
 
-  <section class="hero-section py-12 md:py-16 px-4">
-    <div class="relative max-w-3xl mx-auto text-center z-10">
-      <h1 class="font-serif text-4xl md:text-5xl font-bold text-brand-gold tracking-tight">
-        Corrections &amp; Updates
-      </h1>
-      <p class="mt-4 text-brand-sand text-lg">
-        How we fix mistakes, update reporting, and revise data — transparently
-      </p>
-      <p class="mt-3 text-brand-sand/80 text-sm">
-        Effective Date: February 10, 2026 &nbsp;·&nbsp; Last Updated: October 28, 2026 (corrections log)
-      </p>
-    </div>
-  </section>
-
-  <section class="py-6 px-4">
+  <!-- Masthead: text only, on the homepage's solid green. -->
+  <header class="home-masthead bg-brand-green-dark px-4 text-center">
     <div class="max-w-3xl mx-auto">
-      <div class="callout rounded-xl p-6 md:p-8">
-        <p class="font-serif text-lg font-bold text-brand-green-dark mb-2">
-          No Stealth Edits. No Quiet Rewrites.
-        </p>
-        <p class="text-slate-700 leading-relaxed">
-          If we publish something wrong, we correct it — plainly, visibly, and with a timestamp.
-          If we learn something new, we update the story and explain what changed.
-          In a world built on manufactured confusion, transparency isn’t a vibe. It’s a requirement.
-        </p>
-      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-sand tracking-tight leading-tight">Corrections &amp; Updates</h1>
+      <p class="text-base md:text-lg text-brand-white max-w-2xl mx-auto">How we correct errors, clarify reporting, and document significant revisions.</p>
+      <p class="policy-dates"><span>Effective Date: <time datetime="2026-02-10">February 10, 2026</time></span> &nbsp;·&nbsp; <span>Policy Updated: <time datetime="2026-12-13">December 13, 2026</time></span></p>
     </div>
-  </section>
+  </header>
 
-  <main class="py-8 md:py-12 px-4">
-    <div class="max-w-3xl mx-auto policy-body">
+  <main id="main-content" tabindex="-1" class="policy-body">
+    <div class="policy-col">
+      <section class="policy-callout" aria-labelledby="commitment">
+        <h2 id="commitment">Our Commitment to Accuracy</h2>
+        <p>When we make a factual error, we correct it promptly and explain what changed. When new evidence materially affects our reporting, we update the record and identify the revision. These standards apply equally to our articles, datasets, visualizations, and interactive exhibits.</p>
+        <p class="policy-actions"><a href="#how-to-report">Report an Error <span aria-hidden="true">→</span></a> <a href="#log">View the Corrections Log <span aria-hidden="true">→</span></a></p>
+      </section>
 
-      <nav class="bg-slate-50 border border-slate-200 rounded-xl p-6 mb-10 policy-toc" aria-label="Table of Contents">
-        <p class="font-serif font-bold text-brand-green-dark text-lg mb-4">Table of Contents</p>
-        <ol class="list-decimal list-inside space-y-2 text-sm md:text-base">
-          <li><a href="#purpose">Purpose</a></li>
-          <li><a href="#definitions">Corrections vs. Clarifications vs. Updates</a></li>
-          <li><a href="#how-to-report">How to Report an Error</a></li>
-          <li><a href="#our-process">What Happens After You Contact Us</a></li>
-          <li><a href="#where-posted">Where Corrections Appear</a></li>
-          <li><a href="#data">Data, Charts, Graphics, and Code</a></li>
-          <li><a href="#social">Social Media &amp; Syndication</a></li>
-          <li><a href="#takedowns">Unpublishing / Takedown Requests</a></li>
-          <li><a href="#log">Corrections Log</a></li>
-          <li><a href="#contact">Contact</a></li>
+      <nav class="policy-toc" aria-labelledby="toc-heading">
+        <h2 id="toc-heading">Table of Contents</h2>
+        <ol>
+            <li><a href="#purpose">Purpose</a></li>
+            <li><a href="#definitions">Corrections, Clarifications, and Updates</a></li>
+            <li><a href="#how-to-report">How to Report an Error</a></li>
+            <li><a href="#our-process">What Happens After You Contact Us</a></li>
+            <li><a href="#where-posted">Where Corrections Appear</a></li>
+            <li><a href="#data">Data, Charts, Graphics, and Code</a></li>
+            <li><a href="#social">Social Media and Syndication</a></li>
+            <li><a href="#takedowns">Unpublishing and Takedown Requests</a></li>
+            <li><a href="#log">Corrections Log</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ol>
       </nav>
 
-      <h2 id="purpose">1. Purpose</h2>
-      <p>
-        Restoring Democracy's Promise (RDP) exists to publish accountability journalism that can withstand scrutiny.
-        That means we treat errors as a credibility emergency — not a public-relations problem.
-        When we are wrong, we correct the record as soon as possible and as clearly as necessary.
-      </p>
+      <section class="policy-section" aria-labelledby="purpose">
+        <h2 id="purpose">1. Purpose</h2>
+        <p>Restoring Democracy’s Promise (RDP) publishes investigative journalism grounded in evidence and public accountability. When we identify an error, we correct the record as promptly and clearly as possible.</p>
+      </section>
 
-      <h2 id="definitions">2. Corrections vs. Clarifications vs. Updates</h2>
-      <p>
-        We use plain labels. We do not hide behind euphemisms.
-      </p>
+      <section class="policy-section" aria-labelledby="definitions">
+        <h2 id="definitions">2. Corrections, Clarifications, and Updates</h2>
+        <h3 class="policy-label policy-label-correction">Correction</h3>
+        <p>We issue a correction when we publish a factual error, such as a wrong name, date, quotation, number, location, or mischaracterization of a document. A correction is labeled <strong>Correction</strong> and states what was wrong and what is correct.</p>
+        <h3 class="policy-label policy-label-clarification">Clarification</h3>
+        <p>We issue a clarification when our wording could reasonably be misunderstood, even if it was strictly factual. A clarification explains the intended meaning without changing the underlying facts.</p>
+        <h3 class="policy-label policy-label-update">Update</h3>
+        <p>We publish an update when new information becomes available after publication, such as a new filing, a new response from an agency, or a material development. An update adds context or new facts and includes a timestamp.</p>
+        <h3>Minor Editorial Changes</h3>
+        <p>We may fix spelling, grammar, or formatting without a published note when the change does not affect meaning. If a change affects meaning, it gets an editor’s note.</p>
+      </section>
 
-      <h3><span class="badge bg-red-100 text-red-700">CORRECTION</span> (factual error)</h3>
-      <p>
-        A correction is used when we publish a factual mistake (for example, a wrong name, date, quote, number, location, or mischaracterization of a document).
-        Corrections are labeled as <strong>Correction</strong> and include what was wrong and what is correct.
-      </p>
-
-      <h3><span class="badge bg-amber-100 text-amber-800">CLARIFICATION</span> (meaning was unclear)</h3>
-      <p>
-        A clarification is used when the original wording could reasonably be misunderstood, even if strictly factual.
-        Clarifications explain the intended meaning without changing the underlying facts.
-      </p>
-
-      <h3><span class="badge bg-emerald-100 text-emerald-800">UPDATE</span> (new reporting)</h3>
-      <p>
-        An update is used when new information becomes available after publication (for example, a new filing, a new response from an agency, or a material development).
-        Updates add context or new facts and include a timestamp.
-      </p>
-
-      <h3>Small fixes (typos, formatting)</h3>
-      <p>
-        Minor edits that do not change meaning (such as spelling, grammar, or formatting) may be fixed without a published note.
-        If a change affects meaning, it gets an editor’s note.
-      </p>
-
-      <h2 id="how-to-report">3. How to Report an Error</h2>
-      <p>
-        If you believe we made an error, please contact us and include enough detail to verify the issue quickly.
-      </p>
-      <ul>
-        <li><strong>Subject line:</strong> “Correction Request”</li>
-        <li><strong>Include:</strong> the URL, the specific passage, what you believe is wrong, and supporting evidence (documents, links, screenshots, or citations)</li>
-        <li><strong>Optional:</strong> your name and how to reach you (anonymous requests are accepted, but harder to verify)</li>
-      </ul>
-      <p>
-        Email: <a href="mailto:compliance@restoring-democracy.org">compliance@restoring-democracy.org</a><br/>
-        Signal: <strong>restoredemocracy.01</strong>
-      </p>
-
-      <h2 id="our-process">4. What Happens After You Contact Us</h2>
-      <ul>
-        <li><strong>Acknowledgment:</strong> We aim to acknowledge correction requests promptly (typically within a few business days).</li>
-        <li><strong>Verification:</strong> We review the claim against primary documentation wherever possible.</li>
-        <li><strong>Action:</strong> If an error is confirmed, we correct it with a clear note and timestamp. If we disagree, we will explain why.</li>
-        <li><strong>Accountability:</strong> When appropriate, we describe how the error occurred and what we changed to prevent repeats.</li>
-      </ul>
-      <p>
-        We apply the same standard to text, images, charts, timelines, datasets, code, and interactive exhibits.
-      </p>
-
-      <h2 id="where-posted">5. Where Corrections Appear</h2>
-      <ul>
-        <li><strong>On the article:</strong> Corrections and substantial updates appear on the story page, typically near the top or bottom (or both), labeled clearly.</li>
-        <li><strong>On related assets:</strong> If the error affects a chart, dataset, infographic, or embedded exhibit, we update that asset and note the revision.</li>
-        <li><strong>In newsletters:</strong> If a significant error was distributed via email, we may publish a correction in a subsequent newsletter issue.</li>
-      </ul>
-
-      <h2 id="data">6. Data, Charts, Graphics, and Code</h2>
-      <p>
-        RDP publishes “systems journalism,” which often includes structured datasets, document collections, and engineered visualizations.
-        We treat those as publishable claims — and therefore correctable.
-      </p>
-      <ul>
-        <li><strong>Data revisions:</strong> If a dataset changes materially, we will describe what changed (sources, filters, deduplication, definitions, fields, or methodology).</li>
-        <li><strong>Versioning mindset:</strong> Where feasible, we keep a dated revision history so readers can understand the evolution of the work.</li>
-        <li><strong>Methodology notes:</strong> If a correction changes a conclusion, we will say so directly.</li>
-      </ul>
-
-      <h2 id="social">7. Social Media &amp; Syndication</h2>
-      <p>
-        If we share a story on social media and later issue a significant correction, we may:
-      </p>
-      <ul>
-        <li>post a follow-up noting the correction,</li>
-        <li>update the original post where the platform allows, and/or</li>
-        <li>link directly to the corrected article.</li>
-      </ul>
-      <p>
-        If an error appears in republication or quoting by others, we may contact the downstream publisher where feasible.
-      </p>
-
-      <h2 id="takedowns">8. Unpublishing / Takedown Requests</h2>
-      <p>
-        We do not remove published work simply because someone dislikes accurate reporting.
-        We consider unpublishing only in rare circumstances, such as:
-      </p>
-      <ul>
-        <li>credible risk of imminent physical harm,</li>
-        <li>court orders we cannot legally challenge,</li>
-        <li>demonstrably false material that cannot be responsibly corrected, or</li>
-        <li>serious legal/ethical failures that require retraction.</li>
-      </ul>
-      <p>
-        If unpublishing occurs, we aim to leave a transparent record (for example, a retraction notice explaining what happened and why).
-      </p>
-
-      <h2 id="log">9. Corrections Log</h2>
-      <p>
-        We keep a running log of significant corrections here, newest first.
-      </p>
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 mt-4">
-        <p class="font-bold text-brand-green-dark mb-2">Logged corrections</p>
-        <p class="text-slate-600 text-sm mb-4">
-          Log updated: October 28, 2026. This log lists corrections confirmed from published correction notices and corrected exhibits. It is not yet a complete inventory of earlier corrections.
-        </p>
-        <ul class="text-slate-700 space-y-3">
-          <li id="log-2026-10-27-bird" class="log-entry">
-            <p><strong>Oct. 27, 2026 — Correction, clarification and update.</strong>
-            <a href="https://investigations.restoring-democracy.org/p/bird-thanked-iowa-the-money-came" target="_blank" rel="noopener noreferrer">&ldquo;Bird Thanked Iowa; The Money Came From Washington,&rdquo; published June 7, 2026</a>, and its companion exhibit, <a href="/infographics/bird-raga-money-trail/">Bird&ndash;RAGA Money Trail</a>.</p>
-            <p><em>Correction.</em> The article&rsquo;s Figure 3, a related passage and the exhibit&rsquo;s contribution-size chart described counts of entries on the campaign&rsquo;s Schedule A as counts of donors. The counts were transactions, not unique contributors. The 28 contributions of $5,000 or more came from 27 distinct contributor records. The 59 contributions under $500 came from 47 distinct contributor records; a 60th entry under $500 was a $45 refund, not a contribution. The exhibit also gave the combined share of the three brackets under $500 as 1.5%, the sum of separately rounded figures; calculated from the underlying amounts, it is 1.4%.</p>
-            <p><em>Clarification.</em> The $350,913.99 that did not come from the RAGA Action Fund included $4,933.96 in bank interest and a refund. These were reported cash receipts on Bird for Iowa&rsquo;s Schedule A, not donor contributions. The exhibit described $697,000 as expenses shared by the Rule of Law Defense Fund and RAGA; the Fund&rsquo;s 2024 IRS Form 990 reports it as an expense reimbursement to RAGA, separate from a $1.2 million political contribution.</p>
-            <p><em>Update.</em> The exhibit listed the RAGA Action Fund&rsquo;s May 13 and May 26, 2026 contributions to Bird for Iowa as awaiting federal confirmation. Both appear in the fund&rsquo;s July 15, 2026 report to the Federal Election Commission (filing 1994655).</p>
-            <p><em>Status.</em> The exhibit was corrected Oct. 27, 2026. The article was corrected Oct. 28, 2026, with a dated note beneath its Oct. 26 note.</p>
-            <p>The central findings are unchanged: the RAGA Action Fund supplied 80.24% of Bird for Iowa&rsquo;s reported pre-primary Schedule A cash and $3.525 million in contributions through May 26, 2026. Contributions of $5,000 or more supplied 74.4% of the non-RAGA remainder, and contributions under $500 supplied less than 2%.</p>
-          </li>
-          <li id="log-2026-10-26-bird" class="log-entry">
-            <p><strong>Oct. 26, 2026 — Correction and update.</strong>
-            <a href="https://investigations.restoring-democracy.org/p/bird-thanked-iowa-the-money-came" target="_blank" rel="noopener noreferrer">&ldquo;Bird Thanked Iowa; The Money Came From Washington,&rdquo; published June 7, 2026</a>.</p>
-            <p>The correction notice at the top of the article, dated Oct. 26, 2026, states that the article described $2,935 as the RAGA Action Fund&rsquo;s first-quarter 2026 receipts and said the fund&rsquo;s May 2026 contributions to Bird for Iowa were drawn on balances it already held. Both statements were wrong when published. The $2,935 was the fund&rsquo;s cash on hand; it reported no receipts that quarter.</p>
-            <p>The fund&rsquo;s next federal report, filed July 15, 2026 (FEC filing 1994655), shows transfers from RAGA of $1,425,000 on May 12 and $1,100,000 on May 26 &mdash; the same amounts and federal transaction dates as the fund&rsquo;s contributions to Bird for Iowa in that report. The report does not identify the donors behind RAGA&rsquo;s transfers.</p>
-            <p>The article also corrected its description of the Action Fund&rsquo;s 2025 transfers (removing &ldquo;operating pool&rdquo; and &ldquo;Super PAC layer&rdquo;), clarified that RAGA and the Rule of Law Defense Fund share an address and officers rather than staff, and corrected four smaller points listed in the article&rsquo;s editor&rsquo;s note. These edits were completed Oct. 28, 2026.</p>
-            <p>The central findings are unchanged: the RAGA Action Fund supplied 80.24% of Bird for Iowa&rsquo;s reported pre-primary Schedule A cash and $3.525 million in contributions through May 26, 2026.</p>
-          </li>
-          <li>
-            <strong>Sept. 4, 2026 — Correction.</strong>
-            <a href="https://investigations.restoring-democracy.org/p/save-the-benefits-database-now-monitoring" target="_blank" rel="noopener noreferrer">RDP&rsquo;s SAVE investigation, published Dec. 10, 2025</a>.
-            The correction notice at the top of the article states that an earlier version incorrectly described Executive Order 15 as creating a driver-data pipeline linking the Iowa Department of Transportation, the Iowa Department of Health and Human Services and SAVE; identified HHS as the state&rsquo;s SAVE clearinghouse (subsequent records show the professional-licensing SAVE clearinghouse was established at the Iowa Department of Inspections, Appeals, and Licensing); stated that every Iowa driver was being run through SAVE; and overstated the November 2025 federal settlement as establishing continuous federal access to Iowa&rsquo;s entire DMV database.
-          </li>
+      <section class="policy-section" aria-labelledby="how-to-report">
+        <h2 id="how-to-report">3. How to Report an Error</h2>
+        <p>If you believe we made an error, please contact us and include enough detail to verify the issue quickly.</p>
+        <ul>
+          <li><strong>Subject line:</strong> “Correction Request”</li>
+          <li><strong>Include:</strong> the URL, the specific passage, what you believe is wrong, and supporting evidence (documents, links, screenshots, or citations)</li>
+          <li><strong>Optional:</strong> your name and how to reach you (anonymous requests are accepted, but harder to verify)</li>
         </ul>
-      </div>
+        <p>Email: <a href="mailto:compliance@restoring-democracy.org">compliance@restoring-democracy.org</a><br>
+        Signal: <strong>restoredemocracy.01</strong></p>
+      </section>
 
-      <h2 id="contact">10. Contact</h2>
-      <p>
-        For corrections or factual disputes, contact:
-      </p>
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 mt-4">
-        <p class="font-bold text-brand-green-dark mb-2">Restoring Democracy's Promise</p>
-        <p>
-          Email: <a href="mailto:compliance@restoring-democracy.org">compliance@restoring-democracy.org</a><br />
-          Phone: <a href="tel:+17542936975">754-293-6975</a><br />
-          Signal: <strong>restoredemocracy.01</strong>
-        </p>
-        <p class="mt-3 text-sm text-slate-500 italic">
-          For sensitive matters, use Signal or encrypted email rather than standard channels.
-        </p>
-      </div>
+      <section class="policy-section" aria-labelledby="our-process">
+        <h2 id="our-process">4. What Happens After You Contact Us</h2>
+        <ul>
+          <li><strong>Acknowledgment:</strong> We aim to acknowledge correction requests promptly (typically within a few business days).</li>
+          <li><strong>Verification:</strong> We review the claim against primary documentation wherever possible.</li>
+          <li><strong>Action:</strong> If an error is confirmed, we correct it with a clear note and timestamp. If we disagree, we will explain why.</li>
+          <li><strong>Accountability:</strong> When appropriate, we describe how the error occurred and what we changed to prevent repeats.</li>
+        </ul>
+        <p>We apply the same standard to text, images, charts, timelines, datasets, code, and interactive exhibits.</p>
+      </section>
 
+      <section class="policy-section" aria-labelledby="where-posted">
+        <h2 id="where-posted">5. Where Corrections Appear</h2>
+        <ul>
+          <li><strong>On the article:</strong> Corrections and substantial updates appear on the story page, typically near the top or bottom (or both), labeled clearly.</li>
+          <li><strong>On related assets:</strong> If the error affects a chart, dataset, infographic, or embedded exhibit, we update that asset and note the revision.</li>
+          <li><strong>In newsletters:</strong> If a significant error was distributed via email, we may publish a correction in a subsequent newsletter issue.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="data">
+        <h2 id="data">6. Data, Charts, Graphics, and Code</h2>
+        <p>Our reporting includes datasets, document collections, charts, maps, code, and interactive exhibits. We apply the same standards of accuracy and correction to these materials as we do to our written reporting.</p>
+        <ul>
+          <li><strong>Data revisions:</strong> If a dataset changes materially, we will describe what changed (sources, filters, deduplication, definitions, fields, or methodology).</li>
+          <li><strong>Revision history:</strong> Where feasible, we keep a dated record of revisions so readers can understand how the work evolved.</li>
+          <li><strong>Methodology notes:</strong> If a correction changes a conclusion, we will say so directly.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="social">
+        <h2 id="social">7. Social Media and Syndication</h2>
+        <p>If we share a story on social media and later issue a significant correction, we may:</p>
+        <ul>
+          <li>post a follow-up noting the correction,</li>
+          <li>update the original post where the platform allows, and/or</li>
+          <li>link directly to the corrected article.</li>
+        </ul>
+        <p>If an error appears in republication or quoting by others, we may contact the downstream publisher where feasible.</p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="takedowns">
+        <h2 id="takedowns">8. Unpublishing and Takedown Requests</h2>
+        <p>We do not remove published work simply because someone dislikes accurate reporting. We consider unpublishing only in rare circumstances, such as:</p>
+        <ul>
+          <li>credible risk of imminent physical harm,</li>
+          <li>court orders we cannot legally challenge,</li>
+          <li>demonstrably false material that cannot be responsibly corrected, or</li>
+          <li>serious legal or ethical failures that require retraction.</li>
+        </ul>
+        <p>If unpublishing occurs, we aim to leave a transparent record (for example, a retraction notice explaining what happened and why).</p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="log">
+        <h2 id="log">9. Corrections Log</h2>
+        <p>We keep a running log of significant corrections here, newest first.</p>
+        <p class="policy-log-note">Log updated: <time datetime="2026-10-28">October 28, 2026</time>. This log lists corrections confirmed from published correction notices and corrected exhibits. It is not yet a complete inventory of earlier corrections.</p>
+        <ul class="policy-log">
+<li id="log-2026-10-27-bird" class="log-entry">
+              <p class="log-head"><strong><time datetime="2026-10-27">Oct. 27, 2026</time> — Correction, clarification and update.</strong>
+              <a href="https://investigations.restoring-democracy.org/p/bird-thanked-iowa-the-money-came" target="_blank" rel="noopener noreferrer">&ldquo;Bird Thanked Iowa; The Money Came From Washington,&rdquo; published June 7, 2026</a>, and its companion exhibit, <a href="/infographics/bird-raga-money-trail/">Bird&ndash;RAGA Money Trail</a>.</p>
+              <p><em>Correction.</em> The article&rsquo;s Figure 3, a related passage and the exhibit&rsquo;s contribution-size chart described counts of entries on the campaign&rsquo;s Schedule A as counts of donors. The counts were transactions, not unique contributors. The 28 contributions of $5,000 or more came from 27 distinct contributor records. The 59 contributions under $500 came from 47 distinct contributor records; a 60th entry under $500 was a $45 refund, not a contribution. The exhibit also gave the combined share of the three brackets under $500 as 1.5%, the sum of separately rounded figures; calculated from the underlying amounts, it is 1.4%.</p>
+              <p><em>Clarification.</em> The $350,913.99 that did not come from the RAGA Action Fund included $4,933.96 in bank interest and a refund. These were reported cash receipts on Bird for Iowa&rsquo;s Schedule A, not donor contributions. The exhibit described $697,000 as expenses shared by the Rule of Law Defense Fund and RAGA; the Fund&rsquo;s 2024 IRS Form 990 reports it as an expense reimbursement to RAGA, separate from a $1.2 million political contribution.</p>
+              <p><em>Update.</em> The exhibit listed the RAGA Action Fund&rsquo;s May 13 and May 26, 2026 contributions to Bird for Iowa as awaiting federal confirmation. Both appear in the fund&rsquo;s July 15, 2026 report to the Federal Election Commission (filing 1994655).</p>
+              <p><em>Status.</em> The exhibit was corrected Oct. 27, 2026. The article was corrected Oct. 28, 2026, with a dated note beneath its Oct. 26 note.</p>
+              <p>The central findings are unchanged: the RAGA Action Fund supplied 80.24% of Bird for Iowa&rsquo;s reported pre-primary Schedule A cash and $3.525 million in contributions through May 26, 2026. Contributions of $5,000 or more supplied 74.4% of the non-RAGA remainder, and contributions under $500 supplied less than 2%.</p>
+              </li>
+<li id="log-2026-10-26-bird" class="log-entry">
+              <p class="log-head"><strong><time datetime="2026-10-26">Oct. 26, 2026</time> — Correction and update.</strong>
+              <a href="https://investigations.restoring-democracy.org/p/bird-thanked-iowa-the-money-came" target="_blank" rel="noopener noreferrer">&ldquo;Bird Thanked Iowa; The Money Came From Washington,&rdquo; published June 7, 2026</a>.</p>
+              <p>The correction notice at the top of the article, dated Oct. 26, 2026, states that the article described $2,935 as the RAGA Action Fund&rsquo;s first-quarter 2026 receipts and said the fund&rsquo;s May 2026 contributions to Bird for Iowa were drawn on balances it already held. Both statements were wrong when published. The $2,935 was the fund&rsquo;s cash on hand; it reported no receipts that quarter.</p>
+              <p>The fund&rsquo;s next federal report, filed July 15, 2026 (FEC filing 1994655), shows transfers from RAGA of $1,425,000 on May 12 and $1,100,000 on May 26 &mdash; the same amounts and federal transaction dates as the fund&rsquo;s contributions to Bird for Iowa in that report. The report does not identify the donors behind RAGA&rsquo;s transfers.</p>
+              <p>The article also corrected its description of the Action Fund&rsquo;s 2025 transfers (removing &ldquo;operating pool&rdquo; and &ldquo;Super PAC layer&rdquo;), clarified that RAGA and the Rule of Law Defense Fund share an address and officers rather than staff, and corrected four smaller points listed in the article&rsquo;s editor&rsquo;s note. These edits were completed Oct. 28, 2026.</p>
+              <p>The central findings are unchanged: the RAGA Action Fund supplied 80.24% of Bird for Iowa&rsquo;s reported pre-primary Schedule A cash and $3.525 million in contributions through May 26, 2026.</p>
+              </li>
+<li id="log-2026-09-04-save" class="log-entry">
+<p class="log-head"><strong><time datetime="2026-09-04">Sept. 4, 2026</time> — Correction.</strong>
+              <a href="https://investigations.restoring-democracy.org/p/save-the-benefits-database-now-monitoring" target="_blank" rel="noopener noreferrer">RDP&rsquo;s SAVE investigation, published Dec. 10, 2025</a>.</p>
+<p>The correction notice at the top of the article states that an earlier version incorrectly described Executive Order 15 as creating a driver-data pipeline linking the Iowa Department of Transportation, the Iowa Department of Health and Human Services and SAVE; identified HHS as the state&rsquo;s SAVE clearinghouse (subsequent records show the professional-licensing SAVE clearinghouse was established at the Iowa Department of Inspections, Appeals, and Licensing); stated that every Iowa driver was being run through SAVE; and overstated the November 2025 federal settlement as establishing continuous federal access to Iowa&rsquo;s entire DMV database.</p>
+</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="contact">
+        <h2 id="contact">10. Contact</h2>
+        <p>For corrections or factual disputes, contact:</p>
+        <div class="policy-contact">
+          <p><strong>Restoring Democracy's Promise</strong></p>
+          <p>Email: <a href="mailto:compliance@restoring-democracy.org">compliance@restoring-democracy.org</a><br>
+          Phone: <a href="tel:+17542936975">754-293-6975</a><br>
+          Signal: <strong>restoredemocracy.01</strong></p>
+          <p class="policy-note">For sensitive information, use Signal. See our <a href="/secure-tips/">Secure Tips</a> page for guidance on contacting us and protecting your identity.</p>
+        </div>
+      </section>
     </div>
   </main>
 
-  <footer class="bg-brand-green-dark text-brand-sand border-t border-brand-gold/15 py-10 px-4">
-    <div class="max-w-4xl mx-auto text-center text-sm">
-      <picture>
-        <source srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.webp" type="image/webp">
-        <img src="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_1536.png" width="1536" height="857" loading="lazy" decoding="async" class="h-10 w-auto mx-auto mb-4" alt="Restoring Democracy's Promise logo">
-      </picture>
-      <p class="mb-4 text-base font-serif italic text-brand-gold">Engineering Precision Journalism</p>
-      <p>&copy; 2023–2026 Restoring Democracy's Promise. All rights reserved.</p>
-      <p class="mt-2 font-semibold text-brand-sand">Webmaster &amp; General Inquiries</p>
-      <p class="mt-1">
-        <a href="mailto:webmaster@restoring-democracy.org" class="text-brand-orange hover:text-brand-gold hover:underline font-semibold">webmaster@restoring-democracy.org</a>
-      </p>
-      <p class="mt-4">
-        <a href="/" class="text-brand-orange hover:text-brand-gold hover:underline text-sm font-semibold">← Return to Homepage</a>
-      </p>
+  <p id="share-status" class="share-toast" role="status" aria-live="polite"></p>
+
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>
+  </button>
+
+  <footer class="bg-brand-green-dark text-brand-white home-footer border-t py-12 px-4" role="contentinfo">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="sr-only">Site information</h2>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div class="md:col-span-1">
+          <picture>
+            <source srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_320.webp" type="image/webp">
+            <img src="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.png" loading="lazy" decoding="async" class="h-9 w-auto mb-3" alt="Restoring Democracy's Promise logo" width="1536" height="857">
+          </picture>
+          <p class="font-serif text-xs italic footer-muted">Quantifying the Truth</p>
+          <p class="text-xs footer-muted mt-0.5">Engineering Precision Journalism</p>
+        </div>
+        <div>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Investigations</h3>
+          <ul class="space-y-1.5 text-sm">
+            <li><a href="/journalism/" class="text-brand-white hover:underline underline-offset-4 transition font-semibold">Key Investigations</a></li>
+            <li><a href="/dream_machine/" class="footer-muted footer-hover">The Dream Machine</a></li>
+            <li><a href="/iowa-doge-pension-privatize/" class="footer-muted footer-hover">Pension Privatization</a></li>
+            <li><a href="/the-god-machine/" class="footer-muted footer-hover">The God Machine</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Organization</h3>
+          <ul class="space-y-1.5 text-sm">
+            <li><a href="/about/" class="footer-muted footer-hover">About Restoring Democracy's Promise</a></li>
+            <li><a href="/team/" class="footer-muted footer-hover">Team</a></li>
+            <li><a href="/#standards" class="footer-muted footer-hover">Standards &amp; Corrections</a></li>
+            <li><a href="/ai-use/" class="footer-muted footer-hover">AI Use &amp; Editorial Principles</a></li>
+            <li><a href="/privacy-policy/" class="footer-muted footer-hover">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Contact</h3>
+          <p class="text-sm footer-muted">Webmaster &amp; General Inquiries</p>
+          <a href="mailto:webmaster@restoring-democracy.org" class="mt-2 inline-block text-sm text-brand-white footer-contact-link">webmaster@restoring-democracy.org</a>
+        </div>
+      </div>
+      <div class="footer-rule pt-6 text-center">
+        <div class="footer-tooltip inline-block">
+          <p class="text-xs footer-muted">&copy; 2023–2026 Restoring Democracy's Promise. All rights reserved.</p>
+          <span class="tooltip-text">This project is powered by receipts.</span>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <script src="/assets/js/pages/corrections.js"></script>
+  <script src="/assets/js/pages/corrections-v2.js"></script>
 
   <!-- Privacy-conscious aggregate analytics. Disabled on sensitive and non-content routes. -->
   <script
