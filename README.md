@@ -170,6 +170,14 @@ correction means adding an entry to the test's `LOG` list. Its script is
 `assets/js/pages/corrections-v2.js`; `assets/js/pages/corrections.js` is the
 previous page's script, kept byte-for-byte.
 
+AI Use & Editorial Principles uses the same layout, with its twelve
+sections under their original anchor ids and the policy's version and
+dates in the masthead. When the policy changes, update the visible version
+and "Last Updated" date together with `version` and `dateModified` in the
+page's structured data; `npm run test:ai-use` checks they agree. Its script
+is `assets/js/pages/ai-use-v2.js`; `assets/js/pages/ai-use.js` is the
+previous page's script, kept byte-for-byte.
+
 The five-activation shortcut on the header shutter belongs to the homepage
 only (`assets/js/pages/home.js`). On every other page the header logo is a
 plain link to `/` wherever it is tapped; `npm run test:home` fails if any
@@ -191,6 +199,7 @@ npm run test:analytics  # RDP Analytics: division wordmark in the shared header,
 npm run test:tips   # Secure Tips: approved guidance, exact Signal username and tip address, copy controls, no analytics or third-party requests, canonical-only sharing
 npm run test:privacy  # Privacy Policy: shared header and footer, 16 sections and anchors, approved wording, GoatCounter kept, versioned script
 npm run test:corrections  # Corrections: Privacy Policy header and rules, ten sections, approved wording, corrections log unchanged, versioned script
+npm run test:ai-use  # AI Use: Privacy Policy header and rules, twelve sections, version and dates, permitted and prohibited uses, versioned script
 python scripts/build_latest_investigations.py
 ```
 
