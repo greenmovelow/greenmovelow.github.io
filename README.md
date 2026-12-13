@@ -161,6 +161,15 @@ it keeps GoatCounter. Its script is `assets/js/pages/privacy-policy-v2.js`;
 byte-for-byte and pinned by `npm run test:privacy`. When the policy changes,
 update the visible "Last Updated" date.
 
+Corrections & Updates follows the Privacy Policy's layout, with its ten
+sections under their original anchor ids. The masthead shows the policy's own
+revision date; the corrections log keeps its separate "Log updated" date,
+which changes only when a verified correction is added. `npm run
+test:corrections` pins each existing log entry's text and links, so a new
+correction means adding an entry to the test's `LOG` list. Its script is
+`assets/js/pages/corrections-v2.js`; `assets/js/pages/corrections.js` is the
+previous page's script, kept byte-for-byte.
+
 The five-activation shortcut on the header shutter belongs to the homepage
 only (`assets/js/pages/home.js`). On every other page the header logo is a
 plain link to `/` wherever it is tapped; `npm run test:home` fails if any
@@ -181,6 +190,7 @@ npm run test:team   # Team page: header matches the homepage, shared rules match
 npm run test:analytics  # RDP Analytics: division wordmark in the shared header, approved wording, exhibits, menu keyboard behaviour, versioned script
 npm run test:tips   # Secure Tips: approved guidance, exact Signal username and tip address, copy controls, no analytics or third-party requests, canonical-only sharing
 npm run test:privacy  # Privacy Policy: shared header and footer, 16 sections and anchors, approved wording, GoatCounter kept, versioned script
+npm run test:corrections  # Corrections: Privacy Policy header and rules, ten sections, approved wording, corrections log unchanged, versioned script
 python scripts/build_latest_investigations.py
 ```
 
