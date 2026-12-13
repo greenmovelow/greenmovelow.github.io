@@ -2,8 +2,9 @@ name: Update latest investigations feed
 
 # Fetches the Investigations Desk RSS feed and the assigned Substack section
 # for each post on a schedule, then commits a sanitized static
-# latest-investigations.json, the matching pre-rendered rows in index.html,
-# and the homepage Markdown companion when their content changes.
+# latest-investigations.json, the matching pre-rendered rows in index.html and
+# journalism/index.html, and both pages' Markdown companions when their
+# content changes.
 # Netlify redeploys automatically on the commit.
 
 on:
@@ -43,21 +44,21 @@ jobs:
           node-version: '22'
           cache: npm
 
-      - name: Refresh the homepage Markdown companion
+      - name: Refresh the homepage and Key Investigations Markdown companions
         run: |
           npm ci
-          npm run build:markdown -- --home
+          npm run build:markdown -- --feed
 
       - name: Commit and push if changed
         run: |
-          if git diff --quiet -- latest-investigations.json index.html index.md; then
+          if git diff --quiet -- latest-investigations.json index.html index.md journalism/index.html journalism/index.md; then
             echo "No feed changes."
             exit 0
           fi
 
           git config user.name "rdp-feed-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add latest-investigations.json index.html index.md
+          git add latest-investigations.json index.html index.md journalism/index.html journalism/index.md
           git commit -m "chore: update latest investigations feed"
 
           for attempt in 1 2 3; do

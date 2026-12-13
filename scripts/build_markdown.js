@@ -7,12 +7,15 @@ const TurndownService = require('turndown');
 
 const root = path.resolve(__dirname, '..');
 const site = 'https://restoring-democracy.org';
-const pages = ['/', '/about/', '/corrections/', '/analytics/', '/team/', '/ai-use/', '/security-policy/'];
+const pages = ['/', '/about/', '/corrections/', '/analytics/', '/team/', '/ai-use/', '/journalism/', '/security-policy/'];
 const check = process.argv.includes('--check');
+// --home: the homepage only. --feed: the pages that show the latest-investigations
+// feed (the homepage and Key Investigations), for the scheduled feed workflow.
 const homeOnly = process.argv.includes('--home');
+const feedOnly = process.argv.includes('--feed');
 let stale = false;
 
-for (const pathname of homeOnly ? ['/'] : pages) {
+for (const pathname of homeOnly ? ['/'] : feedOnly ? ['/', '/journalism/'] : pages) {
   const directory = path.join(root, pathname);
   const html = fs.readFileSync(path.join(directory, 'index.html'), 'utf8');
   const { document } = parseHTML(html);
@@ -25,10 +28,16 @@ for (const pathname of homeOnly ? ['/'] : pages) {
   // scripts that cannot be represented usefully in a text document.
   const body = document.body;
   // A keyboard skip link is useful in HTML but not in a linear document.
-  if (pathname === '/ai-use/' || pathname === '/team/' || pathname === '/analytics/' || pathname === '/security-policy/' || pathname === '/corrections/') body.querySelector('.skip-link')?.remove();
+  if (pathname === '/ai-use/' || pathname === '/team/' || pathname === '/analytics/' || pathname === '/security-policy/' || pathname === '/journalism/' || pathname === '/corrections/') body.querySelector('.skip-link')?.remove();
   if (pathname === '/') {
     // The HTML uses CSS to separate each date from its headline.
     for (const date of body.querySelectorAll('#latest-feed .recent-date')) {
+      date.after(document.createTextNode(' — '));
+    }
+  }
+  if (pathname === '/journalism/') {
+    // As on the homepage: CSS separates each date from its headline.
+    for (const date of body.querySelectorAll('#journalism-feed .desk-date')) {
       date.after(document.createTextNode(' — '));
     }
   }

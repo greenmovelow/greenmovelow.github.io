@@ -9,6 +9,7 @@ on:
       - analytics/index.html
       - team/index.html
       - ai-use/index.html
+      - journalism/index.html
       - security-policy/index.html
       - index.md
       - about/index.md
@@ -16,6 +17,7 @@ on:
       - analytics/index.md
       - team/index.md
       - ai-use/index.md
+      - journalism/index.md
       - security-policy/index.md
       - scripts/build_markdown.js
       - package.json
@@ -29,6 +31,7 @@ on:
       - analytics/index.html
       - team/index.html
       - ai-use/index.html
+      - journalism/index.html
       - security-policy/index.html
       - index.md
       - about/index.md
@@ -36,6 +39,7 @@ on:
       - analytics/index.md
       - team/index.md
       - ai-use/index.md
+      - journalism/index.md
       - security-policy/index.md
       - scripts/build_markdown.js
       - package.json
