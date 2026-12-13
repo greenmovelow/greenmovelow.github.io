@@ -1,80 +1,29 @@
 # Security Policy
 
-Restoring Democracy's Promise (RDP) takes the security of our website, research infrastructure, sources, readers, and published materials seriously.
+The authoritative policy is the [Security & Vulnerability Disclosure Policy](https://restoring-democracy.org/security-policy/) on the Restoring Democracy's Promise (RDP) website. It governs scope, research guidelines, coordinated disclosure, and Safe Harbor. Read it, including the full [Safe Harbor](https://restoring-democracy.org/security-policy/#safe-harbor) terms, before you begin research.
 
-We welcome responsible reports from security researchers and members of the public who discover a potential vulnerability affecting RDP-controlled systems.
+This file is a short reporting guide. If it differs from the website policy, the website policy governs.
 
-## Reporting a Security Vulnerability
+## Reporting a Vulnerability
 
-If you believe you have discovered a security vulnerability involving Restoring Democracy's Promise, please report it privately rather than opening a public GitHub issue.
+Email security reports privately to [security@restoring-democracy.org](mailto:security@restoring-democracy.org). The [security.txt](https://restoring-democracy.org/.well-known/security.txt) file is the machine-readable list of contacts.
 
-Email:
+- Report promptly after discovery.
+- Do not post vulnerabilities, findings, or sensitive details in a public GitHub issue, pull request, or discussion.
+- If you encounter confidential source material, unpublished reporting, or personal information, stop immediately and tell us without including the sensitive details in your first message.
+- If you are unsure whether something is in scope or permitted, ask at the same address before you test.
 
-**security@restoring-democracy.org**
+## Scope Summary
 
-Please include, when possible:
+Under the website policy, these are in scope:
 
-- A description of the vulnerability.
-- The affected page, service, repository, or component.
-- Steps necessary to reproduce the issue.
-- The potential security impact.
-- Any screenshots, logs, or other supporting information that may help us investigate.
+- The public website at `restoring-democracy.org`, including its exhibits and infographics.
+- The published static assets and configuration served from that domain.
 
-Please do not include sensitive personal information unless it is necessary to understand the vulnerability.
+Out of scope are `investigations.restoring-democracy.org` (hosted by Substack) and the third-party platforms RDP relies on. Report vulnerabilities in those services to the respective provider.
 
-## Responsible Disclosure
+This summary does not add to or narrow the policy. See the [Scope](https://restoring-democracy.org/security-policy/#scope) section of the website policy for the authoritative text.
 
-We ask security researchers to:
+## News Tips and Confidential Source Material
 
-- Make a good-faith effort to avoid accessing, modifying, deleting, or retaining data that does not belong to them.
-- Avoid actions that could disrupt RDP services or availability.
-- Avoid social engineering, phishing, physical intrusion, denial-of-service testing, or attacks against third-party services.
-- Stop testing and contact us if you encounter confidential source material, credentials, personal information, or other sensitive data.
-- Give us a reasonable opportunity to investigate and address a vulnerability before publicly disclosing technical details.
-
-We will make a good-faith effort to acknowledge legitimate security reports and investigate them as promptly as circumstances permit.
-
-## Scope
-
-This policy applies to systems and repositories operated or controlled by Restoring Democracy's Promise, including:
-
-- `restoring-democracy.org`
-- RDP-controlled subdomains
-- Public RDP GitHub repositories
-- Web applications and interactive exhibits operated by RDP
-
-Third-party platforms and services are governed by their own security policies and vulnerability-reporting procedures.
-
-## Editorial Issues Are Not Security Vulnerabilities
-
-Factual corrections, editorial concerns, requests for clarification, and questions about published reporting should be submitted through RDP's normal editorial contact channels rather than through the security-reporting address.
-
-Journalistic tips or sensitive source communications should use the methods described on RDP's **Secure Tips** page:
-
-https://restoring-democracy.org/secure-tips/
-
-## Privacy
-
-Please do not publicly disclose credentials, authentication information, personal data, confidential source information, or other sensitive material in a GitHub issue, discussion, pull request, or other public forum.
-
-If you encounter such information inadvertently, stop accessing it and report the issue privately.
-
-## Good-Faith Research
-
-RDP supports good-faith security research intended to identify and responsibly report vulnerabilities.
-
-Nothing in this policy authorizes access to systems or data beyond what is necessary to identify and responsibly demonstrate a potential vulnerability, nor does it authorize testing of infrastructure operated by third parties.
-
-## Contact
-
-Security reports:
-
-**security@restoring-democracy.org**
-
-General information:
-
-https://restoring-democracy.org/
-
-Secure source communications:
-
-https://restoring-democracy.org/secure-tips/
+This channel is for security vulnerabilities only. For documents, firsthand information, or confidential material related to an investigation, use the [Secure Tips](https://restoring-democracy.org/secure-tips/) page.
