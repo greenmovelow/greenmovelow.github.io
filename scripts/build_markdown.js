@@ -7,7 +7,7 @@ const TurndownService = require('turndown');
 
 const root = path.resolve(__dirname, '..');
 const site = 'https://restoring-democracy.org';
-const pages = ['/', '/about/', '/corrections/', '/analytics/', '/team/', '/ai-use/'];
+const pages = ['/', '/about/', '/corrections/', '/analytics/', '/team/', '/ai-use/', '/security-policy/'];
 const check = process.argv.includes('--check');
 let stale = false;
 
@@ -24,7 +24,7 @@ for (const pathname of pages) {
   // scripts that cannot be represented usefully in a text document.
   const body = document.body;
   // A keyboard skip link is useful in HTML but not in a linear document.
-  if (pathname === '/ai-use/' || pathname === '/team/' || pathname === '/analytics/' || pathname === '/corrections/') body.querySelector('.skip-link')?.remove();
+  if (pathname === '/ai-use/' || pathname === '/team/' || pathname === '/analytics/' || pathname === '/security-policy/' || pathname === '/corrections/') body.querySelector('.skip-link')?.remove();
   if (pathname === '/') {
     // The browser replaces this old HTML fallback with a live JSON feed. A
     // static Markdown copy would otherwise advertise months-old stories.

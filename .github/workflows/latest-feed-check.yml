@@ -47,6 +47,11 @@ on:
       - assets/js/pages/ai-use-v2.js
       - ai-use/index.html
       - ai-use/index.md
+      - scripts/test_security_policy_page.js
+      - assets/js/pages/security-policy.js
+      - assets/js/pages/security-policy-v2.js
+      - security-policy/index.html
+      - security-policy/index.md
       - scripts/audit_analytics.py
       - latest-investigations.json
   push:
@@ -96,6 +101,11 @@ on:
       - assets/js/pages/ai-use-v2.js
       - ai-use/index.html
       - ai-use/index.md
+      - scripts/test_security_policy_page.js
+      - assets/js/pages/security-policy.js
+      - assets/js/pages/security-policy-v2.js
+      - security-policy/index.html
+      - security-policy/index.md
       - scripts/audit_analytics.py
       - latest-investigations.json
 
@@ -125,3 +135,4 @@ jobs:
       - run: npm run test:privacy
       - run: npm run test:corrections
       - run: npm run test:ai-use
+      - run: npm run test:security

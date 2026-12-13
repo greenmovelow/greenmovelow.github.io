@@ -9,12 +9,14 @@ on:
       - analytics/index.html
       - team/index.html
       - ai-use/index.html
+      - security-policy/index.html
       - index.md
       - about/index.md
       - corrections/index.md
       - analytics/index.md
       - team/index.md
       - ai-use/index.md
+      - security-policy/index.md
       - scripts/build_markdown.js
       - package.json
       - package-lock.json
@@ -27,12 +29,14 @@ on:
       - analytics/index.html
       - team/index.html
       - ai-use/index.html
+      - security-policy/index.html
       - index.md
       - about/index.md
       - corrections/index.md
       - analytics/index.md
       - team/index.md
       - ai-use/index.md
+      - security-policy/index.md
       - scripts/build_markdown.js
       - package.json
       - package-lock.json
