@@ -25,7 +25,7 @@ Journalists are responsible for every investigation we publish. Artificial intel
 
 ## Human-Led, Original Reporting
 
-Every investigation published by Restoring Democracy’s Promise is conceived, directed, verified, edited, and approved by a human journalist. AI-assisted tools may contribute to parts of the reporting and publishing process, including research organization, document analysis, outlining, language suggestions, coding, visualization, or editing. The investigation itself—its questions, evidence, conclusions, sourcing, framing, and final publication decision—is our original work.
+Every investigation published by Restoring Democracy’s Promise is directed, independently verified, edited, and approved by a human journalist. Investigative leads may originate from public records, confidential sources, reader submissions, original research, or computational analysis. AI-assisted tools may contribute to parts of the reporting and publishing process, including research organization, document analysis, outlining, language suggestions, coding, visualization, or editing. Whatever the origin of a lead, the investigation itself—its questions, evidence, conclusions, sourcing, framing, and final publication decision—is our original work.
 
 We do not publish autonomous AI journalism. We publish human journalism that may use modern computational tools.
 
@@ -170,11 +170,13 @@ AI-assisted systems may help organize research, analyze records, compare documen
 
 No AI output is published automatically. Every article is reviewed, edited, fact-checked against the available evidence, and approved by a human. The human author determines what is retained, rewritten, rejected, verified, contextualized, and ultimately published.
 
+Human editorial responsibility extends to datasets, statistical models, calculations, charts, maps, interactive exhibits, and published code. We review AI-assisted analytical work for accuracy, methodological soundness, and consistency with the underlying evidence before publication.
+
 Where synthetic or AI-generated imagery is used as illustration rather than documentary evidence, we will clearly identify it whenever a reasonable reader could mistake it for a real photograph, event, person, document, or piece of evidence.
 
 We will not use synthetic media to fabricate evidence or deceptively portray a real person as having said or done something they did not say or do.
 
-When AI plays a materially significant role in an investigation or presentation, we will disclose that role in a way that gives readers a meaningful understanding of how the technology was used.
+When AI plays a materially significant role in an investigation or presentation, we will disclose that role in a way that gives readers a meaningful understanding of how the technology was used. When AI-assisted analysis materially contributes to a published finding, methodology, or presentation, we explain the nature of that assistance and how the results were independently evaluated. Routine assistance with spelling, formatting, accessibility, or administrative tasks generally does not require a separate disclosure.
 
 Our standard is meaningful transparency, not disclosure theater.
 

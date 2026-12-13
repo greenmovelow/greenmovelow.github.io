@@ -276,6 +276,7 @@ const tests = {
     assert.equal(webpage.dateModified, '2026-12-13');
     assert.equal(webpage.version, '4');
     assert.equal(webpage.publisher['@type'], 'NewsMediaOrganization');
+    assert.equal(webpage.publisher['@id'], 'https://restoring-democracy.org/#organization');
     assert.equal(webpage.publisher.correctionsPolicy, 'https://restoring-democracy.org/corrections/');
     assert.equal(webpage.isPartOf.url, 'https://restoring-democracy.org/');
     assert.ok(data.some(d => d['@type'] === 'WebSite'));
@@ -283,6 +284,11 @@ const tests = {
     const homeOrg = [...parseHTML(homeHtml).document.querySelectorAll('script[type="application/ld+json"]')]
       .map(s => JSON.parse(s.textContent)).flatMap(d => d['@graph'] || [d]).find(d => d.publishingPrinciples);
     assert.equal(homeOrg.publishingPrinciples, PAGE_URL);
+    // The publisher is the homepage's organization entity, and agrees with it.
+    assert.equal(homeOrg['@id'], webpage.publisher['@id']);
+    for (const key of Object.keys(webpage.publisher)) {
+      assert.deepEqual(webpage.publisher[key], homeOrg[key], `publisher.${key} matches the homepage organization`);
+    }
   },
 
   'the masthead is text only, with the effective date, version and last update'() {
@@ -376,8 +382,12 @@ const tests = {
   'the policy keeps its substantive principles'() {
     const t = all();
     for (const phrase of [
-      'conceived, directed, verified, edited, and approved by a human journalist',
-      'is our original work',
+      'Every investigation published by Restoring Democracy’s Promise is directed, independently verified, edited, and approved by a human journalist.',
+      'Investigative leads may originate from public records, confidential sources, reader submissions, original research, or computational analysis.',
+      'Whatever the origin of a lead, the investigation itself—its questions, evidence, conclusions, sourcing, framing, and final publication decision—is our original work.',
+      'to serve the public',
+      'Investigative journalism becomes “slop.”',
+      'Computationally Assisted Counterpower',
       'We do not publish autonomous AI journalism. We publish human journalism that may use modern computational tools.',
       'The public should not be expected to face those institutions armed with nothing more than pen and paper',
       'The final work is human-directed, human-edited, human-approved, and human-accountable.',
@@ -398,6 +408,10 @@ const tests = {
       'we will clearly identify it whenever a reasonable reader could mistake it for a real photograph, event, person, document, or piece of evidence',
       'We will not use synthetic media to fabricate evidence or deceptively portray a real person',
       'When AI plays a materially significant role in an investigation or presentation, we will disclose that role',
+      'When AI-assisted analysis materially contributes to a published finding, methodology, or presentation, we explain the nature of that assistance and how the results were independently evaluated.',
+      'Routine assistance with spelling, formatting, accessibility, or administrative tasks generally does not require a separate disclosure.',
+      'Human editorial responsibility extends to datasets, statistical models, calculations, charts, maps, interactive exhibits, and published code.',
+      'We review AI-assisted analytical work for accuracy, methodological soundness, and consistency with the underlying evidence before publication.',
       'They hallucinate.',
       'Large-scale computation requires energy, water, hardware, data centers, and infrastructure.',
       'RDP will revisit these principles as the technology evolves',
@@ -510,6 +524,11 @@ const tests = {
     for (const [, title] of SECTIONS) assert.ok(markdown.includes(`## ${title}`), title);
     for (const item of [...PERMITTED, ...PROHIBITED, ...GLANCE]) assert.ok(markdown.includes(item), item);
     assert.ok(markdown.includes('Trust us in proportion to the evidence we provide.'));
+    for (const phrase of [
+      'Investigative leads may originate from public records, confidential sources, reader submissions, original research, or computational analysis.',
+      'Human editorial responsibility extends to datasets, statistical models, calculations, charts, maps, interactive exhibits, and published code.',
+      'Routine assistance with spelling, formatting, accessibility, or administrative tasks generally does not require a separate disclosure.',
+    ]) assert.ok(markdown.includes(phrase), phrase);
     assert.ok(markdown.includes('](https://restoring-democracy.org/analytics/)'));
     assert.doesNotMatch(markdown, /Skip to main content|Share this page|Back to top|Browse Investigations|Subscribe|Editorial Standards\n/i);
   },
