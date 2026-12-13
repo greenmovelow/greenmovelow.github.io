@@ -7,7 +7,7 @@
 // needs). It is deliberately free of analytics and third-party requests. These
 // tests compare the committed secure-tips/index.html with the committed
 // index.html and about/index.html, and run the real
-// /assets/js/pages/secure-tips-v2.js against the page:
+// /assets/js/pages/secure-tips-v3.js against the page:
 //   1. The header markup matches the homepage's, control for control. The
 //      only differences allowed are the wordmark (one home link), the
 //      homepage-relative Standards link (/#standards), aria-current on Secure
@@ -31,7 +31,7 @@
 //      and returns focus to the toggle, and while closed it is inert.
 //   9. Sharing passes on the canonical address only.
 //  10. Mixed caches: HTML and JavaScript are cached separately, so the page
-//      loads its script from a versioned path (secure-tips-v2.js) and the
+//      loads its script from a versioned path (secure-tips-v3.js) and the
 //      previous script stays, frozen, at its old path (secure-tips.js).
 //
 // navigator.share and the clipboard are always mocks. Nothing here makes a
@@ -52,8 +52,13 @@ const homeHtml = read('index.html');
 const aboutHtml = read('about', 'index.html');
 const PAGE_URL = 'https://restoring-democracy.org/secure-tips/';
 const PAGE_TITLE = "Secure Tips | Restoring Democracy's Promise";
-const PAGE_SCRIPT = '/assets/js/pages/secure-tips-v2.js';
-const pageJs = read('assets', 'js', 'pages', 'secure-tips-v2.js');
+const PAGE_SCRIPT = '/assets/js/pages/secure-tips-v3.js';
+const pageJs = read('assets', 'js', 'pages', 'secure-tips-v3.js');
+// The previous generation of this page's script (before the back-to-top accessibility
+// pass). Frozen, like the older ones: cached copies of the previous page still ask for it.
+const PREV_SCRIPT = '/assets/js/pages/secure-tips-v2.js';
+const PREV_SHA256 = '6ad5213b28b435fa301d0359b747e235715fc56b52695bfc6141884d96415392';
+const prevJs = read('assets', 'js', 'pages', 'secure-tips-v2.js');
 // The script that shipped with the previous Secure Tips page. Frozen: browsers
 // and the CDN can hold that page for hours after a deploy, and it asks for
 // this path.
@@ -206,6 +211,13 @@ const SMALL_WORDS = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', '
 // two nodes tries to print the whole document and exhausts memory instead of
 // reporting the case.
 const tests = {
+  'the previous script generation is frozen and never loaded by this page'() {
+    assert.equal(page.querySelectorAll(`script[src="${PREV_SCRIPT}"]`).length, 0);
+    assert.ok(!pageHtml.includes(`${PREV_SCRIPT}"`), 'no reference to the previous script anywhere in the page');
+    assert.equal(crypto.createHash('sha256').update(prevJs).digest('hex'), PREV_SHA256,
+      `${PREV_SCRIPT} is frozen for cached copies of the previous page; put new behaviour in a new versioned file`);
+    assert.notEqual(prevJs, pageJs);
+  },
   'the header markup is the homepage header, control for control'() {
     const pageNav = page.querySelector('nav.nav-bar').cloneNode(true);
     const homeNav = home.querySelector('nav.nav-bar').cloneNode(true);
@@ -780,7 +792,7 @@ const tests = {
     for (const href of [PAGE_URL, `${PAGE_URL}?ref=newsletter&id=42#reach-us`, 'https://deploy-preview-1--example.netlify.app/secure-tips/?x=1']) {
       const shared = [];
       const t = load({ href, share: async data => { shared.push({ ...data }); } });
-      assert.equal(typeof t.context.shareThisPage, 'function', 'secure-tips-v2.js defines the action as a global');
+      assert.equal(typeof t.context.shareThisPage, 'function', 'secure-tips-v3.js defines the action as a global');
       await t.context.shareThisPage();
       assert.deepEqual(shared, [{ title: PAGE_TITLE, url: PAGE_URL }], href);
       assert.equal(t.status(), 'Shared successfully.');

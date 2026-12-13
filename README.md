@@ -123,18 +123,18 @@ For the same reason, homepage-only styling lives in the `<style>` block in
 stylesheet from an earlier deploy still styles the page correctly.
 
 The About page follows the same rule for its page script. `about/index.html`
-loads `assets/js/pages/about-v3.js`; `about-v2.js` and `about.js` are the
-scripts of the two earlier About pages, kept byte-for-byte at their paths and
+loads `assets/js/pages/about-v4.js`; `about-v3.js`, `about-v2.js` and `about.js`
+are the scripts of the earlier About pages, kept byte-for-byte at their paths and
 pinned by `npm run test:about`. Versioning is by filename, not query string,
 so it does not depend on how a cache keys query strings. The next incompatible
-change gets `about-v4.js`, with `about-v3.js` left in place. Once a deploy is
+change gets `about-v5.js`, with `about-v4.js` left in place. Once a deploy is
 more than a cache lifetime old, the scripts of pages older than the previous
 one can be deleted together with their pins in the test.
 
 The Team page is built the same way. `team/index.html` carries the homepage
 header and the About page's reading rules in its own `<style>` block and loads
-`assets/js/pages/team-v3.js`; `team-v2.js` and `team.js` are the earlier Team
-pages' scripts, kept byte-for-byte at their paths and pinned by
+`assets/js/pages/team-v4.js`; `team-v3.js`, `team-v2.js` and `team.js` are the
+earlier Team pages' scripts, kept byte-for-byte at their paths and pinned by
 `npm run test:team`. The same test fails if the Team page's header drifts
 from the homepage's or its shared rules drift from the About page's.
 
@@ -143,8 +143,8 @@ its header shows the RDP Analytics wordmark
 (`assets/rdp-analytics-wordmark-gold-header-*.{webp,png}`, cropped from
 `assets/rdp-analytics-logo-1200.png` to its artwork and drawn at 160x56, or
 140x49 from 1024px to 1279px) inside the same header row. `analytics/index.html`
-loads `assets/js/pages/analytics-v2.js`; `assets/js/pages/analytics.js` is the
-previous page's script, kept byte-for-byte and pinned by
+loads `assets/js/pages/analytics-v3.js`; `analytics-v2.js` and `analytics.js` are
+the earlier pages' scripts, kept byte-for-byte and pinned by
 `npm run test:analytics`. To return to the publication's wordmark, replace the
 header link and the two `.analytics-wordmark` rules with the Team page's link
 and `.site-wordmark` rules.
@@ -153,7 +153,8 @@ The Secure Tips page uses the same header, masthead and reading surface, and is
 deliberately free of analytics: it stays on the exclusion list in
 `scripts/audit_analytics.py`, loads only same-origin files, has no form, sets
 `<meta name="referrer" content="no-referrer">`, and has no Markdown companion.
-Its script, `assets/js/pages/secure-tips-v2.js`, makes no network request and
+Its script, `assets/js/pages/secure-tips-v3.js` (the earlier `secure-tips-v2.js` and
+`secure-tips.js` stay, frozen), makes no network request and
 stores nothing; the Copy Username and Copy Email buttons write to the clipboard
 only when pressed, and sharing passes on the canonical address only. Both email
 addresses on the page sit inside `<!--email_off-->` comments so that Cloudflare's
@@ -167,8 +168,8 @@ updated" date and `dateModified` together.
 The Privacy Policy uses the same header, masthead and footer, with a single
 long-form reading column, an always-visible table of contents and the 16
 numbered sections under their original anchor ids. As an ordinary public page
-it keeps GoatCounter. Its script is `assets/js/pages/privacy-policy-v2.js`;
-`assets/js/pages/privacy-policy.js` is the previous page's script, kept
+it keeps GoatCounter. Its script is `assets/js/pages/privacy-policy-v3.js`;
+`privacy-policy-v2.js` and `privacy-policy.js` are the earlier pages' scripts, kept
 byte-for-byte and pinned by `npm run test:privacy`. When the policy changes,
 update the visible "Last Updated" date.
 
@@ -178,16 +179,16 @@ revision date; the corrections log keeps its separate "Log updated" date,
 which changes only when a verified correction is added. `npm run
 test:corrections` pins each existing log entry's text and links, so a new
 correction means adding an entry to the test's `LOG` list. Its script is
-`assets/js/pages/corrections-v2.js`; `assets/js/pages/corrections.js` is the
-previous page's script, kept byte-for-byte.
+`assets/js/pages/corrections-v3.js`; `corrections-v2.js` and `corrections.js` are
+the earlier pages' scripts, kept byte-for-byte.
 
 AI Use & Editorial Principles uses the same layout, with its twelve
 sections under their original anchor ids and the policy's version and
 dates in the masthead. When the policy changes, update the visible version
 and "Last Updated" date together with `version` and `dateModified` in the
 page's structured data; `npm run test:ai-use` checks they agree. Its script
-is `assets/js/pages/ai-use-v2.js`; `assets/js/pages/ai-use.js` is the
-previous page's script, kept byte-for-byte.
+is `assets/js/pages/ai-use-v3.js`; `ai-use-v2.js` and `ai-use.js` are the
+earlier pages' scripts, kept byte-for-byte.
 
 The Security & Vulnerability Disclosure page uses the same layout, with its
 effective and updated dates in the masthead and in the page's structured data.
@@ -197,9 +198,20 @@ exclusion list in `scripts/audit_analytics.py`, sets
 inside `<!--email_off-->` comments so they stay readable without JavaScript.
 Its two Safe Harbor paragraphs are pinned word for word by
 `npm run test:security`. Its script is
-`assets/js/pages/security-policy-v2.js`;
-`assets/js/pages/security-policy.js` is the previous page's script, kept
+`assets/js/pages/security-policy-v3.js`;
+`security-policy-v2.js` and `security-policy.js` are the earlier pages' scripts, kept
 byte-for-byte. `/.well-known/security.txt` is maintained separately.
+
+The floating back-to-top control on Key Investigations and the eight pages above
+works one way everywhere. It is `inert` in the HTML and whenever it is hidden
+(the 600px threshold), so it is never a tab stop, and it starts correctly on a page
+that opens already scrolled (the first check runs on `load`; reading `scrollY` earlier
+forces layout before first paint and measurably delays desktop LCP). Activating it moves keyboard focus to the page's
+H1 (`id="page-title"`, `tabindex="-1"`, with a keyboard-only focus ring) using
+`preventScroll`, then scrolls up: smoothly, or immediately for readers who
+ask for reduced motion, in which case the page's inline CSS also turns off smooth
+scrolling and the control's transitions. `npm run test:back-to-top` checks all eight
+pages against Key Investigations' implementation.
 
 The five-activation shortcut on the header shutter belongs to the homepage
 only (`assets/js/pages/home.js`). On every other page the header logo is a
@@ -224,6 +236,7 @@ npm run test:privacy  # Privacy Policy: shared header and footer, 16 sections an
 npm run test:corrections  # Corrections: Privacy Policy header and rules, ten sections, approved wording, corrections log unchanged, versioned script
 npm run test:ai-use  # AI Use: Privacy Policy header and rules, twelve sections, version and dates, permitted and prohibited uses, versioned script
 npm run test:security  # Security Policy: AI Use header and rules, seven sections, Safe Harbor unchanged, no analytics, no-referrer, email fences, versioned script
+npm run test:back-to-top  # back-to-top control on the eight administrative pages: inert while hidden, focus to the H1, reduced motion, versioned scripts
 npm run test:journalism  # Key Investigations: AI Use header and rules, five sections and every entry, structured data, pre-rendered feed and revision rule, legacy scripts intact
 python scripts/build_latest_investigations.py
 ```

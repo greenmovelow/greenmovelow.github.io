@@ -223,6 +223,8 @@ function load({ page = pageHtml, code = pageJs, share, clipboard, href = PAGE_UR
   const list = document.getElementById('journalism-feed');
   const before = list ? [...list.children] : [];
   vm.runInNewContext(code, context);
+  // The back-to-top control's first check waits for the load event.
+  (listeners.load || []).forEach(fn => fn());
   const click = (el, init = {}) => {
     const ev = new Event('click', { bubbles: true, cancelable: true });
     Object.assign(ev, init);
@@ -658,8 +660,8 @@ const tests = {
     assert.equal(page.querySelectorAll('.back-to-top').length, 1, 'one back-to-top control');
     const mine = page.getElementById('back-to-top').cloneNode(true);
     assert.ok(mine.hasAttribute('inert'), 'inert in the HTML, before any script runs');
-    mine.removeAttribute('inert');
-    assert.deepEqual(shape(mine), shape(aiUse.getElementById('back-to-top')), 'otherwise the AI Use control');
+    // AI Use carries the same inert control since the accessibility pass.
+    assert.deepEqual(shape(mine), shape(aiUse.getElementById('back-to-top')), 'the same control as AI Use');
     const btt = t => t.document.getElementById('back-to-top');
     let t = load();
     t.scroll(600);

@@ -7,7 +7,7 @@
 // needs). It has one branding exception: the header wordmark is the RDP
 // Analytics mark. These tests compare the committed analytics/index.html with
 // the committed index.html and about/index.html, and run the real
-// /assets/js/pages/analytics-v2.js against the page:
+// /assets/js/pages/analytics-v3.js against the page:
 //   1. The header markup matches the homepage's, control for control. The
 //      only differences allowed are the wordmark, the homepage-relative
 //      Standards link (/#standards), aria-current on Analytics, and a closed
@@ -30,7 +30,7 @@
 //   8. The header share controls work: native share, clipboard fallback,
 //      and a status message in a polite live region.
 //   9. Mixed caches: HTML and JavaScript are cached separately, so the page
-//      loads its script from a versioned path (analytics-v2.js) and the
+//      loads its script from a versioned path (analytics-v3.js) and the
 //      previous script stays, frozen, at its old path (analytics.js) for
 //      cached copies of the previous page.
 //
@@ -52,8 +52,13 @@ const homeHtml = read('index.html');
 const aboutHtml = read('about', 'index.html');
 const PAGE_URL = 'https://restoring-democracy.org/analytics/';
 const PAGE_TITLE = "RDP Analytics | Restoring Democracy's Promise";
-const PAGE_SCRIPT = '/assets/js/pages/analytics-v2.js';
-const pageJs = read('assets', 'js', 'pages', 'analytics-v2.js');
+const PAGE_SCRIPT = '/assets/js/pages/analytics-v3.js';
+const pageJs = read('assets', 'js', 'pages', 'analytics-v3.js');
+// The previous generation of this page's script (before the back-to-top accessibility
+// pass). Frozen, like the older ones: cached copies of the previous page still ask for it.
+const PREV_SCRIPT = '/assets/js/pages/analytics-v2.js';
+const PREV_SHA256 = '4e9708d78f36083597b0cfd3dc1c9108202b3c61ffde38779d5c765ae53bad7a';
+const prevJs = read('assets', 'js', 'pages', 'analytics-v2.js');
 // The script that shipped with the previous Analytics page. Frozen: browsers
 // and the CDN can hold that page for hours after a deploy, and it asks for
 // this path.
@@ -176,6 +181,13 @@ const CLOSED = { open: false, inert: true, hidden: 'true', expanded: 'false' };
 const OPEN = { open: true, inert: false, hidden: 'false', expanded: 'true' };
 
 const tests = {
+  'the previous script generation is frozen and never loaded by this page'() {
+    assert.equal(page.querySelectorAll(`script[src="${PREV_SCRIPT}"]`).length, 0);
+    assert.ok(!pageHtml.includes(`${PREV_SCRIPT}"`), 'no reference to the previous script anywhere in the page');
+    assert.equal(crypto.createHash('sha256').update(prevJs).digest('hex'), PREV_SHA256,
+      `${PREV_SCRIPT} is frozen for cached copies of the previous page; put new behaviour in a new versioned file`);
+    assert.notEqual(prevJs, pageJs);
+  },
   'the header markup is the homepage header, control for control'() {
     const pageNav = page.querySelector('nav.nav-bar').cloneNode(true);
     const homeNav = home.querySelector('nav.nav-bar').cloneNode(true);
@@ -557,7 +569,7 @@ const tests = {
   async 'share uses the native share sheet, with this page\'s title, text and URL'() {
     const shared = [];
     const t = load({ share: async data => { shared.push({ ...data }); } });
-    assert.equal(typeof t.context.shareThisPage, 'function', 'analytics-v2.js defines the action as a global');
+    assert.equal(typeof t.context.shareThisPage, 'function', 'analytics-v3.js defines the action as a global');
     await t.context.shareThisPage();
     assert.deepEqual(shared, [{
       title: PAGE_TITLE,

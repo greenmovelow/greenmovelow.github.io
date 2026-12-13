@@ -19,41 +19,50 @@ on:
       - assets/js/pages/about.js
       - assets/js/pages/about-v2.js
       - assets/js/pages/about-v3.js
+      - assets/js/pages/about-v4.js
       - assets/js/actions.js
       - about/index.html
       - scripts/test_team_page.js
       - assets/js/pages/team.js
       - assets/js/pages/team-v2.js
       - assets/js/pages/team-v3.js
+      - assets/js/pages/team-v4.js
       - team/index.html
       - scripts/test_analytics_page.js
       - assets/js/pages/analytics.js
       - assets/js/pages/analytics-v2.js
+      - assets/js/pages/analytics-v3.js
       - analytics/index.html
       - scripts/test_secure_tips_page.js
       - assets/js/pages/secure-tips-v2.js
+      - assets/js/pages/secure-tips-v3.js
       - secure-tips/index.html
       - scripts/test_privacy_policy_page.js
       - assets/js/pages/privacy-policy.js
       - assets/js/pages/privacy-policy-v2.js
+      - assets/js/pages/privacy-policy-v3.js
       - privacy-policy/index.html
       - scripts/test_corrections_page.js
       - assets/js/pages/corrections.js
       - assets/js/pages/corrections-v2.js
+      - assets/js/pages/corrections-v3.js
       - corrections/index.html
       - corrections/index.md
       - scripts/test_ai_use_page.js
       - assets/js/pages/ai-use.js
       - assets/js/pages/ai-use-v2.js
+      - assets/js/pages/ai-use-v3.js
       - ai-use/index.html
       - ai-use/index.md
       - scripts/test_security_policy_page.js
       - assets/js/pages/security-policy.js
       - assets/js/pages/security-policy-v2.js
+      - assets/js/pages/security-policy-v3.js
       - security-policy/index.html
       - security-policy/index.md
       - scripts/audit_analytics.py
       - scripts/test_journalism_page.js
+      - scripts/test_back_to_top.js
       - assets/js/pages/journalism.js
       - assets/js/pages/journalism-2.js
       - assets/js/pages/journalism-v2.js
@@ -80,41 +89,50 @@ on:
       - assets/js/pages/about.js
       - assets/js/pages/about-v2.js
       - assets/js/pages/about-v3.js
+      - assets/js/pages/about-v4.js
       - assets/js/actions.js
       - about/index.html
       - scripts/test_team_page.js
       - assets/js/pages/team.js
       - assets/js/pages/team-v2.js
       - assets/js/pages/team-v3.js
+      - assets/js/pages/team-v4.js
       - team/index.html
       - scripts/test_analytics_page.js
       - assets/js/pages/analytics.js
       - assets/js/pages/analytics-v2.js
+      - assets/js/pages/analytics-v3.js
       - analytics/index.html
       - scripts/test_secure_tips_page.js
       - assets/js/pages/secure-tips-v2.js
+      - assets/js/pages/secure-tips-v3.js
       - secure-tips/index.html
       - scripts/test_privacy_policy_page.js
       - assets/js/pages/privacy-policy.js
       - assets/js/pages/privacy-policy-v2.js
+      - assets/js/pages/privacy-policy-v3.js
       - privacy-policy/index.html
       - scripts/test_corrections_page.js
       - assets/js/pages/corrections.js
       - assets/js/pages/corrections-v2.js
+      - assets/js/pages/corrections-v3.js
       - corrections/index.html
       - corrections/index.md
       - scripts/test_ai_use_page.js
       - assets/js/pages/ai-use.js
       - assets/js/pages/ai-use-v2.js
+      - assets/js/pages/ai-use-v3.js
       - ai-use/index.html
       - ai-use/index.md
       - scripts/test_security_policy_page.js
       - assets/js/pages/security-policy.js
       - assets/js/pages/security-policy-v2.js
+      - assets/js/pages/security-policy-v3.js
       - security-policy/index.html
       - security-policy/index.md
       - scripts/audit_analytics.py
       - scripts/test_journalism_page.js
+      - scripts/test_back_to_top.js
       - assets/js/pages/journalism.js
       - assets/js/pages/journalism-2.js
       - assets/js/pages/journalism-v2.js
@@ -151,3 +169,4 @@ jobs:
       - run: npm run test:ai-use
       - run: npm run test:security
       - run: npm run test:journalism
+      - run: npm run test:back-to-top

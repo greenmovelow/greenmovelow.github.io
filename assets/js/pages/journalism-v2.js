@@ -49,7 +49,12 @@
       else btt.setAttribute('inert', '');
     }
     window.addEventListener('scroll', syncBackToTop, { passive: true });
-    syncBackToTop();
+    /* The first check waits for load: reading scrollY while the page is still
+       being laid out forces an early layout pass and delays first paint. The
+       scroll listener above is already live, so a restored scroll position
+       is picked up either way. */
+    if (document.readyState === 'complete') syncBackToTop();
+    else window.addEventListener('load', syncBackToTop, { once: true });
     /* Readers who ask for reduced motion go straight to the top. */
     const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     btt.addEventListener('click', () => {

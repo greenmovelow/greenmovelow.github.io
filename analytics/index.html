@@ -136,6 +136,9 @@
     /* Masthead: the publication name sits directly under the header bar. */
     .home-masthead { padding-top: 1.25rem; padding-bottom: 1.75rem; }
     .home-masthead h1 { text-wrap: balance; }
+    /* Back to top sends keyboard focus to the page title; a ring only for keyboard users. */
+    #page-title:focus { outline: none; }
+    #page-title:focus-visible { outline: 2px solid #E4D5B9; outline-offset: 4px; border-radius: 2px; }
     .home-masthead p { margin-top: .75rem; line-height: 1.375; }
     @media (min-width: 768px) {
       .home-masthead { padding-top: 2.25rem; padding-bottom: 2.5rem; }
@@ -228,6 +231,12 @@
        faint on warm paper, and near-white reads best on green. */
     main :focus-visible, .back-to-top:focus-visible { outline: 2px solid #24473e; outline-offset: 3px; }
     main .on-green :focus-visible, footer :focus-visible { outline: 2px solid #F6F7F8; outline-offset: 3px; }
+
+    /* Reduced motion: no smooth scrolling, sliding menu or fading control. */
+    @media (prefers-reduced-motion: reduce) {
+      html.scroll-smooth { scroll-behavior: auto; }
+      .mobile-menu, .back-to-top, .share-toast { transition: none; }
+    }
   </style>
   <script src="/assets/js/actions.js" defer></script>
 </head>
@@ -327,7 +336,7 @@
        once, in the header above. -->
   <header class="home-masthead bg-brand-green-dark px-4 text-center">
     <div class="max-w-3xl mx-auto">
-      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-sand tracking-tight leading-tight">RDP Analytics</h1>
+      <h1 id="page-title" tabindex="-1" class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-sand tracking-tight leading-tight">RDP Analytics</h1>
       <p class="analytics-standfirst text-lg md:text-xl font-semibold text-brand-white max-w-2xl mx-auto">The research and methods division of Restoring Democracy’s Promise.</p>
       <p class="text-base md:text-lg text-brand-white max-w-2xl mx-auto">We develop data models, network maps and statistical analyses to support investigative journalism, examine public records and test competing explanations.</p>
     </div>
@@ -393,7 +402,7 @@
 
   <p id="share-status" class="share-toast" role="status" aria-live="polite"></p>
 
-  <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top" inert>
     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>
   </button>
 
@@ -454,7 +463,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/pages/analytics-v2.js"></script>
+  <script src="/assets/js/pages/analytics-v3.js"></script>
   <!-- Privacy-conscious aggregate analytics. Disabled on sensitive and non-content routes. -->
   <script
     data-goatcounter="https://restoring-democracy.goatcounter.com/count"

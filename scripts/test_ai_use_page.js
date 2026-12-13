@@ -45,8 +45,13 @@ const homeHtml = read('index.html');
 const markdown = read('ai-use', 'index.md');
 const PAGE_URL = 'https://restoring-democracy.org/ai-use/';
 const PAGE_TITLE = "AI Use & Editorial Principles | Restoring Democracy's Promise";
-const PAGE_SCRIPT = '/assets/js/pages/ai-use-v2.js';
-const pageJs = read('assets', 'js', 'pages', 'ai-use-v2.js');
+const PAGE_SCRIPT = '/assets/js/pages/ai-use-v3.js';
+const pageJs = read('assets', 'js', 'pages', 'ai-use-v3.js');
+// The previous generation of this page's script (before the back-to-top accessibility
+// pass). Frozen, like the older ones: cached copies of the previous page still ask for it.
+const PREV_SCRIPT = '/assets/js/pages/ai-use-v2.js';
+const PREV_SHA256 = 'f5490adbe20b9607c09154292cbd5e09fd225d70f2e8bd3b364d1ebf3ee61dc2';
+const prevJs = read('assets', 'js', 'pages', 'ai-use-v2.js');
 // The previous page's script, frozen: cached copies of the previous page
 // still load it from this path. Change it only by adding a new versioned file.
 const LEGACY_SCRIPT = '/assets/js/pages/ai-use.js';
@@ -214,6 +219,13 @@ const SMALL_WORDS = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', '
 // DOM nodes are compared with === inside assert.ok: a failed assert.equal on
 // two nodes tries to print the whole document and exhausts memory.
 const tests = {
+  'the previous script generation is frozen and never loaded by this page'() {
+    assert.equal(page.querySelectorAll(`script[src="${PREV_SCRIPT}"]`).length, 0);
+    assert.ok(!pageHtml.includes(`${PREV_SCRIPT}"`), 'no reference to the previous script anywhere in the page');
+    assert.equal(crypto.createHash('sha256').update(prevJs).digest('hex'), PREV_SHA256,
+      `${PREV_SCRIPT} is frozen for cached copies of the previous page; put new behaviour in a new versioned file`);
+    assert.notEqual(prevJs, pageJs);
+  },
   'the header markup is the Privacy Policy header, control for control'() {
     const mine = page.querySelector('nav.nav-bar');
     assert.equal(mine.querySelectorAll('[aria-current]').length, 0, 'AI Use is not a header item');

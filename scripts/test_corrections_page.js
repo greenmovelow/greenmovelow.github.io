@@ -7,7 +7,7 @@
 // (the stylesheet is cached separately from the HTML, so the page ships
 // what it needs). These tests compare the committed corrections/index.html
 // with the committed privacy-policy/index.html and team/index.html, and run
-// the real /assets/js/pages/corrections-v2.js against the page:
+// the real /assets/js/pages/corrections-v3.js against the page:
 //   1. The header markup is the Privacy Policy's, control for control, and
 //      the footer is Team's.
 //   2. Every rule the page shares with the Privacy Policy is identical.
@@ -46,8 +46,13 @@ const teamHtml = read('team', 'index.html');
 const markdown = read('corrections', 'index.md');
 const PAGE_URL = 'https://restoring-democracy.org/corrections/';
 const PAGE_TITLE = "Corrections & Updates | Restoring Democracy's Promise";
-const PAGE_SCRIPT = '/assets/js/pages/corrections-v2.js';
-const pageJs = read('assets', 'js', 'pages', 'corrections-v2.js');
+const PAGE_SCRIPT = '/assets/js/pages/corrections-v3.js';
+const pageJs = read('assets', 'js', 'pages', 'corrections-v3.js');
+// The previous generation of this page's script (before the back-to-top accessibility
+// pass). Frozen, like the older ones: cached copies of the previous page still ask for it.
+const PREV_SCRIPT = '/assets/js/pages/corrections-v2.js';
+const PREV_SHA256 = '6b898b404285257359145139198bc724b75ebbfb0e1c6c5c2be96cd819d5a98c';
+const prevJs = read('assets', 'js', 'pages', 'corrections-v2.js');
 // The previous page's script, frozen: cached copies of the previous page
 // still load it from this path. Change it only by adding a new versioned file.
 const LEGACY_SCRIPT = '/assets/js/pages/corrections.js';
@@ -205,6 +210,13 @@ const logItems = () => [...page.querySelectorAll('#log ~ ul.policy-log > li')];
 // two nodes tries to print the whole document and exhausts memory instead of
 // reporting the case.
 const tests = {
+  'the previous script generation is frozen and never loaded by this page'() {
+    assert.equal(page.querySelectorAll(`script[src="${PREV_SCRIPT}"]`).length, 0);
+    assert.ok(!pageHtml.includes(`${PREV_SCRIPT}"`), 'no reference to the previous script anywhere in the page');
+    assert.equal(crypto.createHash('sha256').update(prevJs).digest('hex'), PREV_SHA256,
+      `${PREV_SCRIPT} is frozen for cached copies of the previous page; put new behaviour in a new versioned file`);
+    assert.notEqual(prevJs, pageJs);
+  },
   'the header markup is the Privacy Policy header, control for control'() {
     const mine = page.querySelector('nav.nav-bar');
     assert.equal(mine.querySelectorAll('[aria-current]').length, 0, 'Corrections is not a header item');
