@@ -153,6 +153,14 @@ a third-party resource, a form or a changed Signal username or tip address
 appears on the page. When the guidance changes, update the visible "Last
 updated" date and `dateModified` together.
 
+The Privacy Policy uses the same header, masthead and footer, with a single
+long-form reading column, an always-visible table of contents and the 16
+numbered sections under their original anchor ids. As an ordinary public page
+it keeps GoatCounter. Its script is `assets/js/pages/privacy-policy-v2.js`;
+`assets/js/pages/privacy-policy.js` is the previous page's script, kept
+byte-for-byte and pinned by `npm run test:privacy`. When the policy changes,
+update the visible "Last Updated" date.
+
 The five-activation shortcut on the header shutter belongs to the homepage
 only (`assets/js/pages/home.js`). On every other page the header logo is a
 plain link to `/` wherever it is tapped; `npm run test:home` fails if any
@@ -172,6 +180,7 @@ npm run test:about  # About page: header matches the homepage, one home-link wor
 npm run test:team   # Team page: header matches the homepage, shared rules match About, approved wording, versioned script
 npm run test:analytics  # RDP Analytics: division wordmark in the shared header, approved wording, exhibits, menu keyboard behaviour, versioned script
 npm run test:tips   # Secure Tips: approved guidance, exact Signal username and tip address, copy controls, no analytics or third-party requests, canonical-only sharing
+npm run test:privacy  # Privacy Policy: shared header and footer, 16 sections and anchors, approved wording, GoatCounter kept, versioned script
 python scripts/build_latest_investigations.py
 ```
 
