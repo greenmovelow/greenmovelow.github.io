@@ -142,15 +142,29 @@ The governing policies are published on the website:
   and JetBrains Mono) are self-hosted in `assets/fonts/`.
 - **Generated content:** small Node and Python scripts write generated regions
   (the latest-investigations lists, the shared footer, and the Markdown
-  companions) directly into committed files, so every page is complete in its
-  initial HTML and readable without JavaScript.
+  companions) directly into committed files. The ten primary pages deliver
+  their core editorial content and navigation links in static HTML, including
+  the pre-rendered feeds and the footer, so that content is readable and
+  crawlable without JavaScript. On small screens, the header menu opens with
+  JavaScript, although its links are present in the initial HTML. Some
+  interactive exhibits, charts, calculators, and visualizations require
+  JavaScript for their full functionality.
 - **Hosting:** Netlify, deployed continuously from this repository. Response
   headers live in [`_headers`](_headers) and redirects in [`_redirects`](_redirects).
 - **Edge:** Cloudflare provides DNS, TLS, caching, and related edge services.
-- **Content Security Policy:** the site-wide policy in `_headers` does not
-  allow inline scripts. All executable JavaScript lives in same-origin `.js`
-  files; former inline handlers use `data-action` attributes handled by
-  `assets/js/actions.js`. JSON-LD blocks are data and stay inline.
+- **Content Security Policy:** the site-wide policy in `_headers` omits
+  `'unsafe-inline'` from `script-src`, so inline executable scripts and inline
+  event handlers are blocked. First-party JavaScript is maintained in external
+  `.js` files under `assets/js/` (and, for some exhibits, alongside the page);
+  former inline handlers use `data-action` attributes handled by
+  `assets/js/actions.js`. JSON-LD blocks are data and stay inline. The policy
+  also permits a small set of approved third-party script hosts: GoatCounter’s
+  counter (`gc.zgo.at`) on ordinary public pages, and visualization libraries
+  used by some exhibits from `cdn.jsdelivr.net` (Chart.js and vis-network).
+  One exhibit uses a self-hosted copy of Chart.js in `assets/vendor/`.
+  The policy also allows `static.cloudflareinsights.com`, which no page in
+  this repository loads directly.
+  `npm run test:csp` fails if inline JavaScript or handlers return.
 - **Readership analytics:** GoatCounter on ordinary public pages. Sensitive
   pages are excluded (see below).
 - **Search and discovery:** canonical URLs on every indexable page,
