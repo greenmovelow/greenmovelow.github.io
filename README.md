@@ -165,7 +165,7 @@ a third-party resource, a form or a changed Signal username or tip address
 appears on the page. When the guidance changes, update the visible "Last
 updated" date and `dateModified` together.
 
-The Privacy Policy uses the same header, masthead and footer, with a single
+The Privacy Policy uses the same header and masthead and the shared footer, with a single
 long-form reading column, an always-visible table of contents and the 16
 numbered sections under their original anchor ids. As an ordinary public page
 it keeps GoatCounter. Its script is `assets/js/pages/privacy-policy-v3.js`;
@@ -238,8 +238,61 @@ npm run test:ai-use  # AI Use: Privacy Policy header and rules, twelve sections,
 npm run test:security  # Security Policy: AI Use header and rules, seven sections, Safe Harbor unchanged, no analytics, no-referrer, email fences, versioned script
 npm run test:back-to-top  # back-to-top control on the eight administrative pages: inert while hidden, focus to the H1, reduced motion, versioned scripts
 npm run test:journalism  # Key Investigations: AI Use header and rules, five sections and every entry, structured data, pre-rendered feed and revision rule, legacy scripts intact
+npm run test:footer  # shared footer on the ten primary pages: generated and current, approved links in order, aria-current, press address, no telephone, generator safety, feed and Markdown compatibility
 python scripts/build_latest_investigations.py
 ```
+
+### Publication footer
+
+The ten primary pages (the homepage, About, Team, RDP Analytics, Key
+Investigations, Corrections & Updates, AI Use, Privacy Policy, Security Policy
+and Secure Tips) share one footer. Its only source is
+`src/site-footer/footer.tmpl` (markup) and `src/site-footer/footer.css`
+(rules); `scripts/build_footer.js` writes both into each page as ordinary HTML,
+between generated markers:
+
+```html
+<!-- site-footer-style:start … -->   in <head>: a <style> with the footer rules
+<!-- site-footer-style:end -->
+<!-- site-footer:start … -->         in <body>: the <footer> itself
+<!-- site-footer:end -->
+```
+
+The footer is therefore complete in the initial HTML, crawlable, and works
+without JavaScript; nothing is fetched or assembled in the browser, and its
+wordmark is the header's own image files, so it adds no request. The only
+difference between pages is `aria-current="page"` on the footer link whose
+`href` is the page's own path (the homepage has none). The press address sits
+inside `<!--email_off-->` so Cloudflare's email obfuscation leaves it readable
+without JavaScript. The rules use their own `site-footer-*` classes and do not
+depend on utilities in `assets/css/styles.css` (apart from `.sr-only`), for the
+same mixed-cache reason as the page scripts above.
+
+To change the footer:
+
+1. Edit `src/site-footer/footer.tmpl` or `src/site-footer/footer.css`. Never
+   edit the copies between the markers; the next build overwrites them.
+2. Run `npm run build:footer`. It validates all ten pages first (exactly one
+   start and end marker for each region, in order, the style region inside
+   `<head>`, no `<footer>` outside its region) and writes nothing if any page
+   fails. Running it again changes nothing.
+3. Run `npm run build:markdown` (the homepage companion carries the footer's
+   Contact column) and `npm run test:footer`, then commit the template, the
+   pages and the Markdown together.
+
+`npm run build:footer -- --check` exits non-zero if any page is out of date;
+`.github/workflows/footer-check.yml` runs it and `npm run test:footer` on pull
+requests. To add a page, give it the two pairs of markers and add it to
+`PAGES` in `scripts/build_footer.js` and `scripts/test_footer.js`. The feed
+importer and the Markdown generator only touch their own regions, so they run
+in any order with the footer build.
+
+The "Featured Exhibits" row keeps the footer links the established exhibit
+pages already had (The Dream Machine, Pension Privatization, The God Machine,
+Pincer Movement, Financial Superhighway), now the same on all ten pages, so
+removing the older per-page exhibit lists did not reduce their internal links.
+Removing the row is a one-block edit to the template, followed by the steps
+above.
 
 ### Markdown companions
 
@@ -269,11 +322,10 @@ This repository contains website infrastructure. Published reporting, source not
 
 ## Contact
 
-For press inquiries, tips, corrections, or feedback, use the contact information provided at:
+For press and general inquiries, email press@restoring-democracy.org. To report an error, see
+[https://restoring-democracy.org/corrections/#how-to-report](https://restoring-democracy.org/corrections/#how-to-report).
 
-[https://restoring-democracy.org/](https://restoring-democracy.org/)
-
-For sensitive matters, use the secure contact options listed on the site.
+For sensitive matters, use the secure contact options on [Secure Tips](https://restoring-democracy.org/secure-tips/).
 
 ## License
 

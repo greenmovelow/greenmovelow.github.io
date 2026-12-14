@@ -20,6 +20,7 @@ on:
       - journalism/index.md
       - security-policy/index.md
       - scripts/build_markdown.js
+      - 'src/site-footer/**'
       - package.json
       - package-lock.json
   push:
@@ -42,6 +43,7 @@ on:
       - journalism/index.md
       - security-policy/index.md
       - scripts/build_markdown.js
+      - 'src/site-footer/**'
       - package.json
       - package-lock.json
 

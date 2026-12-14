@@ -105,14 +105,6 @@
       .home-masthead p { margin-top: 1rem; line-height: 1.625; }
     }
 
-    /* ── Shared with the homepage: footer ── */
-    .home-footer { border-color: rgba(255, 255, 255, .1); }
-    .footer-rule { border-top: 1px solid rgba(255, 255, 255, .1); }
-    .footer-muted { color: rgba(246, 247, 248, .8); }
-    .footer-hover { transition: color .15s; }
-    .footer-hover:hover { color: #F6F7F8; text-decoration: underline; text-underline-offset: 4px; }
-    .footer-contact-link { text-decoration: underline; text-decoration-color: rgba(246, 247, 248, .5); text-underline-offset: 4px; transition: text-decoration-color .15s; }
-    .footer-contact-link:hover { text-decoration-color: #F6F7F8; }
 
     /* ── Shared with the About page: reading surface ── */
     /* Copied whole, selectors included, so the rules stay identical to
@@ -212,10 +204,6 @@
 
     /* Footer: the bottom row keeps this page's three utility links beside
        the copyright line. */
-    .tips-footer-bar { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: .75rem; }
-    .tips-footer-bar ul { display: flex; align-items: center; gap: 1rem; }
-    @media (min-width: 768px) { .tips-footer-bar { flex-direction: row; } }
-    .tips-footer-id { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 
     /* Share feedback for the header share controls: a short status line that
        is always in the accessibility tree and only visible while it has text. */
@@ -246,6 +234,52 @@
 
   <meta name="twitter:url" content="https://restoring-democracy.org/secure-tips/" />
   <script src="/assets/js/actions.js" defer></script>
+  <!-- site-footer-style:start — generated from src/site-footer/footer.css by scripts/build_footer.js; do not edit by hand -->
+  <style>
+  .site-footer { background: #24473e; color: #F6F7F8; border-top: 1px solid rgba(255, 255, 255, .1); padding: 2.25rem 1rem 4.25rem; }
+  .site-footer-inner { max-width: 72rem; margin: 0 auto; }
+  .site-footer-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  @media (min-width: 640px) { .site-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; row-gap: 2rem; } }
+  @media (min-width: 768px) { .site-footer { padding: 2.75rem 1.5rem 2.25rem; } }
+  @media (min-width: 1024px) { .site-footer-grid { grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)); column-gap: 2.5rem; row-gap: 1.75rem; } }
+  .site-footer-identity, .site-footer-col { min-width: 0; }
+  .site-footer-wordmark { display: block; height: 2.5rem; width: auto; max-width: none; }
+  @media (min-width: 1180px) { .site-footer-wordmark { height: 2.75rem; } }
+  .site-footer-desc { margin-top: .875rem; font-size: .875rem; line-height: 1.45; color: #F6F7F8; }
+  .site-footer-meta { margin-top: .375rem; font-size: .8125rem; line-height: 1.45; color: #E4D5B9; }
+  .site-footer-label { margin: 0 0 .5rem; font-size: .75rem; line-height: 1.3; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #E4D5B9; }
+  .site-footer-list { margin: 0; padding: 0; list-style: none; }
+  .site-footer-link { display: inline-block; padding: .125rem 0; font-size: .875rem; line-height: 1.5; color: rgba(246, 247, 248, .82); text-decoration: none; overflow-wrap: anywhere; transition: color .15s; }
+  .site-footer-link:hover { color: #F6F7F8; text-decoration: underline; text-decoration-color: rgba(246, 247, 248, .6); text-underline-offset: 4px; }
+  .site-footer-link[aria-current="page"] { color: #F6F7F8; font-weight: 600; text-decoration: underline; text-decoration-color: #D4AF37; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .site-footer-exhibits { grid-column: 1 / -1; }
+  @media (min-width: 1024px) { .site-footer-exhibits { grid-column: 2 / -1; } }
+  .site-footer-inline { display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .site-footer-press { padding-bottom: .25rem; }
+  .site-footer-press-label { display: block; font-size: .8125rem; line-height: 1.4; color: rgba(246, 247, 248, .82); }
+  .site-footer-email { color: #F6F7F8; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(246, 247, 248, .5); text-underline-offset: 4px; }
+  .site-footer-email:hover { text-decoration-color: #F6F7F8; }
+  .site-footer-list > li.site-footer-tips-item { margin-top: .625rem; }
+  .site-footer-tips { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.5rem; padding: .5rem 1rem; border: 1px solid #D4AF37; border-radius: 9999px; font-size: .875rem; line-height: 1.25; font-weight: 700; color: #F6F7F8; text-decoration: none; transition: background-color .15s; }
+  .site-footer-tips:hover { background: rgba(212, 175, 55, .14); }
+  .site-footer-tips[aria-current="page"] { background: rgba(212, 175, 55, .14); }
+  .site-footer-bottom { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, .1); text-align: center; }
+  .site-footer-receipts { position: relative; display: inline-block; margin: 0; font-size: .75rem; line-height: 1.5; color: rgba(246, 247, 248, .82); cursor: default; }
+  .site-footer-receipts-tip { position: absolute; bottom: calc(100% + .5rem); left: 50%; transform: translateX(-50%); width: max-content; max-width: 16rem; padding: .375rem .75rem; border-radius: .375rem; background: #1a332c; color: #E4D5B9; font-size: .75rem; line-height: 1.4; box-shadow: 0 2px 10px rgba(0, 0, 0, .3); visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .3s, visibility .3s; }
+  @media (hover: hover) { .site-footer-receipts:hover .site-footer-receipts-tip { visibility: visible; opacity: 1; } }
+  .site-footer :focus-visible { outline: 2px solid #F6F7F8; outline-offset: 3px; border-radius: 2px; }
+  .site-footer .site-footer-tips:focus-visible { border-radius: 9999px; }
+  @media (prefers-reduced-motion: reduce) {
+    .site-footer-link, .site-footer-tips, .site-footer-receipts-tip { transition: none; }
+  }
+  @media print {
+    .site-footer { background: none; color: #161616; padding: 1rem 0 0; }
+    .site-footer-grid, .site-footer-receipts-tip { display: none; }
+    .site-footer-bottom { margin-top: 0; border-color: #d9d4c7; }
+    .site-footer-receipts { color: #161616; }
+  }
+  </style>
+  <!-- site-footer-style:end -->
 </head>
 
 <body class="bg-brand-cream text-brand-offblack font-sans antialiased">
@@ -484,59 +518,73 @@
     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>
   </button>
 
-  <footer class="bg-brand-green-dark text-brand-white home-footer border-t py-12 px-4" role="contentinfo">
-    <div class="max-w-6xl mx-auto">
+  <!-- site-footer:start — generated from src/site-footer/footer.tmpl by scripts/build_footer.js; do not edit by hand -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="site-footer-inner">
       <h2 class="sr-only">Site information</h2>
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-        <div class="md:col-span-1">
+      <div class="site-footer-grid">
+        <div class="site-footer-identity">
           <picture>
-            <source srcset="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_320.webp" type="image/webp">
-            <img src="/assets/og/Banner_RDP_Gen3_Gold_Aperture_Clear_640.png" loading="lazy" decoding="async" class="h-9 w-auto mb-3" alt="Restoring Democracy's Promise logo" width="1536" height="857">
+            <source type="image/webp"
+                    srcset="/assets/rdp-wordmark-gold-header-240.webp 240w, /assets/rdp-wordmark-gold-header-360.webp 360w"
+                    sizes="(min-width:1180px) 132px, 120px">
+            <img src="/assets/rdp-wordmark-gold-header-240.png"
+                 alt="Restoring Democracy’s Promise"
+                 width="240" height="80" loading="lazy" decoding="async" class="site-footer-wordmark">
           </picture>
-          <p class="font-serif text-xs italic footer-muted">Quantifying the Truth</p>
-          <p class="text-xs footer-muted mt-0.5">Engineering Precision Journalism</p>
-          <p class="text-xs footer-muted mt-2">Independent &middot; Evidence-driven &middot; Document-first</p>
+          <p class="site-footer-desc">Independent digital investigative publication</p>
+          <p class="site-footer-meta">Based in Iowa · Founded 2023</p>
         </div>
-        <div>
-          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Investigations</h3>
-          <ul class="space-y-1.5 text-sm">
-            <li><a href="/journalism/" class="text-brand-white hover:underline underline-offset-4 transition font-semibold">Key Investigations</a></li>
-            <li><a href="/dream_machine/" class="footer-muted footer-hover">The Dream Machine</a></li>
-            <li><a href="/iowa-doge-pension-privatize/" class="footer-muted footer-hover">Pension Privatization</a></li>
-            <li><a href="/the-god-machine/" class="footer-muted footer-hover">The God Machine</a></li>
-            <li><a href="/pincer-dataviz/" class="footer-muted footer-hover">Pincer Movement</a></li>
+        <div class="site-footer-col">
+          <h3 class="site-footer-label">Investigations</h3>
+          <ul class="site-footer-list">
+            <li><a href="/journalism/" class="site-footer-link">Key Investigations</a></li>
+            <li><a href="/analytics/" class="site-footer-link">RDP Analytics</a></li>
+            <li><a href="https://investigations.restoring-democracy.org/archive" class="site-footer-link">Browse All Investigations <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://investigations.restoring-democracy.org/subscribe" class="site-footer-link">Subscribe</a></li>
+            <li><a href="https://investigations.restoring-democracy.org/feed" class="site-footer-link">RSS Feed</a></li>
           </ul>
         </div>
-        <div>
-          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Organization</h3>
-          <ul class="space-y-1.5 text-sm">
-            <li><a href="/about/" class="footer-muted footer-hover">About RDP</a></li>
-            <li><a href="/analytics/" class="footer-muted footer-hover">RDP Analytics</a></li>
-            <li><a href="/#standards" class="footer-muted footer-hover">Standards</a></li>
-            <li><a href="/privacy-policy/" class="footer-muted footer-hover">Privacy Policy</a></li>
+        <div class="site-footer-col">
+          <h3 class="site-footer-label">Publication</h3>
+          <ul class="site-footer-list">
+            <li><a href="/about/" class="site-footer-link">About RDP</a></li>
+            <li><a href="/team/" class="site-footer-link">Editorial Team</a></li>
+            <li><a href="/#standards" class="site-footer-link">Editorial Standards</a></li>
+            <li><a href="/ai-use/" class="site-footer-link">AI Use &amp; Editorial Principles</a></li>
+            <li><a href="/corrections/" class="site-footer-link">Corrections &amp; Updates</a></li>
+            <li><a href="/privacy-policy/" class="site-footer-link">Privacy Policy</a></li>
+            <li><a href="/security-policy/" class="site-footer-link">Security Policy</a></li>
           </ul>
         </div>
-        <div>
-          <h3 class="text-xs uppercase tracking-wider font-bold footer-muted mb-3">Contact</h3>
-          <ul class="space-y-2 text-sm">
-            <li><span class="footer-muted text-xs block">General</span><!--email_off--><a href="mailto:webmaster@restoring-democracy.org" class="text-brand-white footer-contact-link">webmaster@restoring-democracy.org</a><!--/email_off--></li>
-            <li class="pt-1"><span class="footer-muted text-xs block">Signal</span><span class="tips-footer-id text-brand-white">restoredemocracy.01</span></li>
+        <div class="site-footer-col" data-markdown="contact">
+          <h3 class="site-footer-label">Contact</h3>
+          <ul class="site-footer-list">
+            <li class="site-footer-press">
+              <span class="site-footer-press-label">Press and General Inquiries</span>
+              <!--email_off--><a href="mailto:press@restoring-democracy.org" class="site-footer-link site-footer-email">press@restoring-democracy.org</a><!--/email_off-->
+            </li>
+            <li><a href="/corrections/#how-to-report" class="site-footer-link">Report an Error</a></li>
+            <li class="site-footer-tips-item"><a href="/secure-tips/" aria-current="page" class="site-footer-tips">Secure Tips <span aria-hidden="true">→</span></a></li>
+          </ul>
+        </div>
+        <div class="site-footer-exhibits">
+          <h3 class="site-footer-label">Featured Exhibits</h3>
+          <ul class="site-footer-inline">
+            <li><a href="/dream_machine/" class="site-footer-link">The Dream Machine</a></li>
+            <li><a href="/iowa-doge-pension-privatize/" class="site-footer-link">Pension Privatization</a></li>
+            <li><a href="/the-god-machine/" class="site-footer-link">The God Machine</a></li>
+            <li><a href="/pincer-dataviz/" class="site-footer-link">Pincer Movement</a></li>
+            <li><a href="/pincer-financial/" class="site-footer-link">Financial Superhighway</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-rule pt-6 tips-footer-bar">
-        <div class="footer-tooltip">
-          <p class="text-xs footer-muted">&copy; 2023&ndash;2026 Restoring Democracy's Promise. All rights reserved.</p>
-          <span class="tooltip-text">This project is powered by receipts.</span>
-        </div>
-        <ul class="text-xs">
-          <li><a href="https://investigations.restoring-democracy.org" target="_blank" rel="noopener noreferrer" class="footer-muted footer-hover">Browse Investigations &#8599;</a></li>
-          <li><a href="https://www.ire.org/" target="_blank" rel="noopener noreferrer" class="footer-muted footer-hover">IRE Member</a></li>
-          <li><a href="/privacy-policy/" class="footer-muted footer-hover">Privacy</a></li>
-        </ul>
+      <div class="site-footer-bottom">
+        <p class="site-footer-receipts">© 2023–2026 Restoring Democracy’s Promise. All rights reserved.<span class="site-footer-receipts-tip" aria-hidden="true">This project is powered by receipts.</span></p>
       </div>
     </div>
   </footer>
+  <!-- site-footer:end -->
 
   <script src="/assets/js/pages/secure-tips-v3.js"></script>
 </body>

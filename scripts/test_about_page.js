@@ -230,8 +230,9 @@ const tests = {
   },
 
   'the wordmark appears once, in the header, and the masthead is text only'() {
-    const wordmarks = [...about.querySelectorAll('img')].filter(img => /rdp-wordmark-gold-header/.test(img.getAttribute('src')));
-    assert.equal(wordmarks.length, 1, 'drawn once, inside the home link');
+    // The shared footer (scripts/test_footer.js) carries the same wordmark files.
+    const wordmarks = [...about.querySelectorAll('img')].filter(img => /rdp-wordmark-gold-header/.test(img.getAttribute('src')) && !img.closest('footer'));
+    assert.equal(wordmarks.length, 1, 'drawn once above the footer, inside the home link');
     assert.ok(wordmarks[0].closest('nav.nav-bar a[href="/"]'));
     const masthead = about.querySelector('header.home-masthead');
     assert.equal(masthead.querySelectorAll('img, picture, svg, button').length, 0);

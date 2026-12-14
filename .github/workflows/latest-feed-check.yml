@@ -70,6 +70,8 @@ on:
       - journalism/index.md
       - scripts/build_markdown.js
       - latest-investigations.json
+      - 'src/site-footer/**'
+      - scripts/build_footer.js
   push:
     branches: [main]
     paths:
@@ -140,6 +142,8 @@ on:
       - journalism/index.md
       - scripts/build_markdown.js
       - latest-investigations.json
+      - 'src/site-footer/**'
+      - scripts/build_footer.js
 
 permissions:
   contents: read

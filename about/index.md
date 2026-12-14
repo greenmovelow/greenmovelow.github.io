@@ -88,15 +88,11 @@ Get in touch
 
 For general, media, partnership, syndication, speaking, or publishing inquiries:
 
-Phone
-
-[754-293-6975](tel:+17542936975)
-
 Email
 
-[webmaster@restoring-democracy.org](mailto:webmaster@restoring-democracy.org)
+[press@restoring-democracy.org](mailto:press@restoring-democracy.org)
 
-For confidential sources or sensitive material, use our [Secure Tips](https://restoring-democracy.org/secure-tips/) page. Standard phone and email channels should not be treated as secure.
+For confidential sources or sensitive material, use our [Secure Tips](https://restoring-democracy.org/secure-tips/) page. Standard email should not be treated as secure.
 
 You may also send a general inquiry through our contact form.
 

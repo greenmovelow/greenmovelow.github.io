@@ -41,6 +41,28 @@ for (const pathname of homeOnly ? ['/'] : feedOnly ? ['/', '/journalism/'] : pag
       date.after(document.createTextNode(' — '));
     }
   }
+  if (pathname === '/') {
+    // Footer navigation is left out of every companion, but the homepage's
+    // general contact details now live only in the shared footer: carry its
+    // Contact column (press address, error reports, Secure Tips) over as the
+    // homepage companion's closing section.
+    const contact = body.querySelector('footer [data-markdown="contact"]');
+    if (!contact) throw new Error('The homepage footer has no [data-markdown="contact"] column');
+    const section = document.createElement('section');
+    const heading = document.createElement('h2');
+    heading.textContent = contact.querySelector('h3').textContent.trim();
+    section.append(heading);
+    for (const item of contact.querySelectorAll('li')) {
+      const line = document.createElement('p');
+      for (const child of [...item.childNodes]) {
+        if (child.nodeType === 1 && child.matches('span:not([aria-hidden])')) {
+          line.append(document.createTextNode(`${child.textContent.trim()}: `));
+        } else line.append(child.cloneNode(true));
+      }
+      section.append(line);
+    }
+    (body.querySelector('main') || body).append(section);
+  }
   for (const element of body.querySelectorAll('nav, footer, script, style, svg, button, form, noscript, template')) {
     element.remove();
   }
