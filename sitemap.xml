@@ -2,17 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://restoring-democracy.org/</loc>
-    <lastmod>2026-08-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
 
   <url>
     <loc>https://restoring-democracy.org/about/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url><loc>https://restoring-democracy.org/alpr-trap/</loc></url>
-  <url><loc>https://restoring-democracy.org/analytics/</loc></url>
+  <url>
+    <loc>https://restoring-democracy.org/analytics/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
   <url><loc>https://restoring-democracy.org/confidential_mou/</loc></url>
-  <url><loc>https://restoring-democracy.org/journalism/</loc></url>
+  <url>
+    <loc>https://restoring-democracy.org/journalism/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
   <url><loc>https://restoring-democracy.org/cross-and-capitol/</loc></url>
   <url><loc>https://restoring-democracy.org/dream_machine/</loc></url>
   <url><loc>https://restoring-democracy.org/funding_flow/</loc></url>
@@ -38,13 +44,19 @@
     <loc>https://restoring-democracy.org/save_iowa/</loc>
     <lastmod>2026-11-24</lastmod>
   </url>
-  <url><loc>https://restoring-democracy.org/secure-tips/</loc></url>
-  <url><loc>https://restoring-democracy.org/security-policy/</loc></url>
+  <url>
+    <loc>https://restoring-democracy.org/secure-tips/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://restoring-democracy.org/security-policy/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
   <url><loc>https://restoring-democracy.org/shutdown-accountability/</loc></url>
   <url><loc>https://restoring-democracy.org/shutdown-analysis/</loc></url>
   <url>
     <loc>https://restoring-democracy.org/team/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://restoring-democracy.org/voting_rights_ia/</loc>
@@ -56,9 +68,12 @@
   <url><loc>https://restoring-democracy.org/assembly-line/</loc></url>
   <url>
     <loc>https://restoring-democracy.org/ai-use/</loc>
-    <lastmod>2026-08-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
-  <url><loc>https://restoring-democracy.org/corrections/</loc></url>
+  <url>
+    <loc>https://restoring-democracy.org/corrections/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
   <url><loc>https://restoring-democracy.org/credentialing-gap/</loc></url>
   <url><loc>https://restoring-democracy.org/credentialing-gap-dossier/</loc></url>
   <url><loc>https://restoring-democracy.org/god-machine-flowchart/</loc></url>
@@ -67,7 +82,10 @@
   <url><loc>https://restoring-democracy.org/pincer-dataviz/</loc></url>
   <url><loc>https://restoring-democracy.org/pincer-infographic/</loc></url>
   <url><loc>https://restoring-democracy.org/pincer-financial/</loc></url>
-  <url><loc>https://restoring-democracy.org/privacy-policy/</loc></url>
+  <url>
+    <loc>https://restoring-democracy.org/privacy-policy/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
   <url><loc>https://restoring-democracy.org/the-god-machine/</loc></url>
   <url>
     <loc>https://restoring-democracy.org/iowa-alpr-reform/</loc>
