@@ -5,6 +5,8 @@
     "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify",
     "build:markdown": "node scripts/build_markdown.js",
     "test:markdown": "node scripts/build_markdown.js --check",
+    "build:footer": "node scripts/build_footer.js",
+    "test:footer": "node scripts/test_footer.js",
     "test:feed": "node scripts/test_latest_feed_render.js",
     "test:home": "node scripts/test_home_header.js",
     "test:about": "node scripts/test_about_page.js",

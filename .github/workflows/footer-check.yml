@@ -1,0 +1,75 @@
+name: Check shared publication footer
+
+# The ten primary pages carry a footer generated from src/site-footer/ by
+# scripts/build_footer.js. This fails if a page's generated footer has been
+# edited by hand or not regenerated after the template changed, and runs the
+# footer regression tests (which also exercise the feed importer and the
+# Markdown generator alongside it).
+
+on:
+  pull_request:
+    paths:
+      - 'src/site-footer/**'
+      - scripts/build_footer.js
+      - scripts/test_footer.js
+      - scripts/build_markdown.js
+      - scripts/build_latest_investigations.py
+      - latest-investigations.json
+      - index.html
+      - index.md
+      - about/index.html
+      - team/index.html
+      - analytics/index.html
+      - journalism/index.html
+      - corrections/index.html
+      - ai-use/index.html
+      - privacy-policy/index.html
+      - security-policy/index.html
+      - secure-tips/index.html
+      - .well-known/security.txt
+      - package.json
+      - package-lock.json
+      - .github/workflows/footer-check.yml
+  push:
+    branches: [main]
+    paths:
+      - 'src/site-footer/**'
+      - scripts/build_footer.js
+      - scripts/test_footer.js
+      - scripts/build_markdown.js
+      - scripts/build_latest_investigations.py
+      - latest-investigations.json
+      - index.html
+      - index.md
+      - about/index.html
+      - team/index.html
+      - analytics/index.html
+      - journalism/index.html
+      - corrections/index.html
+      - ai-use/index.html
+      - privacy-policy/index.html
+      - security-policy/index.html
+      - secure-tips/index.html
+      - .well-known/security.txt
+      - package.json
+      - package-lock.json
+      - .github/workflows/footer-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:footer -- --check
+      - run: npm run test:footer

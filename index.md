@@ -105,12 +105,16 @@ Free subscribers receive new investigations by email. Paid subscriptions support
 
 [Subscribe →](https://investigations.restoring-democracy.org/subscribe)
 
-## Contact
+## Have a confidential tip?
 
-General inquiries: [webmaster@restoring-democracy.org](mailto:webmaster@restoring-democracy.org) · [754-293-6975](tel:+17542936975)
-
-Found an error? [Report it on our corrections page →](https://restoring-democracy.org/corrections/)
-
-**Sensitive information:** use Secure Tips, not ordinary email or phone. The page explains how to reach us by Signal or a dedicated tip address, and the risks of each. No contact method is risk-free.
+For sensitive information or documents, use our Secure Tips page. It explains how to contact us and the risks associated with each method. No contact method is risk-free.
 
 [Visit Secure Tips →](https://restoring-democracy.org/secure-tips/)
+
+## Contact
+
+Press and General Inquiries: [press@restoring-democracy.org](mailto:press@restoring-democracy.org)
+
+[Report an Error](https://restoring-democracy.org/corrections/#how-to-report)
+
+[Secure Tips](https://restoring-democracy.org/secure-tips/)

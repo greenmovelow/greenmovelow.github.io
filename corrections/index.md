@@ -133,7 +133,6 @@ For corrections or factual disputes, contact:
 **Restoring Democracy's Promise**
 
 Email: [compliance@restoring-democracy.org](mailto:compliance@restoring-democracy.org)  
-Phone: [754-293-6975](tel:+17542936975)  
 Signal: **restoredemocracy.01**
 
 For sensitive information, use Signal. See our [Secure Tips](https://restoring-democracy.org/secure-tips/) page for guidance on contacting us and protecting your identity.
