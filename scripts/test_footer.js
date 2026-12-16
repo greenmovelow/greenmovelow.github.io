@@ -1,4 +1,4 @@
-// Regression tests for the shared publication footer on the ten primary pages.
+// Regression tests for the shared publication footer on the eleven primary pages.
 //
 // The footer has one source, src/site-footer/footer.tmpl and footer.css, and
 // scripts/build_footer.js writes it into each page between generated markers.
@@ -7,16 +7,16 @@
 //      footer region in <body>, and both are what the generator writes now
 //      (no hand edits, no drift).
 //   2. The footer's content and link order are the approved ones, identical on
-//      all ten pages; the only difference is aria-current="page" on the
+//      all eleven pages; the only difference is aria-current="page" on the
 //      page's own link (none on the homepage).
 //   3. Contact: the press address with a working mailto inside Cloudflare's
 //      email_off fence, the corrections reporting anchor (which exists), and
 //      Secure Tips. No webmaster address, general telephone number or retired
 //      tagline anywhere in a footer.
-//   4. Source protection: Secure Tips and Security Policy stay free of
-//      analytics, the footer loads nothing new (no script, iframe, form or
-//      third-party resource; its wordmark is the header's own files) and works
-//      without JavaScript. The ten pages name no address outside the
+//   4. Source protection: Secure Tips, Security Policy and Contribute &
+//      Collaborate stay free of analytics, the footer loads nothing new (no
+//      script, iframe, form or third-party resource; its wordmark is the
+//      header's own files) and works without JavaScript. The eleven pages name no address outside the
 //      published set.
 //   5. The generator is idempotent, refuses missing, duplicate or misordered
 //      markers and stray footers, and writes nothing if any page is invalid.
@@ -56,6 +56,7 @@ const APPROVED = [
   ['https://investigations.restoring-democracy.org/feed', 'RSS Feed'],
   ['/about/', 'About RDP'],
   ['/team/', 'Editorial Team'],
+  ['/contribute/', 'Contribute & Collaborate'],
   ['/#standards', 'Editorial Standards'],
   ['/ai-use/', 'AI Use & Editorial Principles'],
   ['/corrections/', 'Corrections & Updates'],
@@ -73,7 +74,7 @@ const APPROVED = [
 ];
 const HEADINGS = ['Site information', 'Investigations', 'Publication', 'Contact', 'Featured Exhibits'];
 const RETIRED = ['Quantifying the Truth', 'Engineering Precision Journalism', 'Evidence-driven', 'Document-first', 'webmaster', 'Webmaster'];
-// The ten pages publish only these addresses (Secure Tips' dedicated tip
+// The eleven pages publish only these addresses (Secure Tips' dedicated tip
 // address appears on Secure Tips and in the Privacy Policy).
 const PUBLISHED_ADDRESSES = new Set([
   PRESS, 'compliance@restoring-democracy.org', 'security@restoring-democracy.org',
@@ -93,8 +94,9 @@ const SCRIPTS = {
   '/privacy-policy/': [...page('privacy-policy-v3.js'), GC],
   '/security-policy/': page('security-policy-v3.js'),
   '/secure-tips/': page('secure-tips-v3.js'),
+  '/contribute/': page('contribute.js'),
 };
-const NO_ANALYTICS = ['/secure-tips/', '/security-policy/'];
+const NO_ANALYTICS = ['/secure-tips/', '/security-policy/', '/contribute/'];
 
 const footerLinks = doc => [...doc.querySelector('footer').querySelectorAll('a')].map(a => [a.getAttribute('href'), text(a)]);
 
@@ -122,8 +124,8 @@ const tests = {
     assert.equal(footer.run({ check: true, log: () => {} }), true);
   },
 
-  'the content and link order are the approved ones on all ten pages'() {
-    assert.equal(PAGES.length, 10);
+  'the content and link order are the approved ones on all eleven pages'() {
+    assert.equal(PAGES.length, 11);
     for (const { file, document } of PAGES) {
       const el = document.querySelector('footer');
       assert.equal(el.getAttribute('role'), 'contentinfo', file);
@@ -248,7 +250,7 @@ const tests = {
     }
   },
 
-  'the ten pages publish only the approved addresses, and only press is general'() {
+  'the eleven pages publish only the approved addresses, and only press is general'() {
     for (const { file, html } of PAGES) {
       const found = new Set(html.replace(/<wbr>/g, '').match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi) || []);
       for (const address of found) assert.ok(PUBLISHED_ADDRESSES.has(address.toLowerCase()), `${file}: unexpected address ${address}`);
@@ -364,7 +366,7 @@ const tests = {
     assert.match(home, /\[Report an Error\]\(https:\/\/restoring-democracy\.org\/corrections\/#how-to-report\)/);
     assert.match(home, /\[Secure Tips\]\(https:\/\/restoring-democracy\.org\/secure-tips\/\)/);
     assert.match(home, /## Have a confidential tip\?/);
-    for (const md of ['index.md', 'about/index.md', 'corrections/index.md', 'analytics/index.md', 'team/index.md', 'ai-use/index.md', 'journalism/index.md', 'security-policy/index.md']) {
+    for (const md of ['index.md', 'about/index.md', 'corrections/index.md', 'analytics/index.md', 'team/index.md', 'ai-use/index.md', 'journalism/index.md', 'security-policy/index.md', 'contribute/index.md']) {
       const body = read(md);
       assert.doesNotMatch(body, /webmaster@|tel:|Quantifying the Truth|Engineering Precision|Featured Exhibits|Site information/, md);
     }

@@ -11,6 +11,7 @@
     "test:home": "node scripts/test_home_header.js",
     "test:about": "node scripts/test_about_page.js",
     "test:team": "node scripts/test_team_page.js",
+    "test:contribute": "node scripts/test_contribute_page.js",
     "test:analytics": "node scripts/test_analytics_page.js",
     "test:tips": "node scripts/test_secure_tips_page.js",
     "test:privacy": "node scripts/test_privacy_policy_page.js",

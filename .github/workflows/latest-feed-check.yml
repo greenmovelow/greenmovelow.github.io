@@ -28,6 +28,10 @@ on:
       - assets/js/pages/team-v3.js
       - assets/js/pages/team-v4.js
       - team/index.html
+      - scripts/test_contribute_page.js
+      - assets/js/pages/contribute.js
+      - contribute/index.html
+      - contribute/index.md
       - scripts/test_analytics_page.js
       - assets/js/pages/analytics.js
       - assets/js/pages/analytics-v2.js
@@ -100,6 +104,10 @@ on:
       - assets/js/pages/team-v3.js
       - assets/js/pages/team-v4.js
       - team/index.html
+      - scripts/test_contribute_page.js
+      - assets/js/pages/contribute.js
+      - contribute/index.html
+      - contribute/index.md
       - scripts/test_analytics_page.js
       - assets/js/pages/analytics.js
       - assets/js/pages/analytics-v2.js
@@ -166,6 +174,7 @@ jobs:
       - run: npm run test:home
       - run: npm run test:about
       - run: npm run test:team
+      - run: npm run test:contribute
       - run: npm run test:analytics
       - run: npm run test:tips
       - run: npm run test:privacy
