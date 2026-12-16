@@ -1,4 +1,4 @@
-// Write the shared publication footer into the ten primary pages.
+// Write the shared publication footer into the eleven primary pages.
 //
 // The footer has one source: src/site-footer/footer.tmpl (markup) and
 // src/site-footer/footer.css (rules). Each page carries two generated regions:
@@ -38,6 +38,7 @@ const PAGES = [
   ['/privacy-policy/', 'privacy-policy/index.html'],
   ['/security-policy/', 'security-policy/index.html'],
   ['/secure-tips/', 'secure-tips/index.html'],
+  ['/contribute/', 'contribute/index.html'],
 ];
 
 const REGIONS = [

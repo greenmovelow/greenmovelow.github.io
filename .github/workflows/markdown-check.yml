@@ -8,6 +8,7 @@ on:
       - corrections/index.html
       - analytics/index.html
       - team/index.html
+      - contribute/index.html
       - ai-use/index.html
       - journalism/index.html
       - security-policy/index.html
@@ -16,6 +17,7 @@ on:
       - corrections/index.md
       - analytics/index.md
       - team/index.md
+      - contribute/index.md
       - ai-use/index.md
       - journalism/index.md
       - security-policy/index.md
@@ -31,6 +33,7 @@ on:
       - corrections/index.html
       - analytics/index.html
       - team/index.html
+      - contribute/index.html
       - ai-use/index.html
       - journalism/index.html
       - security-policy/index.html
@@ -39,6 +42,7 @@ on:
       - corrections/index.md
       - analytics/index.md
       - team/index.md
+      - contribute/index.md
       - ai-use/index.md
       - journalism/index.md
       - security-policy/index.md

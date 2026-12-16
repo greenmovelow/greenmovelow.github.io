@@ -1,6 +1,6 @@
 name: Check shared publication footer
 
-# The ten primary pages carry a footer generated from src/site-footer/ by
+# The eleven primary pages carry a footer generated from src/site-footer/ by
 # scripts/build_footer.js. This fails if a page's generated footer has been
 # edited by hand or not regenerated after the template changed, and runs the
 # footer regression tests (which also exercise the feed importer and the
@@ -26,6 +26,7 @@ on:
       - privacy-policy/index.html
       - security-policy/index.html
       - secure-tips/index.html
+      - contribute/index.html
       - .well-known/security.txt
       - package.json
       - package-lock.json
@@ -50,6 +51,7 @@ on:
       - privacy-policy/index.html
       - security-policy/index.html
       - secure-tips/index.html
+      - contribute/index.html
       - .well-known/security.txt
       - package.json
       - package-lock.json
