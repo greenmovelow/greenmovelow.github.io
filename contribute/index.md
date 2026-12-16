@@ -96,7 +96,7 @@ Contributed work is held to the same [editorial standards](https://restoring-dem
 
 Restoring Democracy’s Promise is independent of political parties, candidates and government agencies. We ask contributors to disclose any financial, professional, political or personal interest connected to the subject of their work.
 
-Contributors are expected to follow our [AI Use & Editorial Principles](https://restoring-democracy.org/ai-use/) and our [Corrections & Updates](https://restoring-democracy.org/corrections/) policy. Contributed work is edited and independently verified before publication.
+Contributors are expected to follow our [AI Use & Editorial Principles](https://restoring-democracy.org/ai-use/) and our [Corrections & Updates](https://restoring-democracy.org/corrections/) policy. Contributed work undergoes editorial review and fact-checking in accordance with our published editorial standards.
 
 Final editorial authority rests with Restoring Democracy’s Promise, including decisions about whether, when and in what form contributed work is published.
 
