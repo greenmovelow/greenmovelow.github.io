@@ -1,7 +1,17 @@
 {
   "source": "https://investigations.restoring-democracy.org/feed",
-  "revision": "2026-12-09T23:02:58Z",
+  "revision": "2026-12-22T23:18:12Z",
   "items": [
+    {
+      "title": "One Word Reverses the Meaning of Iowa’s SNAP Proposal",
+      "link": "https://investigations.restoring-democracy.org/p/iowa-snap-restrictions-usda-notice-taxableone-word-reverses-the-meaning-of",
+      "date": "2026-12-22",
+      "dateLabel": "Dec 22",
+      "summary": "Iowa proposes excluding “taxable” foods from SNAP. USDA’s public notice says “nontaxable.” Public comments close Dec. 30.",
+      "sectionId": 450382,
+      "category": "Money and Institutions",
+      "categorySource": "section"
+    },
     {
       "title": "Police Found a Des Moines Teen Safe. How Much Plate-Reader History Did They Need?",
       "link": "https://investigations.restoring-democracy.org/p/des-moines-teen-plate-reader-history",
@@ -98,16 +108,6 @@
       "date": "2026-09-20",
       "dateLabel": "Sep 20",
       "summary": "Des Moines approved a plate reader renewal the same day it asked residents to weigh cuts to city services.",
-      "sectionId": 450386,
-      "category": "Surveillance & Technology",
-      "categorySource": "section"
-    },
-    {
-      "title": "Who Decides the Future of Central Iowa’s Plate Readers?",
-      "link": "https://investigations.restoring-democracy.org/p/who-decides-about-central-iowas-plate",
-      "date": "2026-09-15",
-      "dateLabel": "Sep 15",
-      "summary": "RDP asked 13 central Iowa jurisdictions where they stand on automated plate readers. Their answers reveal a patchwork of pauses, reviews, contract changes, and continued use.",
       "sectionId": 450386,
       "category": "Surveillance & Technology",
       "categorySource": "section"

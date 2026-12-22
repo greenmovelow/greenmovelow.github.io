@@ -100,12 +100,12 @@ Continuing bodies of reporting that follow institutions, contracts, legislation,
 
 New reporting, document-driven investigations, and continuing accountability coverage from Restoring Democracy’s Promise.
 
-1.  [Dec. 3, 2026 — Police Found a Des Moines Teen Safe. How Much Plate-Reader History Did They Need?](https://investigations.restoring-democracy.org/p/des-moines-teen-plate-reader-history)
-2.  [Nov. 30, 2026 — “Accountability” on Air. Silence on Veritas.](https://investigations.restoring-democracy.org/p/they-called-for-accountability-their)
-3.  [Nov. 23, 2026 — Army’s Nearly $10 Million Iowa Lead-Azide Contract Leaves Cleanup Questions](https://investigations.restoring-democracy.org/p/armys-nearly-10-million-iowa-lead)
-4.  [Nov. 16, 2026 — Beyond the Blue Wave: What Iowa’s Ballots Reveal](https://investigations.restoring-democracy.org/p/iowa-2026-election-willems-bird-split-ticket-voting)
-5.  [Oct. 29, 2026 — Four of Every Five Dollars in Bird’s 2026 AG Campaign Come From RAGA](https://investigations.restoring-democracy.org/p/four-of-every-five-dollars-in-birds)
-6.  [Oct. 15, 2026 — Justice Department Voter Data Reached ICE Before a Judge Ruled the Program Unlawful](https://investigations.restoring-democracy.org/p/justice-department-voter-data-reached)
+1.  [Dec. 22, 2026 — One Word Reverses the Meaning of Iowa’s SNAP Proposal](https://investigations.restoring-democracy.org/p/iowa-snap-restrictions-usda-notice-taxableone-word-reverses-the-meaning-of)
+2.  [Dec. 3, 2026 — Police Found a Des Moines Teen Safe. How Much Plate-Reader History Did They Need?](https://investigations.restoring-democracy.org/p/des-moines-teen-plate-reader-history)
+3.  [Nov. 30, 2026 — “Accountability” on Air. Silence on Veritas.](https://investigations.restoring-democracy.org/p/they-called-for-accountability-their)
+4.  [Nov. 23, 2026 — Army’s Nearly $10 Million Iowa Lead-Azide Contract Leaves Cleanup Questions](https://investigations.restoring-democracy.org/p/armys-nearly-10-million-iowa-lead)
+5.  [Nov. 16, 2026 — Beyond the Blue Wave: What Iowa’s Ballots Reveal](https://investigations.restoring-democracy.org/p/iowa-2026-election-willems-bird-split-ticket-voting)
+6.  [Oct. 29, 2026 — Four of Every Five Dollars in Bird’s 2026 AG Campaign Come From RAGA](https://investigations.restoring-democracy.org/p/four-of-every-five-dollars-in-birds)
 
 [Browse all investigations](https://investigations.restoring-democracy.org/archive)
 
