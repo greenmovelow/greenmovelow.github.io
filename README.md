@@ -34,7 +34,9 @@ RDP publishes its reporting in two places:
   publication’s policies. This repository is that website.
 
 More about the publication is on the [About](https://restoring-democracy.org/about/)
-and [Editorial Team](https://restoring-democracy.org/team/) pages.
+and [Editorial Team](https://restoring-democracy.org/team/) pages. Journalists,
+researchers, educators, students and technical professionals who want to
+propose work can read [Contribute & Collaborate](https://restoring-democracy.org/contribute/).
 
 ## Investigative Coverage
 
@@ -88,13 +90,14 @@ organizations.
 ## Website and Publication Structure
 
 The website is a set of static pages served at stable directory routes
-(for example, `/about/`). The ten primary pages are:
+(for example, `/about/`). The eleven primary pages are:
 
 | Page | Route | Purpose |
 | --- | --- | --- |
 | Homepage | [`/`](https://restoring-democracy.org/) | Latest reporting, Signature Investigations, standards, and subscription |
 | About | [`/about/`](https://restoring-democracy.org/about/) | Mission, editorial standards, and contact |
 | Editorial Team | [`/team/`](https://restoring-democracy.org/team/) | Editorial leadership and coverage areas |
+| Contribute & Collaborate | [`/contribute/`](https://restoring-democracy.org/contribute/) | How outside contributors can propose work; linked from the footer, not the primary navigation |
 | RDP Analytics | [`/analytics/`](https://restoring-democracy.org/analytics/) | Research and methods division |
 | Key Investigations | [`/journalism/`](https://restoring-democracy.org/journalism/) | Directory of major investigations, series, and exhibits |
 | Corrections & Updates | [`/corrections/`](https://restoring-democracy.org/corrections/) | Corrections policy and log |
@@ -142,7 +145,7 @@ The governing policies are published on the website:
   and JetBrains Mono) are self-hosted in `assets/fonts/`.
 - **Generated content:** small Node and Python scripts write generated regions
   (the latest-investigations lists, the shared footer, and the Markdown
-  companions) directly into committed files. The ten primary pages deliver
+  companions) directly into committed files. The eleven primary pages deliver
   their core editorial content and navigation links in static HTML, including
   the pre-rendered feeds and the footer, so that content is readable and
   crawlable without JavaScript. On small screens, the header menu opens with
@@ -169,7 +172,7 @@ The governing policies are published on the website:
   pages are excluded (see below).
 - **Search and discovery:** canonical URLs on every indexable page,
   [`sitemap.xml`](sitemap.xml), [`robots.txt`](robots.txt), JSON-LD structured
-  data, and Markdown companions for eight primary pages.
+  data, and Markdown companions for nine primary pages.
 
 <details>
 <summary><strong>Versioned scripts and mixed caches</strong></summary>
@@ -197,6 +200,7 @@ Current page scripts and their frozen predecessors:
 | Homepage feed | `assets/js/latest-feed-v2.js` | `assets/js/latest-feed.js` | `npm run test:feed` |
 | About | `assets/js/pages/about-v4.js` | `about-v3.js`, `about-v2.js`, `about.js` | `npm run test:about` |
 | Team | `assets/js/pages/team-v4.js` | `team-v3.js`, `team-v2.js`, `team.js` | `npm run test:team` |
+| Contribute & Collaborate | `assets/js/pages/contribute.js` | none | `npm run test:contribute` |
 | RDP Analytics | `assets/js/pages/analytics-v3.js` | `analytics-v2.js`, `analytics.js` | `npm run test:analytics` |
 | Key Investigations | `assets/js/pages/journalism-v2.js` | `journalism.js`, `journalism-2.js` | `npm run test:journalism` |
 | Secure Tips | `assets/js/pages/secure-tips-v3.js` | `secure-tips-v2.js`, `secure-tips.js` | `npm run test:tips` |
@@ -217,8 +221,8 @@ renderer reads.
 <details>
 <summary><strong>Sensitive pages and analytics exclusions</strong></summary>
 
-Secure Tips and the Security Policy are deliberately free of readership
-analytics and third-party requests. Both:
+Secure Tips, the Security Policy and Contribute & Collaborate are
+deliberately free of readership analytics and third-party requests. All three:
 
 - are on the exclusion list in `scripts/audit_analytics.py`;
 - load only same-origin files;
@@ -226,6 +230,14 @@ analytics and third-party requests. Both:
 - keep their email addresses inside `<!--email_off-->` comments, so
   Cloudflare’s email obfuscation, if enabled at the edge, leaves them readable
   without JavaScript.
+
+Contribute & Collaborate takes proposals by email only (a `mailto:` link to
+the press address with the subject “Contribution Proposal”); it has no form
+and sends confidential sources to Secure Tips. `npm run test:contribute` fails
+if analytics, a form, a third-party resource or an additional address appears
+on it, or if its wording begins to promise compensation, employment,
+publication, internships or partnerships. When its guidance changes, update
+the visible “Last updated” date and `dateModified` together.
 
 Secure Tips has no form and no Markdown companion. Its script makes no network
 request and stores nothing; its copy buttons write to the clipboard only when
@@ -325,7 +337,7 @@ Investigations’ implementation.
 
 ### Publication footer
 
-The ten primary pages share one footer. Its only sources are
+The eleven primary pages share one footer. Its only sources are
 `src/site-footer/footer.tmpl` (markup) and `src/site-footer/footer.css`
 (rules). `scripts/build_footer.js` writes both into each page as ordinary HTML,
 between generated markers:
@@ -350,7 +362,7 @@ To change the footer:
 
 1. Edit `src/site-footer/footer.tmpl` or `src/site-footer/footer.css`. Never
    edit the copies between the markers; the next build overwrites them.
-2. Run `npm run build:footer`. It validates all ten pages first (exactly one
+2. Run `npm run build:footer`. It validates all eleven pages first (exactly one
    start and end marker for each region, in order, the style region inside
    `<head>`, and no `<footer>` outside its region) and writes nothing if any
    page fails. Running it again changes nothing.
@@ -372,10 +384,11 @@ steps above.
 
 ### Markdown companions
 
-The homepage, About, Corrections, RDP Analytics, Team, AI Use, Key
-Investigations, and Security Policy pages have generated Markdown companions at
-`/index.md`, `/about/index.md`, `/corrections/index.md`, `/analytics/index.md`,
-`/team/index.md`, `/ai-use/index.md`, `/journalism/index.md`, and
+The homepage, About, Corrections, RDP Analytics, Team, Contribute &
+Collaborate, AI Use, Key Investigations, and Security Policy pages have
+generated Markdown companions at `/index.md`, `/about/index.md`,
+`/corrections/index.md`, `/analytics/index.md`, `/team/index.md`,
+`/contribute/index.md`, `/ai-use/index.md`, `/journalism/index.md`, and
 `/security-policy/index.md`. They are derived from the public HTML, carry
 canonical links back to the HTML pages, and are advertised through
 `rel="alternate"` links; `_headers` serves them as `text/markdown` with an
@@ -499,7 +512,7 @@ Pull requests run these workflows when the files they cover change:
 
 | Workflow | What it runs |
 | --- | --- |
-| `latest-feed-check.yml` | Feed importer unit tests and the page tests (`test:feed`, `test:home`, `test:about`, `test:team`, `test:analytics`, `test:tips`, `test:privacy`, `test:corrections`, `test:ai-use`, `test:security`, `test:journalism`, `test:back-to-top`) |
+| `latest-feed-check.yml` | Feed importer unit tests and the page tests (`test:feed`, `test:home`, `test:about`, `test:team`, `test:contribute`, `test:analytics`, `test:tips`, `test:privacy`, `test:corrections`, `test:ai-use`, `test:security`, `test:journalism`, `test:back-to-top`) |
 | `footer-check.yml` | `npm run build:footer -- --check` and `npm run test:footer` |
 | `markdown-check.yml` | `npm run test:markdown` |
 | `csp-check.yml` | `scripts/audit_csp.py`, its unit tests, and `npm run test:actions` |
@@ -516,6 +529,7 @@ npm run test:feed         # pre-rendered homepage block matches latest-feed-v2.j
 npm run test:home         # homepage header; homepage-only header controls on no other page
 npm run test:about        # About: header matches the homepage, one home-link wordmark, share controls, versioned scripts
 npm run test:team         # Team: header matches the homepage, shared rules match About, approved wording, versioned scripts
+npm run test:contribute   # Contribute & Collaborate: shared header and rules, eight sections, editorial guardrails, mailto, no analytics
 npm run test:analytics    # RDP Analytics: division wordmark, approved wording, exhibits, menu keyboard behavior, versioned scripts
 npm run test:tips         # Secure Tips: approved guidance and identifiers, copy controls, no analytics or third-party requests
 npm run test:privacy      # Privacy Policy: 16 sections and anchors, approved wording, GoatCounter kept, versioned scripts
@@ -523,7 +537,7 @@ npm run test:corrections  # Corrections: ten sections, approved wording, correct
 npm run test:ai-use       # AI Use: twelve sections, version and dates, permitted and prohibited uses, versioned scripts
 npm run test:security     # Security Policy: seven sections, Safe Harbor unchanged, no analytics, no-referrer, email fences
 npm run test:journalism   # Key Investigations: sections and entries, structured data, pre-rendered feed and revision rule
-npm run test:back-to-top  # back-to-top control on the eight administrative pages
+npm run test:back-to-top  # back-to-top control on the nine administrative pages
 npm run test:footer       # shared footer: generated and current, approved links, aria-current, generator safety
 npm run build:footer -- --check
 npm run test:markdown     # Markdown companions match their HTML
@@ -584,6 +598,8 @@ instead.
   [press@restoring-democracy.org](mailto:press@restoring-democracy.org)
 - **Report an error:**
   [Corrections & Updates](https://restoring-democracy.org/corrections/#how-to-report)
+- **Contribution and collaboration proposals:** see
+  [Contribute & Collaborate](https://restoring-democracy.org/contribute/)
 - **Confidential tips:**
   [Secure Tips](https://restoring-democracy.org/secure-tips/), which explains
   each contact option and its risks
