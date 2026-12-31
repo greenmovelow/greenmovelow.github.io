@@ -27,6 +27,7 @@ on:
       - security-policy/index.html
       - secure-tips/index.html
       - contribute/index.html
+      - iowa-doge-pension-privatize/index.html
       - .well-known/security.txt
       - package.json
       - package-lock.json
@@ -52,6 +53,7 @@ on:
       - security-policy/index.html
       - secure-tips/index.html
       - contribute/index.html
+      - iowa-doge-pension-privatize/index.html
       - .well-known/security.txt
       - package.json
       - package-lock.json

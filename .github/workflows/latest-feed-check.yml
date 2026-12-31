@@ -20,6 +20,8 @@ on:
       - assets/js/pages/about-v2.js
       - assets/js/pages/about-v3.js
       - assets/js/pages/about-v4.js
+      - assets/js/pages/iowa-doge-pension-privatize.js
+      - assets/js/pages/iowa-doge-pension-privatize-v2.js
       - assets/js/actions.js
       - about/index.html
       - scripts/test_team_page.js
@@ -67,10 +69,12 @@ on:
       - scripts/audit_analytics.py
       - scripts/test_journalism_page.js
       - scripts/test_back_to_top.js
+      - scripts/test_pension_exhibit.js
       - assets/js/pages/journalism.js
       - assets/js/pages/journalism-2.js
       - assets/js/pages/journalism-v2.js
       - journalism/index.html
+      - iowa-doge-pension-privatize/index.html
       - journalism/index.md
       - scripts/build_markdown.js
       - latest-investigations.json
@@ -96,6 +100,8 @@ on:
       - assets/js/pages/about-v2.js
       - assets/js/pages/about-v3.js
       - assets/js/pages/about-v4.js
+      - assets/js/pages/iowa-doge-pension-privatize.js
+      - assets/js/pages/iowa-doge-pension-privatize-v2.js
       - assets/js/actions.js
       - about/index.html
       - scripts/test_team_page.js
@@ -143,10 +149,12 @@ on:
       - scripts/audit_analytics.py
       - scripts/test_journalism_page.js
       - scripts/test_back_to_top.js
+      - scripts/test_pension_exhibit.js
       - assets/js/pages/journalism.js
       - assets/js/pages/journalism-2.js
       - assets/js/pages/journalism-v2.js
       - journalism/index.html
+      - iowa-doge-pension-privatize/index.html
       - journalism/index.md
       - scripts/build_markdown.js
       - latest-investigations.json
@@ -183,3 +191,4 @@ jobs:
       - run: npm run test:security
       - run: npm run test:journalism
       - run: npm run test:back-to-top
+      - run: npm run test:pension

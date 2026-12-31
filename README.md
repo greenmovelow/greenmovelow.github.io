@@ -208,6 +208,7 @@ Current page scripts and their frozen predecessors:
 | Corrections | `assets/js/pages/corrections-v3.js` | `corrections-v2.js`, `corrections.js` | `npm run test:corrections` |
 | AI Use | `assets/js/pages/ai-use-v3.js` | `ai-use-v2.js`, `ai-use.js` | `npm run test:ai-use` |
 | Security Policy | `assets/js/pages/security-policy-v3.js` | `security-policy-v2.js`, `security-policy.js` | `npm run test:security` |
+| Pension exhibit | `assets/js/pages/iowa-doge-pension-privatize-v2.js` | `iowa-doge-pension-privatize.js` | `npm run test:pension` |
 
 `assets/js/latest-feed.js` is the previous homepage row renderer. It can be
 deleted once no cached copy of the pre-December-2026 homepage can still be
@@ -337,7 +338,8 @@ Investigations’ implementation.
 
 ### Publication footer
 
-The eleven primary pages share one footer. Its only sources are
+The eleven primary pages, and the exhibits listed after them in `PAGES` in
+`scripts/build_footer.js`, share one footer. Its only sources are
 `src/site-footer/footer.tmpl` (markup) and `src/site-footer/footer.css`
 (rules). `scripts/build_footer.js` writes both into each page as ordinary HTML,
 between generated markers:
@@ -362,7 +364,7 @@ To change the footer:
 
 1. Edit `src/site-footer/footer.tmpl` or `src/site-footer/footer.css`. Never
    edit the copies between the markers; the next build overwrites them.
-2. Run `npm run build:footer`. It validates all eleven pages first (exactly one
+2. Run `npm run build:footer`. It validates every footer page first (exactly one
    start and end marker for each region, in order, the style region inside
    `<head>`, and no `<footer>` outside its region) and writes nothing if any
    page fails. Running it again changes nothing.
@@ -371,8 +373,11 @@ To change the footer:
    pages, and the Markdown together.
 
 `npm run build:footer -- --check` exits non-zero if any page is out of date.
-To add a page, give it the two pairs of markers and add it to `PAGES` in
-`scripts/build_footer.js` and `scripts/test_footer.js`. The feed importer and
+To add a page, give it the two pairs of markers, add it to `PAGES` in
+`scripts/build_footer.js`, and add its scripts to `SCRIPTS` (and the page
+count) in `scripts/test_footer.js`. The footer must already link to the page:
+the generator marks that link `aria-current="page"` and refuses a page it
+does not link to. The feed importer and
 the Markdown generator touch only their own regions, so they can run in any
 order with the footer build.
 
@@ -381,6 +386,27 @@ Privatization, The God Machine, Pincer Movement, and Financial Superhighway)
 keeps the internal links those exhibit pages had in the earlier per-page
 footers. Removing the row is a one-block edit to the template, followed by the
 steps above.
+
+<details>
+<summary><strong>Exhibits with the standard header and footer</strong></summary>
+
+The Iowa pension exhibit (`/iowa-doge-pension-privatize/`) carries the Team
+page’s header, control for control, and the shared footer. The exhibit keeps
+its own light palette, sections, and charts. Under the header, a sticky
+exhibit bar holds its section links (plain anchors, so they work without
+JavaScript) and the link to the original investigation. A closing “Source
+Investigation” section above the footer links to the original article and to
+Key Investigations. `npm run test:pension` fails if the header drifts from the
+Team page’s or any of those links goes missing.
+
+To bring another exhibit over, follow the same pattern: copy the Team page’s
+`<nav class="nav-bar">`, its spacer, and its `.site-wordmark` and `.home-nav`
+rules; give the page a skip link and `<main id="main-content">`; move the
+exhibit’s own navigation into a bar under the header; keep a link back to the
+original reporting; load the page’s behavior from a new versioned script;
+and add the page to the footer build as described above.
+
+</details>
 
 ### Markdown companions
 
@@ -512,7 +538,7 @@ Pull requests run these workflows when the files they cover change:
 
 | Workflow | What it runs |
 | --- | --- |
-| `latest-feed-check.yml` | Feed importer unit tests and the page tests (`test:feed`, `test:home`, `test:about`, `test:team`, `test:contribute`, `test:analytics`, `test:tips`, `test:privacy`, `test:corrections`, `test:ai-use`, `test:security`, `test:journalism`, `test:back-to-top`) |
+| `latest-feed-check.yml` | Feed importer unit tests and the page tests (`test:feed`, `test:home`, `test:about`, `test:team`, `test:contribute`, `test:analytics`, `test:tips`, `test:privacy`, `test:corrections`, `test:ai-use`, `test:security`, `test:journalism`, `test:back-to-top`, `test:pension`) |
 | `footer-check.yml` | `npm run build:footer -- --check` and `npm run test:footer` |
 | `markdown-check.yml` | `npm run test:markdown` |
 | `csp-check.yml` | `scripts/audit_csp.py`, its unit tests, and `npm run test:actions` |
@@ -538,6 +564,7 @@ npm run test:ai-use       # AI Use: twelve sections, version and dates, permitte
 npm run test:security     # Security Policy: seven sections, Safe Harbor unchanged, no analytics, no-referrer, email fences
 npm run test:journalism   # Key Investigations: sections and entries, structured data, pre-rendered feed and revision rule
 npm run test:back-to-top  # back-to-top control on the nine administrative pages
+npm run test:pension      # pension exhibit: standard header and footer, links to the original investigation, charts and slider
 npm run test:footer       # shared footer: generated and current, approved links, aria-current, generator safety
 npm run build:footer -- --check
 npm run test:markdown     # Markdown companions match their HTML
