@@ -1,4 +1,5 @@
-// Regression tests for the shared publication footer on the ten primary pages.
+// Regression tests for the shared publication footer on the ten primary pages
+// and the exhibits that carry it (see PAGES in scripts/build_footer.js).
 //
 // The footer has one source, src/site-footer/footer.tmpl and footer.css, and
 // scripts/build_footer.js writes it into each page between generated markers.
@@ -79,7 +80,8 @@ const PUBLISHED_ADDRESSES = new Set([
   PRESS, 'compliance@restoring-democracy.org', 'security@restoring-democracy.org',
   'restoringdemocracyspromise.scoop255@passmail.net',
 ]);
-// Each page's scripts, as they were before the footer change.
+// Each page's scripts, as they were before the footer change (the pension
+// exhibit's are its own new generation, pinned by scripts/test_pension_exhibit.js).
 const GC = 'https://gc.zgo.at/count.js';
 const page = name => ['/assets/js/actions.js', `/assets/js/pages/${name}`];
 const SCRIPTS = {
@@ -93,6 +95,7 @@ const SCRIPTS = {
   '/privacy-policy/': [...page('privacy-policy-v3.js'), GC],
   '/security-policy/': page('security-policy-v3.js'),
   '/secure-tips/': page('secure-tips-v3.js'),
+  '/iowa-doge-pension-privatize/': ['/assets/vendor/chartjs/chart.umd.min.js', ...page('iowa-doge-pension-privatize-v2.js'), GC],
 };
 const NO_ANALYTICS = ['/secure-tips/', '/security-policy/'];
 
@@ -122,8 +125,8 @@ const tests = {
     assert.equal(footer.run({ check: true, log: () => {} }), true);
   },
 
-  'the content and link order are the approved ones on all ten pages'() {
-    assert.equal(PAGES.length, 10);
+  'the content and link order are the approved ones on every footer page'() {
+    assert.equal(PAGES.length, 11);
     for (const { file, document } of PAGES) {
       const el = document.querySelector('footer');
       assert.equal(el.getAttribute('role'), 'contentinfo', file);
