@@ -14,7 +14,7 @@ Category: Money and Institutions
 
 ### [Principal and Athene Face Federal Lawsuits in Iowa After December Cybersecurity Incidents](https://investigations.restoring-democracy.org/p/principal-athene-iowa-cybersecurity-lawsuitsprincipal-and-athene-face-federal)
 
-Jan. 2, 2027
+Jan. 1, 2027
 
 Two Dec. 29 filings add to a wave of at least 13 proposed class actions over access to retirement savings and the security of personal information.
 

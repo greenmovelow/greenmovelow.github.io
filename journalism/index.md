@@ -100,7 +100,7 @@ Continuing bodies of reporting that follow institutions, contracts, legislation,
 
 New reporting, document-driven investigations, and continuing accountability coverage from Restoring Democracy’s Promise.
 
-1.  [Jan. 2, 2027 — Principal and Athene Face Federal Lawsuits in Iowa After December Cybersecurity Incidents](https://investigations.restoring-democracy.org/p/principal-athene-iowa-cybersecurity-lawsuitsprincipal-and-athene-face-federal)
+1.  [Jan. 1, 2027 — Principal and Athene Face Federal Lawsuits in Iowa After December Cybersecurity Incidents](https://investigations.restoring-democracy.org/p/principal-athene-iowa-cybersecurity-lawsuitsprincipal-and-athene-face-federal)
 2.  [Dec. 29, 2026 — EPA Waived the Army’s Plume Estimate Requirement After Iowa’s Lead Azide Blast](https://investigations.restoring-democracy.org/p/iowa-lead-azide-blast-epa-army-estimate)
 3.  [Dec. 22, 2026 — One Word Reverses the Meaning of Iowa’s SNAP Proposal](https://investigations.restoring-democracy.org/p/iowa-snap-restrictions-usda-notice-taxableone-word-reverses-the-meaning-of)
 4.  [Dec. 3, 2026 — Police Found a Des Moines Teen Safe. How Much Plate-Reader History Did They Need?](https://investigations.restoring-democracy.org/p/des-moines-teen-plate-reader-history)
