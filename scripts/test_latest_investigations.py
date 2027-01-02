@@ -32,13 +32,13 @@ JOURNALISM_TEMPLATE = (
 )
 
 
-def rss(slugs=("supreme-court",), category="Brenna Bird"):
+def rss(slugs=("supreme-court",), category="Brenna Bird", pub_date="Sat, 26 Sep 2026 02:28:47 GMT"):
     items = []
     for slug in slugs:
         items.append(
             f"<item><title>{html.escape(slug)}</title>"
             f"<link>{feed.PUBLICATION_URL}/p/{slug}</link>"
-            "<pubDate>Sat, 26 Sep 2026 02:28:47 GMT</pubDate>"
+            f"<pubDate>{pub_date}</pubDate>"
             f"<category>{html.escape(category)}</category></item>"
         )
     return "<rss><channel>" + "".join(items) + "</channel></rss>"
@@ -76,8 +76,8 @@ class FeedTests(unittest.TestCase):
         return {
             "title": slug,
             "link": feed.PUBLICATION_URL + "/p/" + slug,
-            "date": "2026-09-26",
-            "dateLabel": "Sep 26",
+            "date": "2026-09-25",
+            "dateLabel": "Sep 25",
             "sectionId": section,
             "category": category,
             "categorySource": "section",
@@ -431,11 +431,29 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(data["revision"], "2026-11-14T06:00:00Z")
         self.assertIn('data-feed-revision="2026-11-14T06:00:00Z"', self.page_revision())
 
+    def test_publication_date_uses_iowa_midnight_in_winter_and_summer(self):
+        for pub_date, iso, label, display in (
+            ("Sat, 02 Jan 2027 01:34:00 GMT", "2027-01-01", "Jan 1", "Jan. 1, 2027"),
+            ("Sat, 02 Jan 2027 01:34:00 -0000", "2027-01-01", "Jan 1", "Jan. 1, 2027"),
+            ("Sat, 02 Jan 2027 00:15:00 -0500", "2027-01-01", "Jan 1", "Jan. 1, 2027"),
+            ("Fri, 01 Jan 2027 05:59:59 GMT", "2026-12-31", "Dec 31", "Dec. 31, 2026"),
+            ("Fri, 01 Jan 2027 06:00:00 GMT", "2027-01-01", "Jan 1", "Jan. 1, 2027"),
+            ("Fri, 02 Jul 2027 04:59:59 GMT", "2027-07-01", "Jul 1", "July 1, 2027"),
+            ("Fri, 02 Jul 2027 05:00:00 GMT", "2027-07-02", "Jul 2", "July 2, 2027"),
+        ):
+            with self.subTest(pub_date=pub_date):
+                code, data, _ = self.run_build(raw=rss(pub_date=pub_date))
+                self.assertEqual(code, 0)
+                item = data["items"][0]
+                self.assertEqual((item["date"], item["dateLabel"]), (iso, label))
+                for page in (self.homepage, self.journalism):
+                    self.assertIn(f'datetime="{iso}">{display}</time>', page.read_text())
+
     def test_revision_follows_build_order_not_article_dates(self):
-        # The RSS item is dated 2026-09-26; the revision is when the build ran.
+        # The RSS item was published Sept. 25 in Iowa; the revision is when the build ran.
         self.at("2026-11-14T03:00:00Z")
         _, data, _ = self.run_build()
-        self.assertEqual(data["items"][0]["date"], "2026-09-26")
+        self.assertEqual(data["items"][0]["date"], "2026-09-25")
         self.assertEqual(data["revision"], "2026-11-14T03:00:00Z")
 
     def test_revision_never_moves_backwards_when_the_runner_clock_lags(self):
@@ -474,7 +492,7 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(page.count('class="feed-link"'), feed.JOURNALISM_ITEMS)
         self.assertIn("/p/story-5", page)
         self.assertNotIn("/p/story-6", page)
-        self.assertIn('<time class="desk-date" datetime="2026-09-26">Sept. 26, 2026</time>', page)
+        self.assertIn('<time class="desk-date" datetime="2026-09-25">Sept. 25, 2026</time>', page)
         self.assertIn('<ol id="journalism-feed" data-feed-revision="2026-11-14T03:00:00Z" class="desk-list">', page)
         self.assertIn('data-feed-revision="2026-11-14T03:00:00Z"', self.page_revision())
         self.assertTrue(page.endswith("  <!-- journalism-feed:end -->\n</ol>\n"))

@@ -51,8 +51,10 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
+from zoneinfo import ZoneInfo
 
 FEED_URL = "https://investigations.restoring-democracy.org/feed"  # hardcoded; do not parameterize
+PUBLICATION_TZ = ZoneInfo("America/Chicago")  # Iowa calendar dates. Feed revisions stay in UTC.
 CANONICAL_HOST = "investigations.restoring-democracy.org"
 ALLOWED_LINK_HOSTS = {CANONICAL_HOST, "exposed1.substack.com"}
 OUTPUT = Path("latest-investigations.json")
@@ -530,7 +532,10 @@ def main() -> int:
         pub = (item.findtext("pubDate") or "").strip()
         if pub:
             try:
-                parsed = parsedate_to_datetime(pub).astimezone(timezone.utc)
+                parsed = parsedate_to_datetime(pub)
+                if parsed.tzinfo is None:  # Treat -0000 as UTC regardless of the runner timezone.
+                    parsed = parsed.replace(tzinfo=timezone.utc)
+                parsed = parsed.astimezone(PUBLICATION_TZ)
                 date_iso = parsed.date().isoformat()
                 date_label = f"{parsed:%b} {parsed.day}"
             except (TypeError, ValueError):
