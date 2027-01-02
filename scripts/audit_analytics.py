@@ -18,6 +18,10 @@ EXCLUDED_PREFIXES: dict[str, str] = {
     # live vulnerability; like Secure Tips, it carries no readership
     # analytics (approved December 2026).
     "security-policy/": "security-reporting page; analytics deliberately excluded",
+    # Contribute & Collaborate invites proposals and points confidential
+    # sources to Secure Tips; it carries no readership analytics, in line
+    # with "no new tracking" for the page (December 2026).
+    "contribute/": "contribution-proposal page; analytics deliberately excluded",
     "resources/reference/records/status/": "restricted-status pages with script-src 'none'",
     "go/": "redirect-only and forwarding pages",
     "_handoff/": "editorial handoff prototypes; source material, not published routes",

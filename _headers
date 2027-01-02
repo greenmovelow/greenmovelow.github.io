@@ -45,6 +45,10 @@
   Content-Type: text/markdown; charset=utf-8
   Link: <https://restoring-democracy.org/security-policy/>; rel="canonical"
   Content-Signal: ai-train=no, search=yes, ai-input=yes
+/contribute/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://restoring-democracy.org/contribute/>; rel="canonical"
+  Content-Signal: ai-train=no, search=yes, ai-input=yes
 
 # Cache the feed JSON at CDN/browser for 15 min, serve stale while revalidating.
 /latest-investigations.json

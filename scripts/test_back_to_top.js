@@ -1,4 +1,4 @@
-// Regression tests for the back-to-top control on the eight administrative
+// Regression tests for the back-to-top control on the nine administrative
 // pages that carry it (Key Investigations has the same control and is covered
 // by test_journalism_page.js, whose behaviour this file uses as the reference).
 //
@@ -10,8 +10,9 @@
 //      stylesheet and the page's own two colour rules, which are compared too).
 //   3. The page's inline CSS has the keyboard-only focus ring for the title
 //      and the reduced-motion overrides, identical to Key Investigations.
-//   4. The page loads a new versioned script, not the previous path, and the
-//      back-to-top block in that script is the reference block, character for
+//   4. The page loads a new versioned script, not the previous path (a page
+//      created after this change, such as Contribute & Collaborate, has no
+//      previous path), and the back-to-top block in that script is the reference block, character for
 //      character.
 //   5. Run for real (linkedom + node:vm, no network): inert while hidden, shown
 //      and operable past 600px, hidden and inert again at 600px, correct on a
@@ -21,7 +22,8 @@
 //   6. New script with markup from before this change (no id, no inert): the
 //      control still scrolls to the top and nothing throws.
 //   7. Analytics stay as they were: GoatCounter on the ordinary pages, none on
-//      Secure Tips and Security Policy, and no script adds a request, storage
+//      Secure Tips, Security Policy and Contribute & Collaborate, and no
+//      script adds a request, storage
 //      or tracking.
 //
 // Run: npm run test:back-to-top
@@ -43,6 +45,8 @@ const PAGES = [
   { dir: 'corrections', script: 'corrections-v3.js', previous: 'corrections-v2.js', analytics: true },
   { dir: 'ai-use', script: 'ai-use-v3.js', previous: 'ai-use-v2.js', analytics: true },
   { dir: 'security-policy', script: 'security-policy-v3.js', previous: 'security-policy-v2.js', analytics: false },
+  // Created with the shared control already in place: no earlier script.
+  { dir: 'contribute', script: 'contribute.js', previous: null, analytics: false },
 ];
 const REFERENCE_HTML = read('journalism', 'index.html');
 const REFERENCE_JS = read('assets', 'js', 'pages', 'journalism-v2.js');
@@ -158,10 +162,12 @@ for (const page of PAGES) {
   tests[`${label} loads the new versioned script, with the reference back-to-top block`] = () => {
     const srcs = [...doc.querySelectorAll('script[src]')].map(s => s.getAttribute('src'));
     assert.ok(srcs.includes(`/assets/js/pages/${page.script}`), `${page.script} is loaded`);
-    assert.ok(!srcs.includes(`/assets/js/pages/${page.previous}`), `${page.previous} is not loaded`);
-    assert.ok(!html.includes(`/assets/js/pages/${page.previous}"`), 'no reference to the previous script');
     assert.doesNotMatch(srcs.join(' '), /\?/, 'versioned by filename: no reliance on query strings reaching the cache key');
-    assert.ok(fs.existsSync(path.join(root, 'assets', 'js', 'pages', page.previous)), 'the previous script is still served');
+    if (page.previous) {
+      assert.ok(!srcs.includes(`/assets/js/pages/${page.previous}`), `${page.previous} is not loaded`);
+      assert.ok(!html.includes(`/assets/js/pages/${page.previous}"`), 'no reference to the previous script');
+      assert.ok(fs.existsSync(path.join(root, 'assets', 'js', 'pages', page.previous)), 'the previous script is still served');
+    }
     const block = code.match(BLOCK);
     assert.ok(block, 'the back-to-top block is present');
     assert.equal(block[0], refBlock, 'the block is the reference block, character for character');
