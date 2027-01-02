@@ -1,7 +1,17 @@
 {
   "source": "https://investigations.restoring-democracy.org/feed",
-  "revision": "2026-12-29T19:02:37Z",
+  "revision": "2027-01-02T01:33:43Z",
   "items": [
+    {
+      "title": "Principal and Athene Face Federal Lawsuits in Iowa After December Cybersecurity Incidents",
+      "link": "https://investigations.restoring-democracy.org/p/principal-athene-iowa-cybersecurity-lawsuitsprincipal-and-athene-face-federal",
+      "date": "2027-01-02",
+      "dateLabel": "Jan 2",
+      "summary": "Two Dec. 29 filings add to a wave of at least 13 proposed class actions over access to retirement savings and the security of personal information.",
+      "sectionId": 450382,
+      "category": "Money and Institutions",
+      "categorySource": "section"
+    },
     {
       "title": "EPA Waived the Army’s Plume Estimate Requirement After Iowa’s Lead Azide Blast",
       "link": "https://investigations.restoring-democracy.org/p/iowa-lead-azide-blast-epa-army-estimate",
@@ -100,16 +110,6 @@
       "summary": "While Hinson helped shape ICE's budget, private detention contractors' PACs and two executives gave to her campaign.",
       "sectionId": 95395,
       "category": "National & State Elections",
-      "categorySource": "section"
-    },
-    {
-      "title": "The Supreme Court Put SAVE Back in Play",
-      "link": "https://investigations.restoring-democracy.org/p/the-supreme-court-put-save-back-in",
-      "date": "2026-09-26",
-      "dateLabel": "Sep 26",
-      "summary": "Iowa's law already tells the state to use it.",
-      "sectionId": 450391,
-      "category": "Voting Rights & Election Systems",
       "categorySource": "section"
     }
   ]

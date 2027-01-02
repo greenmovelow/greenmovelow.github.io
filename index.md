@@ -12,18 +12,18 @@ Independent investigative journalism based in Iowa, examining surveillance, immi
 
 Category: Money and Institutions
 
-### [EPA Waived the Army’s Plume Estimate Requirement After Iowa’s Lead Azide Blast](https://investigations.restoring-democracy.org/p/iowa-lead-azide-blast-epa-army-estimate)
+### [Principal and Athene Face Federal Lawsuits in Iowa After December Cybersecurity Incidents](https://investigations.restoring-democracy.org/p/principal-athene-iowa-cybersecurity-lawsuitsprincipal-and-athene-face-federal)
 
-Dec. 29, 2026
+Jan. 2, 2027
 
-EPA found no increase in lead outside the plant. A separate permit provision required a report to EPA within 30 days.
+Two Dec. 29 filings add to a wave of at least 13 proposed class actions over access to retirement savings and the security of personal information.
 
 ### More recent reporting
 
+-   [Dec. 29 — EPA Waived the Army’s Plume Estimate Requirement After Iowa’s Lead Azide Blast](https://investigations.restoring-democracy.org/p/iowa-lead-azide-blast-epa-army-estimate)
 -   [Dec. 22 — One Word Reverses the Meaning of Iowa’s SNAP Proposal](https://investigations.restoring-democracy.org/p/iowa-snap-restrictions-usda-notice-taxableone-word-reverses-the-meaning-of)
 -   [Dec. 3 — Police Found a Des Moines Teen Safe. How Much Plate-Reader History Did They Need?](https://investigations.restoring-democracy.org/p/des-moines-teen-plate-reader-history)
 -   [Nov. 30 — “Accountability” on Air. Silence on Veritas.](https://investigations.restoring-democracy.org/p/they-called-for-accountability-their)
--   [Nov. 23 — Army’s Nearly $10 Million Iowa Lead-Azide Contract Leaves Cleanup Questions](https://investigations.restoring-democracy.org/p/armys-nearly-10-million-iowa-lead)
 
 [Browse all investigations →](https://investigations.restoring-democracy.org/archive)
 
